@@ -81,4 +81,4 @@ Report the findings, whether the pass fixed them or proposes the fix. For each f
 
 ## Japanese
 
-Japanese prose has failure modes beyond what this skill covers. The `fal-write-ja` skill defines the target state, and the `fal-improve-ja` skill contains the audit procedure and examples. When the prose under audit is Japanese, apply them together with this skill.
+Japanese prose has failure modes beyond what this skill covers. The `fal-write-ja` skill defines the target state, and the `fal-improve-ja` skill contains the audit procedure and examples. When the prose under audit is Japanese, the same auditor applies them in the same pass as this skill.
