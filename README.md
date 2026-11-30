@@ -10,6 +10,7 @@ A general-purpose [APM](https://microsoft.github.io/apm/) package for software d
 - [fal-improve-ja](.apm/skills/fal-improve-ja/SKILL.md): Audit-and-fix pass for existing Japanese prose. Companion to fal-write-ja.
 - [fal-compose-commits](.apm/skills/fal-compose-commits/SKILL.md): Principles for dividing changes into commits and writing commit messages.
 - [fal-itemized-human-review](.apm/skills/fal-itemized-human-review/SKILL.md): Temporary HTML page on which the user reviews a text artifact item by item, with a decision and a note for each item.
+- [fal-whiteboard](.apm/skills/fal-whiteboard/SKILL.md): Discussion with the user on one draw.io diagram used as a shared whiteboard, with a script that checks the board and exports it to PNG. The script requires WSL and draw.io Desktop for Windows.
 - [fal-feedback](.apm/skills/fal-feedback/SKILL.md): Report a failure of another `fal-*` skill, for use as input when revising it.
 
 ## Install
