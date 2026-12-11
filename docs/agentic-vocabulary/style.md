@@ -1,12 +1,16 @@
 # Style of the agentic skills
 
-This document states the style conventions for the `fal-agentic-vocabulary` and `fal-agentic-audit` skills. The conventions for names also apply wherever other skills, such as the Japanese skills, refer to the names that the vocabulary skill defines.
+This document states the style conventions for the `fal-agentic-vocabulary` and `fal-agentic-audit` skills. The conventions for names also apply wherever other skills refer to the names that the vocabulary skill defines.
 
-For a question that these conventions do not cover, the [Google developer documentation style guide](https://developers.google.com/style) can serve as a reference.
+For a question that these conventions do not cover, the rules of the `fal-docs-style` skill apply.
+
+## Punctuation and labels
+
+In the vocabulary skill and the audit skill, a comma or a period that follows quoted text goes inside the quotation marks, as in `Suspect "overlong block."`. The list of biases in the vocabulary skill begins each item with a bold label that ends in a period. These conventions take precedence over the corresponding rules of `fal-docs-style`.
 
 ## Register
 
-The skill text uses no contractions and no second person. Both belong to a conversational register, and the skills keep a neutral register.
+The skill text uses no second person. The second person belongs to a conversational register, and the skills keep a neutral register.
 
 The text of the vocabulary skill, including the remedies that accompany an antipattern definition, contains no imperatives and no "should" or "must." Principles and antipatterns often conflict, and the agent that uses the skill weighs them in each case. A command or an obligation would discourage that weighing.
 
@@ -37,10 +41,6 @@ A heading that names a principle or an antipattern shows its kind. A principle's
 
 A group heading of the vocabulary skill is not a name, so it is not bold, carries no kind word, and is not referred to from the prose.
 
-A name in parentheses is written so that the parentheses do not cause the "unstated relation" antipattern. For example, the name carries its kind word, as in (the "vestige" antipattern).
+A name in parentheses carries its kind word, as in (the "vestige" antipattern).
 
 A word that matches a name but is used as an ordinary noun is outside these conventions.
-
-## Typography
-
-Quotation marks mark a term being introduced and a word discussed as a word. Italics are not used, because CJK scripts have no italic form. Quotation marks correspond to the Japanese 「」, so a Japanese translation keeps them.

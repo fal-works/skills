@@ -15,7 +15,6 @@ A cue marks where to suspect an antipattern or where to apply a principle. Each 
 - A statement of what is out of scope. Suspect "unsolicited clarification" and "context-bound statement."
 - Narration of what the change replaced, such as "previously," "renamed from Z," or "now uses X instead of Y." Suspect "unsolicited history."
 - A qualifier that depends on the old version, such as "the new pipeline," "the refactored module," or "the current approach." Suspect "version-bound description."
-- An opening line that repeats its heading. Suspect "redundant statement."
 - A passage that explains how to read the document rather than explaining its subject. Suspect "wrong-layer patch."
 - A justification that cites the current state of the subject or of the document's outline as its reason. Suspect "snapshot reasoning" and "unwarranted condition."
 - A condition stated for adopting or rejecting something, such as "only where," "unless," or "whenever X, Y is unnecessary." Suspect "unwarranted condition."
@@ -23,38 +22,21 @@ A cue marks where to suspect an antipattern or where to apply a principle. Each 
 - A conclusion that cites a rule or an earlier decision without stating why it was established. Suspect "false analogy."
 - A statement that a matter is undecided, deferred, or to be decided later. Suspect "untracked question," "offloaded decision," and "off-purpose content."
 - A question addressed to the reader, or options presented with none chosen. Suspect "offloaded decision" and "untracked question."
-- A connector that joins clauses without stating how they relate, such as an em dash, a semicolon, or "which also." Suspect "split focus" and "unstated relation."
-- A verb whose primary sense describes a body or a physical object, used with an abstract or inanimate noun as its subject or object, such as information that "sits" in a file. Examples are verbs of acting, holding a posture, living in a place, and moving. Suspect "culture-bound phrase."
-- An inanimate subject given will, speech, feeling, or cognition, such as a cache that "remembers" a value or a module that "knows" its callers. Suspect "culture-bound phrase."
-- An idiom of general English. Suspect "culture-bound phrase."
-- Successive sentences using words from the same figurative system. Suspect "culture-bound phrase."
 
 ### Enumerations, references, and terms
 
-- A list or an enumeration, in list notation or inline, such as "A, B, or C" or "A, B, and C." Ask what the surrounding text says it lists, whether other plausible items could also belong, and whether the wording presents a complete set or examples. Suspect "unabstracted detail," "staleness surface," and "unstated relation."
-- A parenthesis after a term, such as `X (Y)`, whose relation to the term is not stated. Suspect "unstated relation."
-- A defined name in parentheses without the kind of thing that it names. Suspect "unstated relation."
-- A condition, an exception, or a limit that a claim depends on, placed in parentheses, such as "returns X (when the cache is enabled)." Suspect "unstated relation."
-- An example sentence in body prose with no label marking it as an example. Suspect "unstated relation."
+- A list or an enumeration, in list notation or inline, such as "A, B, or C" or "A, B, and C." Unless the text presents the list as examples, ask whether other plausible items could also belong, and whether a change to the subject would make the list incomplete. Suspect "unabstracted detail" and "staleness surface."
 - A concrete value or identifier, such as a count, a path, a line number, a version, or a date. Suspect "staleness surface."
-- A reference that locates its target by position, such as "the items above." Suspect "unclear reference" and "staleness surface."
-- A demonstrative, a pronoun, or a noun phrase presented as already known, such as "the items," used in place of a name. Suspect "unclear reference."
-- A point stated again, in the same or in different wording. Suspect "redundant statement" and "unclear reference."
+- A point stated again, in the same or in different wording. Suspect "redundant statement."
 - A fact stated at the place that covers its subject and again elsewhere. Suspect "redundant statement" and "misplacement."
 - A reference that neither the repository nor a public source resolves, such as "as discussed," "as agreed," or a cross-reference into a document that has since been reorganized. Suspect "vestige" and "session leak."
 - A term in backticks that the repository neither declares nor defines. Search the repository first. Suspect "unmarked coinage."
 - A compound label that the repository does not define. Search the repository first. Suspect "unmarked coinage."
-- A phrase that has to be reread to determine how its words relate. Suspect "packed phrase."
-- A general-purpose word serving as the document's fixed term for one concept, such as "layer," "element," or "component." Suspect "catch-all name."
 - A passage that states what a term means, such as an entry in a terms section or a sentence of the form "below, this is called X." Apply the Defined terms principle.
-- A defined term appearing without its qualifier. Suspect "stripped term."
-- A second term for a concept that the document has already named. Suspect "sibling mismatch" and "vestige."
 
 ### Structure
 
-- A paragraph or a list item of roughly 500 or more characters of Latin-script text, or of fewer characters in a denser script. Suspect "overlong block."
-- A paragraph that changes role midway. Suspect "split focus."
-- A list whose items are of different kinds. Suspect "split focus."
+- A paragraph over six sentences, the limit of the `fal-docs-style` skill, or a list item that makes more than one point. Suspect "overlong block."
 - A heading that needs "and" to cover its body. Suspect "split focus."
 - A document serving two roles, such as a tutorial that also serves as a reference. Suspect "split focus."
 - A document containing material of another genre, such as a README with changelog entries. Suspect "off-purpose content" and "misplacement."
@@ -74,7 +56,7 @@ A word or a form does not mark these cues. Each is found by examining the units 
 - A change applied to one unit whose siblings keep the old form. Suspect "sibling mismatch" and "under-scoped change."
 - A point given more text, more emphasis, or a narrower example than its place in the section warrants. An exception given more text than its rule is one form. Compare what each point received with the section as a whole. Suspect "salience leak."
 - A claim that nothing in scope supports, such as the content of an instruction restated as a fact. Ask what in scope motivates it. Suspect "session leak."
-- A factual claim about a class of things, how often something happens, what causes something, what does not exist or does not happen, how a reader or a process will behave, or what a fix or a safeguard will prevent. Ask whether the available evidence justifies the scope and the certainty that a reader takes from the wording, and, where the claim is inferred, whether the text says so. Suspect "overclaim," and apply the Words that resolve principle.
+- A factual claim about a class of things, how often something happens, what causes something, what does not exist or does not happen, how a reader or a process will behave, or what a fix or a safeguard will prevent. Ask whether the available evidence justifies the scope and the certainty that a reader takes from the wording, and, where the claim is inferred, whether the text says so. Suspect "overclaim."
 - A rule, a decision, or a verdict stated without limit or conditions. Ask whether a reader can determine its scope from the document, considering any stated reason. Suspect "context-bound statement."
 - A statement whose reading is not obvious, where nothing nearby settles how it was meant. Suspect "context-bound statement."
 - A document or a section. Ask what its reader does with it, and whether each passage serves that use. Suspect "off-purpose content."
@@ -101,7 +83,7 @@ Use the definitions in the `fal-agentic-vocabulary` skill to determine whether a
 
 ### The "redundant statement" antipattern
 
-An opening line that reads as a repetition of its heading passes where it states the scope that the heading does not state. Where a copy is deleted and a reader at its place still needs the fact, the fix leaves a reference to the place that states it.
+Where a copy is deleted and a reader at its place still needs the fact, the fix leaves a reference to the place that states it.
 
 ### The "unsolicited clarification" antipattern
 
@@ -138,18 +120,6 @@ Where the passage indicates a property of the subject that surprises a fresh rea
 ### The "context-bound statement" antipattern
 
 Where the context in which the statement was made is not known, leave the statement unchanged, because a rewording replaces the writer's meaning with the auditor's guess. Report the statement and the meaning taken from the document, for someone who knows the context to compare.
-
-### The "unclear reference" antipattern
-
-Each reference has some risk of a failed lookup, so a passage with many references warrants testing each one.
-
-### The "catch-all name" antipattern
-
-The replacement term is used everywhere that the document names the concept.
-
-### The "culture-bound phrase" antipattern
-
-For a phrase that a cue marks as a suspected culture-bound phrase, state the operation, state, or relation that the phrase means without reusing its wording. Then compare that statement with the original. Where the statement names the operation, state, or relation more directly and keeps the meaning, it replaces the original, as "is written in" replaces "sits in." Frequent use in English technical prose is not a reason to keep the original. Where the statement is no more direct, as for a document that "states" a rule, the original stays.
 
 ### Principle of Defined terms
 

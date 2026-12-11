@@ -79,6 +79,6 @@ Report the findings, whether the pass fixed them or proposes the fix. For each f
 - A restructure preserves behavior unless a finding requires the change, as a "silent fallback" finding does.
 - A comment-only edit does not always leave behavior unchanged. Type-bearing dialects, such as JSDoc types and Python type comments, are read by static analysis, and a Markdown edit can break links and anchors. Check what the edit could have broken.
 
-## Japanese
+## Wording of prose
 
-Japanese prose has failure modes beyond what this skill covers. The `fal-write-ja` skill defines the target state, and the `fal-improve-ja` skill contains the audit procedure and examples. When the prose under audit is Japanese, the same auditor applies them in the same pass as this skill.
+The `fal-docs-style` skill states the rules for the wording of prose in Japanese and in English. The audit does not check the text against those rules, because copyediting is a separate pass that the writer delegates as `fal-docs-style` describes. Audit findings can still concern wording where the judgment needs context outside the text, such as the purpose of the document or the grounds for a claim. The audit's own edits follow the rules of `fal-docs-style`, as any writing does. Where the same change is also copyedited, the copyedit follows the audit, because the audit can change structure. Fixes made in answer to the copyedit do not need another fresh pass of the audit, and `fal-docs-style` states how they are checked.

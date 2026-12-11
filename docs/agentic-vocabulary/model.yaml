@@ -212,27 +212,3 @@ antipatterns:
   - name: unmarked coinage
     generated_by: [contextual bias, compression bias]
     prevented_by: [Words that resolve]
-
-  - name: catch-all name
-    generated_by: [contextual bias]
-    prevented_by: [Words that resolve]
-
-  - name: stripped term
-    generated_by: [compression bias]
-    prevented_by: [Words that resolve]
-
-  - name: packed phrase
-    generated_by: [compression bias]
-    prevented_by: [Words that resolve]
-
-  - name: unstated relation
-    generated_by: [compression bias, contextual bias]
-    prevented_by: [Words that resolve]
-
-  - name: unclear reference
-    generated_by: [contextual bias]
-    prevented_by: [Words that resolve]
-
-  - name: culture-bound phrase
-    generated_by: [contextual bias]
-    prevented_by: [Words that resolve]

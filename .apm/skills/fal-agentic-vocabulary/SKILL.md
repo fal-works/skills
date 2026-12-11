@@ -52,7 +52,7 @@ Applying the principle too little is the more frequent failure. The principle ca
 
 - A statement that gives what the reader genuinely lacks, however short the text would be without it
 - A qualifier that would make the statement false if removed
-- A sentence that adds no new fact but prevents the "unstated relation" antipattern by stating a relation or a status where the reader needs it
+- A sentence that adds no new fact but states a relation or a status that the reader needs
 - A repeated noun or a function word that determines how a phrase is read
 
 ### Principle of Unit focus
@@ -61,13 +61,13 @@ Unit focus requires that a unit have one role, at whatever level the unit is. In
 
 The test is naming: can the unit's role be stated in one phrase, without an "and" joining two roles?
 
-Notation follows from the role. A sentence that states two thoughts becomes two sentences. A few short items stay inline in a sentence, and list notation begins where the inline form stops being readable. A list whose items are not genuinely parallel is rebuilt from the question of what is being enumerated, or converted back to prose. In code, orchestration and low-level manipulation sharing one body obscure each other.
+When one unit has two roles, those roles obscure each other. For example, in code, orchestration and low-level manipulation sharing one body obscure each other.
 
 A split need not follow the unit's current boundaries. Where connected roles cannot be separated within the current boundaries, the surrounding region is recomposed from its roles, and the unit's boundaries change accordingly.
 
 The **"split focus"** antipattern is a unit having more than one role or concern. It is independent of length. A unit with a single role can still be too long, a failure named the "overlong block" antipattern.
 
-The principle can be overapplied by splitting what belongs together. A connective that states how its clauses relate is part of the content, not a point at which to split. Where such a sentence is split for length, the split is complete only when the resulting sentences still state the relation. Connected reasoning rewritten as bullet points loses the relations in the same way. A tiny helper extracted from a function requires readers to consult it to understand the parent's flow.
+The principle can be overapplied by splitting what belongs together. A split that separates connected parts leaves the reader to rebuild the relation between them. A tiny helper extracted from a function requires readers to consult it to understand the parent's flow.
 
 ## What determines the unit
 
@@ -213,7 +213,7 @@ The test is to state the form that the siblings share before writing the unit. A
 
 Where the shared structure allows variation, such as optional sections or permitted merging, using that flexibility is conforming. Where the material does not fit even then, the mismatch is reported rather than resolved silently in one place, a case to which the Visible conflict principle applies.
 
-The **"sibling mismatch"** antipattern is a unit whose form departs from its siblings. The usual forms are a list item several times the length of those around it, a passage written in a different language from the document, and a module laid out unlike its neighbors. The nearest sibling set is the document itself, and the terms that it has already used are part of the form that it shares. A second term for a concept that the document has already named reads as a second concept.
+The **"sibling mismatch"** antipattern is a unit whose form departs from its siblings. The usual forms are a list item several times the length of those around it, a passage written in a different language from the document, and a module laid out unlike its neighbors. Within a document, its own parts form the nearest sibling set.
 
 The principle can be overapplied by condensing text to match sparser siblings instead of removing what is not worth its cost under the Necessity principle.
 
@@ -297,35 +297,19 @@ The **"unsolicited history"** antipattern does the opposite. It narrates the cha
 
 ### Principle of Words that resolve
 
-Words that resolve requires that every term and phrase resolve to a meaning that the reader already has access to. A meaning is accessible when the reader can find it through a namespace that the reader already has, without asking the writer. For the reader of a project's artifacts, such namespaces include the code symbols of the repository, the established terms of the domain, and the terms explicitly defined in the project's tracked documents.
+Words that resolve requires that every term resolve to a meaning that the reader already has access to. A meaning is accessible when the reader can find it through a namespace that the reader already has, without asking the writer. For the reader of a project's artifacts, such namespaces include the code symbols of the repository, the established terms of the domain, and the terms explicitly defined in the project's tracked documents.
 
-The requirement extends beyond single terms to phrases, where the reader must be able to understand the relationship between the words. It also extends past the phrase, to the relation between adjacent elements and to the status that a statement or an enumeration has. For example, the reader can tell whether a statement is a rule or an example, and whether it is a checked fact or an inference.
-
-The test is whether the reader can understand every meaning, relation, and status without asking the writer.
+The test is whether the reader can find the meaning of every term without asking the writer.
 
 A definition alone does not show that a term resolves, because the reader must still be able to understand the definition. Once the term resolves, the Defined terms principle is used to judge whether the definition is needed and whether the name and the definition are well made.
 
 An unfamiliar term already in the repository is worth checking for a definition before it is adopted. In a document, a term is defined where a passage states what it means. Any other appearance is a use, and a prominent use, such as a heading or a section topic, is still a use. That existing text uses a term is a weak reason to adopt the term. This is because the term is often an earlier session's coinage that further use establishes as vocabulary.
 
-For relations and statuses, the default is to use short connective phrases or labels. Examples follow the general statement that they illustrate and are marked as examples. The sentence that introduces or contains an enumeration states what is being listed. It also shows whether the writer intends to list all members or give examples.
-
 In code, a concept that only a general-purpose word names is usually one whose contract or abstraction level is not yet defined. The Structural naming principle applies to this case.
 
-The **"unmarked coinage"** antipattern is a term for which the reader cannot find any referent. It usually appears in one of two ways. In one, a private label from the session is written into the output. In the other, condensing an expression produces a compound that the writer can understand only because they already know the meaning. Typography can strengthen the impression that the term has a referent, because backticks suggest a code symbol and capitalization suggests a defined term. However, the failure is in the term rather than the markup.
+The **"unmarked coinage"** antipattern is a term for which the reader cannot find any referent. It usually appears in one of two ways. In one, a private label from the session is written into the output. In the other, condensing an expression produces a compound that the writer can understand only because they already know the meaning. Backticks can strengthen the impression that the term has a referent, because they suggest a code symbol. However, the failure is in the term rather than the markup.
 
-The **"catch-all name"** antipattern makes a general-purpose word the fixed name of one specific concept, where the name causes either of two problems. In one, the name conveys only the word's broad everyday sense, and the reader cannot determine the needed distinction from the name and the context where it is used. In the other, the document also needs the word's everyday sense within the scope of the name, and a use in that sense conflicts with the name. A definition lets the reader look up the referent, but it solves neither problem. A general-purpose word used only in its everyday sense, where context determines the referent, is not this failure.
-
-The **"stripped term"** antipattern removes the qualifier from a defined term at a later mention, leaving an unqualified word that resolves only to its everyday sense. The full term belongs wherever it names its concept, and shortening is safe only where context has already determined the referent.
-
-The **"packed phrase"** antipattern condenses an expression until the reader can no longer determine how its words relate. Each word can resolve individually, and what the condensation loses is the relation between them.
-
-The **"unstated relation"** antipattern relies on form to convey a relation or status that the intended reader's context and conventions do not establish. Such forms include juxtaposition, parentheses, and position in prose. Form that presents as supplementary the information that a claim depends on is also this failure.
-
-The **"unclear reference"** antipattern refers to something elsewhere in the text as though the reader already knew what it is. A point restated in different wording is such a reference when the reader cannot recognize it as the same point. The writer knows the whole text, while the reader has only what the words identify. The reader can identify the target only where the wording, the distance, and the number of candidates allow one reading. A short reference is not itself a failure when the reader can determine what it means at that point.
-
-The **"culture-bound phrase"** antipattern is wording that resolves only through its language's figurative and idiomatic conventions. Those conventions are not a namespace that every reader has. Translation does not preserve the meaning, and readers whose native language differs do not understand it. A reader of the original language understands the meaning, and the wording therefore passes a check that requires only a referent. Even for that reader, the wording can leave unclear which operation or fact it means. Such wording typically uses a word outside its primary sense. Personification is one form. Another is a figurative chain, where successive sentences use words from one figurative system. A figurative term established in the domain resolves through that domain's vocabulary and is not this failure.
-
-The principle can be overapplied by treating a statement that covers much, or that leaves much to the reader, as a statement that does not resolve. Such a statement resolves where the reader can tell what it covers and what it leaves open. A statement that leaves open what its purpose needs settled has a defect of content, not of wording. So does a statement that covers more than the writer has grounds to claim, a case to which the Calibrated claims principle applies.
+The principle can be overapplied by treating a statement that covers much, or that leaves details open, as having terms that do not resolve. Where its terms resolve, the statement passes this principle, even where it covers much or leaves details open. A statement that leaves open what its purpose needs settled has a defect of content, not of wording. So does a statement that covers more than the writer has grounds to claim, a case to which the Calibrated claims principle applies.
 
 ### Principle of Structural naming
 
@@ -333,7 +317,7 @@ Structural naming requires that a name be treated as a claim about the structure
 
 1. The concept is not sufficiently defined, a case to which the Structural fix principle applies. The name is expected to express a distinction that the design does not express. Restructuring the region sometimes removes the thing that needed naming.
 2. The name does not state what the thing promises, a case to which the Contract principle applies. Instead, the name states either the caller's viewpoint, named the "caller-bound framing" antipattern, or an internal fact, named the "exposed internals" antipattern. A third possibility is a name that states only what the thing is in itself. Such a name is true, and it still does not determine the role that the thing has in its scope.
-3. The name does not identify its referent, a case to which the Words that resolve principle applies. It is either too broad, named the "catch-all name" antipattern, or opaque, named the "unmarked coinage" antipattern.
+3. The name does not identify its referent, a case to which the Words that resolve principle applies. It is either too broad or opaque. A name that is too broad is a general-purpose word or lacks a qualifier that its concept needs. An opaque name is the "unmarked coinage" antipattern.
 
 In code, causes 1 and 2 are examined first, and a simple rename rarely suffices. In documentation, the fix at cause 3 alone is often enough.
 
@@ -344,7 +328,7 @@ Defined terms requires that a term be defined when the reader needs a distinctio
 A definition is judged by four questions. A later answer can change an earlier one. For example, a narrower scope under question 4 can make a definition worth its cost under question 1.
 
 1. Is a definition needed? A definition that explains an established term is worth its cost where the reader lacks the term and needs it. Before the document stipulates a meaning of its own, ordinary wording is tried. Examples are a qualifier that states what the thing belongs to and a relation written out where the concept is used. A term of several words needs a definition only for the part of its meaning that its words and their relation do not already state. The test is to remove the definition, to read each use, and to name what the reader then loses.
-2. Does the name fit? A term that the domain establishes or the project defines for the same concept is preferred. A new name fits where it lets the reader infer roughly what the concept is about. A compound is readable only where its head already resolves at the point of use. A general-purpose word as the name is judged by the definition of the "catch-all name" antipattern.
+2. Does the name fit? A term that the domain establishes or the project defines for the same concept is preferred. A new name fits where it lets the reader infer roughly what the concept is about. A compound is readable only where its head already resolves at the point of use.
 3. Does the definition establish the distinction? The definition states what the concept is, in concepts that the reader already has, precisely enough that a neighboring concept does not match it. It is neither broader nor narrower than the intended concept. The test is to check it against a case that belongs and against a similar case that does not.
 4. Is the scope visible, and do the uses follow it? The reader can tell where the definition applies. Within that scope, replacing the term with its definition at each use leaves the meaning of each sentence unchanged. A scope beyond the document is a design decision that the user makes.
 
@@ -352,6 +336,6 @@ The principle can be overapplied by rejecting a needed definition because the na
 
 ## Companion skills
 
-Japanese has failure modes beyond what the preceding sections cover. The `fal-write-ja` skill addresses these failure modes. Whenever the output is Japanese, that skill applies together with this one.
+The `fal-docs-style` skill states the rules for the wording of prose in Japanese and in English. Examples of what those rules concern are how clauses are joined, how a text uses its own terms, and how it refers to its other parts. A copyeditor settles from the text alone what it can, and reports the rest. Whenever the output includes prose, that skill applies together with this one. This skill covers the parts of a judgment that need context beyond the text. Examples of such context are the purpose of the text, the namespaces beyond it, and the grounds for its claims.
 
 Having applied these concepts while writing does not make checking the finished work redundant. Believing otherwise is itself a self-evaluation from the writer's position, which is the failure that the Reader's position principle addresses. The `fal-agentic-audit` skill supplies that separate process, including what the writer passes to an auditor in another context and what the writer does with its report.

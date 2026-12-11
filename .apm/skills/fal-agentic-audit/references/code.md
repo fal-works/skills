@@ -26,35 +26,23 @@ A cue marks where to suspect an antipattern or where to apply a principle. Each 
 - A comment on an optional field stating that the value is present under some condition, such as "should never be null when X." Suspect "wrong-layer patch."
 - A doc comment on a public surface naming types, mechanisms, or steps that its reader cannot see. Suspect "exposed internals" and "unabstracted detail."
 - A doc comment on a declaration that details one of its members, such as a type doc describing the behavior of one field. Suspect "unabstracted detail."
-- A connector that joins clauses without stating how they relate, such as an em dash, a semicolon, or "which also." Suspect "split focus" and "unstated relation."
-- A verb whose primary sense describes a body or a physical object, used with an abstract or inanimate noun as its subject or object, such as a request that "carries" a user ID. Examples are verbs of acting, holding a posture, living in a place, and moving. Suspect "culture-bound phrase."
-- An inanimate subject given will, speech, feeling, or cognition, such as a cache that "remembers" a value or a module that "knows" its callers. Suspect "culture-bound phrase."
-- An idiom of general English. Suspect "culture-bound phrase."
-- Comments in one region using words from the same figurative system. Suspect "culture-bound phrase."
 
 ### Enumerations, references, and terms in comments
 
-- A list or an enumeration, in list notation or inline, such as "A, B, or C" or "A, B, and C." Ask what the surrounding text says it lists, whether other plausible items could also belong, and whether the wording presents a complete set or examples. Suspect "unabstracted detail," "staleness surface," and "unstated relation."
-- A parenthesis after a term, such as `X (Y)`, whose relation to the term is not stated. Suspect "unstated relation."
-- A defined name in parentheses without the kind of thing that it names. Suspect "unstated relation."
-- A condition, an exception, or a limit that a claim depends on, placed in parentheses, such as "returns X (when the cache is enabled)." Suspect "unstated relation."
-- An example placed beside the rule that it illustrates, with no label marking it as an example. Suspect "unstated relation."
+- A list or an enumeration, in list notation or inline, such as "A, B, or C" or "A, B, and C." Unless the text presents the list as examples, ask whether other plausible items could also belong, and whether a change to the code would make the list incomplete. Suspect "unabstracted detail" and "staleness surface."
 - A concrete value or identifier, such as a count, a path, a line number, a version, or a date. Suspect "staleness surface."
-- A reference that locates its target by position, such as "the call above." Suspect "unclear reference" and "staleness surface."
-- A demonstrative, a pronoun, or a noun phrase presented as already known, such as "the items," used in place of a name. Suspect "unclear reference."
-- A point stated again, in the same or in different wording. Suspect "redundant statement" and "unclear reference."
+- A point stated again, in the same or in different wording. Suspect "redundant statement."
 - A reference that neither the repository nor a public source resolves, such as "as discussed" or "as agreed." Suspect "vestige" and "session leak."
+- A reference that locates code by its position, such as "the call above." Suspect "staleness surface."
 - A term in backticks that names no symbol. Search the repository first. Suspect "unmarked coinage."
 - A compound label that matches no declaration. Search the repository first. Suspect "unmarked coinage."
-- A phrase that has to be reread to determine how its words relate. Suspect "packed phrase."
 - A comment that states what a term means, such as "below, the state after the flush is called settled." Apply the Defined terms principle.
-- An unqualified general word for a qualified concept, such as "budget" for a retry budget. Suspect "stripped term."
 
 ### Names
 
 - A qualifier that refers to a previous version, such as `newParser`, `parserV2`, or `legacyHandler`. Suspect "version-bound description" and "needless backward compatibility."
-- An identifier that has to be reread to determine how its words relate, such as one combining three nouns and a qualifier. Suspect "packed phrase."
-- An identifier that is an unqualified general word, such as a `budget` field that stores a retry budget or a type named `Handler`. Suspect "stripped term," and suspect "catch-all name" as a case to which the Structural naming principle applies.
+- An identifier that has to be reread to determine how its words relate, such as one combining three nouns and a qualifier. Before renaming, judge the concept. Apply the Structural naming principle.
+- An identifier that is an unqualified general word, such as a `budget` field that stores a retry budget or a type named `Handler`. Before treating the name as merely too broad, examine whether the concept is sufficiently defined and whether the name states what the thing promises. Apply the Structural naming principle.
 - Several similar names in one region. Suspect "wrong-layer patch," as the first of the causes that the Structural naming principle lists.
 - A qualifier that only distinguishes two names. Suspect "wrong-layer patch," as the first of the causes that the Structural naming principle lists.
 - A symbol named for its caller. Suspect "caller-bound framing," as the second of the causes that the Structural naming principle lists.
@@ -81,7 +69,7 @@ A word or a form does not mark these cues. Each is found by examining the units 
 - A change applied to one unit whose siblings keep the old form. Suspect "sibling mismatch" and "under-scoped change."
 - Explanation or code devoted to one case, such as a comment, a helper, a parameter, or a branch, where neighboring cases receive less or none. Compare what each case received with the region as a whole. Suspect "salience leak."
 - An element or a claim that nothing in scope requires or supports, such as a helper, a type, or a parameter that nothing uses. Ask what in scope motivates it. Suspect "session leak" and "vestige."
-- A comment that makes a factual claim about a class of things, how often something happens, what causes something, what does not exist or does not happen, or an effect of the code that depends on conditions outside the code, such as load or user behavior. Ask whether the available evidence justifies the scope and the certainty that a reader takes from the wording, and, where the claim is inferred, whether the comment says so. Suspect "overclaim," and apply the Words that resolve principle.
+- A comment that makes a factual claim about a class of things, how often something happens, what causes something, what does not exist or does not happen, or an effect of the code that depends on conditions outside the code, such as load or user behavior. Ask whether the available evidence justifies the scope and the certainty that a reader takes from the wording, and, where the claim is inferred, whether the comment says so. Suspect "overclaim."
 - A rule or a verdict stated without limit or conditions. Ask whether a reader can determine its scope from the code and comment, considering any stated reason. Suspect "context-bound statement."
 - A comment whose reading is not obvious, where neither the code nor the nearby comments settle how it was meant. Suspect "context-bound statement."
 - A function or a block. Ask what subject its logic is about, judging by the data that it reads and writes, and whether the module that contains it covers that subject. Suspect "misplacement."
@@ -164,18 +152,6 @@ Where removing the qualifier leaves nothing that distinguishes the thing, two el
 ### The "unmarked coinage" antipattern
 
 A concept that keeps needing a coined label usually needs a declaration of its own. Judge the concept under the Structural naming principle before replacing the label.
-
-### The "unclear reference" antipattern
-
-Each reference has some risk of a failed lookup, so a passage with many references warrants testing each one.
-
-### The "packed phrase" antipattern
-
-Where a name cannot be expanded into a phrase of readable length, the concept that it names is suspect before the name is. Judge the concept under the Structural naming principle before renaming.
-
-### The "culture-bound phrase" antipattern
-
-For a phrase that a cue marks as a suspected culture-bound phrase, state the operation, state, or relation that the phrase means without reusing its wording. Then compare that statement with the original. Where the statement names the operation, state, or relation more directly and keeps the meaning, it replaces the original, as "is written in" replaces "sits in." Frequent use in English technical prose is not a reason to keep the original. Where the statement is no more direct, as for a function that "returns" a value, the original stays. A phrase that resolves as a code symbol of the repository passes.
 
 ### Principle of Defined terms
 

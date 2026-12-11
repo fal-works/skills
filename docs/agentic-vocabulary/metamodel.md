@@ -30,7 +30,7 @@ The model excludes the following:
 
 - Failures that have no name, which are described in the prose of the principle that prevents them.
 - Failures from overapplying a principle, which are described in the prose of that principle.
-- Failures specific to one natural language, which are covered by a skill for that language, such as `fal-write-ja` for Japanese.
+- Failures in the wording of prose that the text alone settles, which the `fal-docs-style` skill covers for Japanese and English.
 
 Antipatterns do not partition failures. Each names what it takes as the problem, and one case can fall under several. Comparing an antipattern with its neighbors serves to make that problem clear, not to draw a boundary.
 
@@ -78,4 +78,4 @@ The quality of a name is judged from four aspects:
 
 One concept has one name. An antipattern that occurs in both code and documentation has a single name that covers any unit, such as a paragraph or a function.
 
-English names are canonical, and the definitions are in the vocabulary skill. The Japanese skills use the English names untranslated.
+English names are canonical, and the definitions are in the vocabulary skill. A skill written in another language uses the English names untranslated.

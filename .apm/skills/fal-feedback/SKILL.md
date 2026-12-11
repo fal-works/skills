@@ -61,5 +61,5 @@ Save to the current directory unless the user names a location, under a descript
 
 ### Content
 
-- Write in the language of the session unless the user specifies one. Quoted skill text stays in its original language. When the report is Japanese, `/fal-write-ja` applies to it.
+- Write in the language of the session unless the user specifies one. Quoted skill text stays in its original language. The `fal-docs-style` skill applies to the report.
 - The report is documentation, so `/fal-agentic-vocabulary` applies in full. In particular, let the material shape the structure. An analysis of one failure across many cases, a report built around one improvement proposal, and a log of many small corrections are all valid shapes. Pick whichever fits what actually happened, and drop any of the elements above that the material does not support rather than padding a section to have it.

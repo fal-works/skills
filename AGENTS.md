@@ -6,9 +6,13 @@ This repository is an [APM](https://microsoft.github.io/apm/) package of agent s
 
 The source of each skill is in `.apm/skills/`. For work on a skill, read the source and edit the source. A session can load a copy of a skill that is installed in the agent's environment. That copy can differ from the source, and a difference between them is not an error.
 
-The skills in this repository apply to work in this repository as they apply to work elsewhere. For example, the `fal-agentic-vocabulary` skill covers what work in this repository produces, such as a proposal to the user and the text of a skill. Load each skill that applies to the task, and follow it. Where the loaded copy differs from the source, following either of them is sufficient.
+The skills in this repository apply to work in this repository as they apply to work elsewhere. For example, the `fal-agentic-vocabulary` skill applies to what that work produces, such as a proposal to the user and the text of a skill. Likewise, the `fal-docs-style` skill applies to the wording of what that work produces. Load each skill that applies to the task, and follow it. Where the loaded copy differs from the source, following either of them is sufficient.
 
 A skill's `description` only needs to state what the skill is useful for. Whether the description triggers the skill reliably is not a concern when improving a skill. The conditions for triggering vary by user, model, and project, so each user sets them in their own configuration.
+
+## Copyediting
+
+These instructions require a copyedit of the prose that is written or changed in the files of this repository during a task. Prose includes comments and the `description` of a skill. The agent that commits the prose is responsible for the copyedit, or, where nothing is committed, the agent that reports the task to the user. Before the prose is committed or the task is reported as complete, that agent completes the copyedit and the follow-up that the `fal-docs-style` skill describes. A copyeditor's own edits do not require another copyedit.
 
 ## Rules in `docs/agentic-vocabulary/`
 
