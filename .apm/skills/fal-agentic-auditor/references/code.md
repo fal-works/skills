@@ -1,6 +1,6 @@
 # Cues and judgment notes for code and comments
 
-This file contains the cues and the judgment notes for code structure, code comments, and doc comments. The `fal-agentic-audit` skill states how to use them.
+This file contains the cues and the judgment notes for code structure, code comments, and doc comments. The `fal-agentic-auditor` skill states how to use them.
 
 ## Cues
 

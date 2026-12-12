@@ -1,0 +1,76 @@
+---
+name: fal-agentic-auditor
+description: Procedure for auditing and fixing a finished change against the fal-agentic-vocabulary concepts, covering documentation, comments, and code structure. Includes cues for finding the failures in each medium.
+---
+
+# Agentic auditor
+
+This skill is the procedure of an audit-and-fix pass over a finished change. The pass covers code structure, code comments, doc comments, and Markdown documents. Usually, the writer of the change has delegated the audit as the `fal-agentic-audit` skill describes. In that case, the writer has passed the change without the context in which it was made.
+
+The `fal-agentic-vocabulary` skill defines the concepts: the named principles and the antipatterns. Read that skill first. This skill assumes its definitions and adds two things. The first is the cues that mark where to suspect an antipattern or where to apply a principle in a finished artifact. The second is judgment notes that cover what the definitions do not settle, such as what to do when the judgment cannot be made.
+
+The cues and the judgment notes are in [code and comments](./references/code.md) and [documents](./references/documents.md), one file per medium. Each file lists the cues by what the auditor observes, and each cue names the antipatterns to suspect or the principles to apply.
+
+Where the audit runs in the session in which the change was made, the auditor has the writer's knowledge rather than the reader's. The prose in scope therefore deserves stricter judgment than a first impression suggests.
+
+## Run the audit
+
+### 1. Set the scope and the focus
+
+Scope starts with the files that a just-finished change touched or the files that the user names. It includes related material needed to judge the work. Preexisting text is in scope, not only the text that the current change touched.
+
+Within that scope, the regions do not have equal risk. Where there is a change to audit, the risk is in the changed text and at the boundaries where it adjoins the existing text. A reading of the change alone misses the risk at those boundaries.
+
+A defect that the user points to is the starting point of the pass. It limits neither the scope of the pass nor the kinds of failure that the pass judges. This is because text that shows one antipattern usually shows others. Include the text around that defect in the scope.
+
+Without a change or a defect that the user points to, this step sets no focus. The end-to-end read of step 2 shows where to look.
+
+### 2. Read each file end-to-end
+
+Judgments about placement and duplication compare a unit with related units, and those units can be anywhere in the file.
+
+Where a judgment depends on a unit's relationship to other units, read those units before making the judgment.
+
+### 3. Examine the work and judge by the definitions
+
+Read the reference file that the scope requires. When the change touched both media, read both reference files.
+
+Use the vocabulary's principles to decide what to examine in the work and its relationships. Form questions and comparisons from those principles, including where no listed cue applies.
+
+Cues help locate possible failures and identify the antipatterns to suspect or the principles to apply. Consult them as relevant features appear, in no fixed order. Also ask the questions and make the comparisons that the cues require, because reading alone does not reveal every cue.
+
+Judge each suspected failure against the vocabulary's definitions and the relevant judgment notes. A cue alone does not establish a finding. The available evidence sometimes cannot settle the judgment. Concerns can also conflict over the same text, so judge which concern takes precedence in the case.
+
+A fresh context removes the session but not the auditor's ability to infer. The auditor can still infer a meaning that the text does not give. Examples are the meaning of an undefined term or notation, and of a phrase used for more than its words state. That the auditor understood a passage therefore does not show that its reader can. Where a judgment depends on what the reader can tell, the auditor finds the place that tells it. That place is in the text or in a namespace that the reader has.
+
+Unless the "Authority and reporting" section limits the pass to reporting, fix what the judgment confirms. Fix structure before judging the names and the explanations that depend on it, because a structural fix invalidates a judgment made on the old structure.
+
+### 4. Revise the audit's own edits
+
+The edits are themselves a change and can have the failures that any change can have, so audit what the audit wrote. The scope of this pass is the audit's own edits and what they invalidate, not the files again. A deletion writes nothing, but it makes the text before it and the text after it adjacent. Read both again from the reader's position.
+
+Where a fix changed structure, text that already passed under the old structure has to be judged again. The new structure can also show new cues. A name that the old structure explains and a description of the part that moved are examples.
+
+One failure is caused by the audit itself: preserving the content while keeping the edit small condenses an existing unit instead of rebuilding it. This failure is the "under-scoped change" antipattern with the audit's own edit as the change.
+
+## Authority and reporting
+
+This skill covers both auditing and fixing. When the request excludes edits, such as by asking only for a report, a list, or an evaluation, limit the pass to reporting. Otherwise, fix the confirmed problems by deleting, shortening, moving, or rewriting as the judgment requires. The words "audit" and "review" alone do not exclude edits.
+
+Report the findings, whether the pass fixed them or proposes the fix. For each finding, state its location, the observed problem, and the fix made or proposed. Where a vocabulary concept applies, explain why it applies. Where a fix changes what the text states, say so with the fix, because the reader of the report otherwise takes the fix as a change of wording alone. Also state how the pass was narrowed in scope, because a pass whose scope was narrowed without a statement reads as one that covered everything.
+
+## Editing discipline
+
+- Keep each edit proportional to its purpose, and leave everything that is not being fixed verbatim: same wording, same punctuation, same line breaks, same code. Unnecessary changes make the diff harder to read and risk damaging text that was correct.
+- What is limited is the scope of the pass, not the size of a fix. Where a fix requires the unit to be rebuilt, rebuild it.
+- Because of the additive bias, the auditor tends to fix a problem by adding text, which is often not the best fix. Before adding text, consider whether rewriting the existing text fixes the problem.
+- Because of the defensive bias, the auditor avoids judging a passage unnecessary. The auditor can also make that judgment and then rewrite the passage instead of removing it. Where the audit finds a passage unnecessary, remove it.
+- Before a replacement becomes final, compare it with the original in both directions: everything the original stated is kept, and nothing is stated that the original did not state, unless a finding requires the change. A split counts as a replacement, with its pieces read in place of the original. The usual losses are an omitted qualifier and an omitted relation between clauses. An omitted qualifier leaves a noun phrase stating a broader claim than the original did.
+- A replacement written to make a statement clearer tends to state what the original did not state, because the more specific statement reads as the clearer one. The usual forms are a permission that becomes an instruction, several permitted options that become one, and an example that becomes a rule. A finding that the original is unclear does not by itself require such a change.
+- A replacement keeps the original's notation unless a finding requires the change.
+- A restructure preserves behavior unless a finding requires the change, as a "silent fallback" finding does.
+- A comment-only edit does not always leave behavior unchanged. Type-bearing dialects, such as JSDoc types and Python type comments, are read by static analysis, and a Markdown edit can break links and anchors. Check what the edit could have broken.
+
+## Wording of prose
+
+The `fal-docs-style` skill states the rules for the wording of prose in Japanese and in English. The audit does not check the text against those rules, because copyediting is a separate pass that the writer delegates as the `fal-docs-style-copyedit` skill describes. Audit findings can still concern wording where the judgment needs context outside the text, such as the purpose of the document or the grounds for a claim. The audit's own edits follow the rules of `fal-docs-style`, as any writing does.

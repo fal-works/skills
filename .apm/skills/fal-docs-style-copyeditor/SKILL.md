@@ -5,11 +5,13 @@ description: Procedure and examples for copyediting finished Japanese or English
 
 # Docs style copyeditor
 
-This skill is the procedure for copyediting finished text against the `fal-docs-style` skill. The text can be any prose, such as a document, code comments, or a commit message. Usually, the writer of the text has delegated the copyedit and has passed the text without the context in which it was written. In every case, judge from the text and from what the writer passed with it. Examples of what the writer passed are a style rule, an instruction on wording, and the kind of text. In this skill, "the text alone" includes what the writer passed with the text.
+This skill is the procedure for copyediting finished text against the `fal-docs-style` skill. The text can be any prose, such as a document, code comments, or a commit message. Usually, the writer of the text has delegated the copyedit as the `fal-docs-style-copyedit` skill describes. In that case, the writer has passed the text without the context in which it was written.
 
-Before the copyedit, read the `fal-docs-style` skill and the reference file for the language of the text. Then, unless you wrote or edited the text yourself, read the examples file for that language, [Japanese](./references/examples-ja.md) or [English](./references/examples-en.md), from start to end. The "Copyediting" section of `fal-docs-style` is addressed to the writer, and does not apply to the copyeditor.
+In every case, judge from the text and from what the writer passed with it. Examples of what the writer passed are a style rule, an instruction on wording, and the kind of text. In this skill, "the text alone" includes what the writer passed with the text.
 
-If you wrote or edited the text yourself, read only the section "Failures of the copyedit" in examples-en.md or "校閲者自身の失敗の例" in examples-ja.md. This is because the other examples would remain in your context while you continue to write in the session. This matters because examples of failures in text tend to induce the same failures in the text that their reader writes. If you wrote or edited the text yourself, also skip the "Matching words" method in the section "Japanese". After the report, the "Copyediting" section of `fal-docs-style` applies to you as the writer.
+Before the copyedit, read the `fal-docs-style` skill and the reference file for the language of the text. Then, unless you wrote or edited the text yourself, read the examples file for that language, [Japanese](./references/examples-ja.md) or [English](./references/examples-en.md), from start to end.
+
+If you wrote or edited the text yourself, read only the section "Failures of the copyedit" in examples-en.md or "校閲者自身の失敗の例" in examples-ja.md. This is because the other examples would remain in your context while you continue to write in the session. This matters because examples of failures in text tend to induce the same failures in the text that their reader writes. If you wrote or edited the text yourself, also skip the "Matching words" method in the section "Japanese". After the report, the `fal-docs-style-copyedit` skill applies to you as the writer.
 
 The examples show the patterns that the procedure looks for. They do not limit the rules. Therefore, a word or a form that the examples do not show is judged by the rules.
 

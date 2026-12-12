@@ -12,13 +12,13 @@ A skill's `description` only needs to state what the skill is useful for. Whethe
 
 ## Copyediting
 
-These instructions require a copyedit of the prose that is written or changed in the files of this repository during a task. Prose includes comments and the `description` of a skill. The agent that commits the prose is responsible for the copyedit, or, where nothing is committed, the agent that reports the task to the user. Before the prose is committed or the task is reported as complete, that agent completes the copyedit and the follow-up that the `fal-docs-style` skill describes. A copyeditor's own edits do not require another copyedit.
+These instructions require a copyedit of the prose that is written or changed in the files of this repository during a task. Prose includes comments and the `description` of a skill. The agent that commits the prose is responsible for the copyedit, or, where nothing is committed, the agent that reports the task to the user. Before the prose is committed or the task is reported as complete, that agent completes the copyedit and the follow-up that the `fal-docs-style-copyedit` skill describes. A copyeditor's own edits do not require another copyedit.
 
 ## Rules in `docs/agentic-vocabulary/`
 
 The rules in `docs/agentic-vocabulary/` apply to the following work:
 
-- Changing or reviewing the `fal-agentic-vocabulary` skill or the `fal-agentic-audit` skill
+- Changing or reviewing the `fal-agentic-vocabulary`, `fal-agentic-audit`, or `fal-agentic-auditor` skill
 - Writing or changing a reference, in any other skill, to a name that the `fal-agentic-vocabulary` skill defines, such as the name of a principle or an antipattern
 
 The README of that directory states which documents to read.

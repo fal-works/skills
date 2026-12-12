@@ -1,6 +1,6 @@
 # Authoring the agentic skills
 
-This document states the rules for changing the content and the structure of the `fal-agentic-vocabulary` and `fal-agentic-audit` skills.
+This document states the rules for changing the content and the structure of the `fal-agentic-vocabulary`, `fal-agentic-audit`, and `fal-agentic-auditor` skills.
 
 ## Evaluating changes
 
@@ -10,7 +10,7 @@ The reader of a skill is an LLM working in a demanding context. The context can 
 
 ## What each skill contains
 
-What counts as a failure belongs to the vocabulary skill. How to find a failure and how to weight it belong to the audit skill.
+What counts as a failure belongs to the vocabulary skill. How to find a failure and how to weight it belong to the auditor skill. How the writer has the work audited, and what the writer does with the report, belong to the audit skill.
 
 Which bias generates which antipattern is recorded only in the model.
 
@@ -18,7 +18,7 @@ The vocabulary skill contains no concrete examples. A concrete example is an act
 
 The vocabulary skill refers to a similar node only in two cases. One is where the reference is needed to explain what the node takes as the problem. The other is where the reference prevents the failure of noticing one node and missing the other. A passage whose main purpose is to show how to tell the nodes apart is not written. Without this limit, a reference to a node is added whenever some relation to it exists, and the text grows without need.
 
-Neither skill contains instructions for verification methods that differ by project, such as linting, tests, and builds. A check that applies to any project can be included.
+None of the skills contains instructions for verification methods that differ by project, such as linting, tests, and builds. A check that applies to any project can be included.
 
 ## Structure of the vocabulary skill
 
@@ -50,9 +50,9 @@ A principle can have more than one test.
 
 An antipattern definition is one paragraph. The paragraph contains only the definition, together with any remedy that accompanies it, and begins with a sentence that introduces the name. Content about the antipattern that does not belong in its definition is placed in the prose on applying the principle. That prose precedes the definitions, so it does not use the antipattern's name.
 
-## Structure of the audit skill's reference files
+## Structure of the auditor skill's reference files
 
-The audit skill has one reference file per medium, `code.md` and `documents.md`. Each file has two sections, "Cues" and "Judgment notes." The "Cues" section is organized by cue, not by antipattern, because one observed feature is a cue for several antipatterns.
+The auditor skill has one reference file per medium, `code.md` and `documents.md`. Each file has two sections, "Cues" and "Judgment notes." The "Cues" section is organized by cue, not by antipattern, because one observed feature is a cue for several antipatterns.
 
 - Neither file refers to the other, so that the auditor of one medium reads nothing about the other.
 - The cues of each medium are written for that medium and cover every antipattern that appears in it. An antipattern is left out of one medium's cues only when the concept is specific to the other medium.

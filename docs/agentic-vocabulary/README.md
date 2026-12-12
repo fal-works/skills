@@ -1,6 +1,6 @@
 # Agentic vocabulary
 
-This directory holds the model that the `fal-agentic-vocabulary` and `fal-agentic-audit` skills are based on, and the rules for changing those skills.
+This directory contains the model that the `fal-agentic-vocabulary`, `fal-agentic-audit`, and `fal-agentic-auditor` skills are based on, and the rules for changing those skills.
 
 - `metamodel.md` defines what the model can contain, including the rules for naming its nodes.
 - `model.yaml` holds the model: the biases, the antipatterns, the principles, and their relations.
@@ -9,6 +9,6 @@ This directory holds the model that the `fal-agentic-vocabulary` and `fal-agenti
 
 Which documents to read depends on the work:
 
-- A change to the model, or to the content or the structure of either skill: `authoring.md`, `metamodel.md`, and `model.yaml`.
-- Any change to the text of either skill, including a check of its wording: `style.md`.
+- A change to the model, or to the content or the structure of any of these skills: `authoring.md`, `metamodel.md`, and `model.yaml`.
+- Any change to the text of any of these skills, including a check of its wording: `style.md`.
 - A reference, in any other skill, to a name that the vocabulary skill defines: the "Names" section of `style.md`.

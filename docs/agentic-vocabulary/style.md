@@ -1,12 +1,12 @@
 # Style of the agentic skills
 
-This document states the style conventions for the `fal-agentic-vocabulary` and `fal-agentic-audit` skills. The conventions for names also apply wherever other skills refer to the names that the vocabulary skill defines.
+This document states the style conventions for the `fal-agentic-vocabulary`, `fal-agentic-audit`, and `fal-agentic-auditor` skills. The conventions for names also apply wherever other skills refer to the names that the vocabulary skill defines.
 
 For a question that these conventions do not cover, the rules of the `fal-docs-style` skill apply.
 
 ## Punctuation and labels
 
-In the vocabulary skill and the audit skill, a comma or a period that follows quoted text goes inside the quotation marks, as in `Suspect "overlong block."`. The list of biases in the vocabulary skill begins each item with a bold label that ends in a period. These conventions take precedence over the corresponding rules of `fal-docs-style`.
+In the vocabulary skill, the audit skill, and the auditor skill, a comma or a period that follows quoted text goes inside the quotation marks, as in `Suspect "overlong block."`. The list of biases in the vocabulary skill begins each item with a bold label that ends in a period. These conventions take precedence over the corresponding rules of `fal-docs-style`.
 
 ## Register
 
@@ -37,7 +37,7 @@ A construction that states the kind can replace the kind word, as in the sentenc
 
 An antipattern name can appear without quotation marks and kind word only where it has already appeared with its kind word in the same passage. How far a passage extends depends on the text, and a paragraph is typical. The definition paragraph of another antipattern is a separate passage.
 
-A heading that names a principle or an antipattern shows its kind. A principle's heading has the form `Principle of X`, with nothing else, as in the sections of the vocabulary skill. An antipattern's heading has the form `The "x" antipattern`, as in the judgment notes of the audit skill.
+A heading that names a principle or an antipattern shows its kind. A principle's heading has the form `Principle of X`, with nothing else, as in the sections of the vocabulary skill. An antipattern's heading has the form `The "x" antipattern`, as in the judgment notes of the auditor skill.
 
 A group heading of the vocabulary skill is not a name, so it is not bold, carries no kind word, and is not referred to from the prose.
 
