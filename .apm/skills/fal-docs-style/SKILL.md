@@ -158,7 +158,7 @@ In the sentence that introduces or contains an enumeration, state what it lists.
 
 A reference to another passage by position, order, count, or recency does not identify its target and can become wrong when the text changes. The exception is a target directly adjacent to the reference, such as a list that directly follows its introduction. A number in a numbered list is also a name where the reference names the list. An example is "cause 1 in the list of causes".
 
-A short reference, such as a demonstrative or a pronoun, is clear only where one target fits it at that point. This is usually so where the preceding sentence names the target.
+A short reference, such as a demonstrative or a pronoun, is clear only where one target fits it at that point. This is usually so where the preceding sentence names the target. A noun that refers to one specific thing without naming it is also a short reference. The reader takes such a noun, and a noun after a demonstrative, in its ordinary sense, so that sense has to fit the target.
 
 ### Keep the logic of a restated rule
 

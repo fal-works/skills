@@ -39,7 +39,7 @@ Reading alone misses some failures because you can infer what the text does not 
 3. Check the rules under "Terms". Compare each later mention of a term that you noted in step 1 with its first mention. Also read each defined term by the ordinary sense of its words and of the whole name, and compare that reading with the definition.
 4. Check the rules under "Sentences". In English, count the words of each sentence.
 5. Check the rules under "Relations between parts". Search the text for dashes, semicolons, colons, and parentheses, and read each enumeration and each example in turn.
-6. Check the rules under "References". Test each reference in turn, including each demonstrative and pronoun, because any of them can fail to identify its target.
+6. Check the rules under "References". Test each reference in turn, including each demonstrative, each pronoun, and each noun that refers to one specific thing. This is because any of them can fail to identify its target.
 7. Check the rules under "Paragraphs, lists, and tables". Count the sentences of each paragraph, and the sentences and points of each list item.
 8. Check the rules under "Notation". Search for each kind of symbol that the rules cover.
 9. Check each replacement before it becomes final, as "Replacement check" describes.
@@ -51,7 +51,8 @@ For Japanese text, also use the following methods:
 
 - Matching words: In step 2, first search the text for each word in the section "誤用されやすい語の一覧" of the Japanese examples file. Search a verb by its stem, so that its conjugated forms are found. Read the entry for each word found.
 - Back-translation: In step 2, translate a phrase that reads oddly back into English. Where a natural English expression appears, suspect a calque, and check whether the phrasing is established in Japanese. Where it is not, and the text settles the meaning, restate the meaning in Japanese. Where the text does not settle the meaning, report the phrasing.
-- Adnominal clauses: In step 4, read each adnominal clause as a sentence of its own.
+- "の" phrases: In step 2, check each phrase of the form "A の B" for whether the text settles how A and B relate.
+- Adnominal clauses: In step 4, list each noun that a clause with its own subject and predicate modifies, and check each against the rules. Also read each adnominal clause as a sentence of its own.
 - Replacement check: In the replacement check, also check the limits that a modifier sets on a noun in the original. Removing a modifier leaves a noun phrase that refers to more than the original did. Also check the scope of a topic marked by "は".
 
 ## Replacement check
