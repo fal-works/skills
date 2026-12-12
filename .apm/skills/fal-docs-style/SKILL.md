@@ -184,7 +184,9 @@ Where a paragraph has more than six sentences, first check whether it contains c
 
 ### Choose between a sentence, a list, and a table by the material
 
-Keep a few short items inline in a sentence. Where the inline form stops being readable, use a list. Use a table only where each item has three or more attributes, such as a name, a type, and a description. Put short facts in the cells of a table, and put explanations in the surrounding prose. Keep connected reasoning in prose, because the items of a list do not state how they relate.
+Where the text enumerates parallel items that each state something, such as causes, cases, or steps, put them in a list. Do so even where there are only two items. An item states something where it is a clause, or a noun phrase with a description of its own. Where each item is a short word or phrase, such as a name, keep the items inline. Also keep them inline where a list does not fit, such as inside a list item or a table cell. Where each item needs a paragraph of its own, write the paragraphs as prose rather than as list items.
+
+Use a table only where each item has three or more attributes, such as a name, a type, and a description. Put short facts in the cells of a table, and put explanations in the surrounding prose. Keep connected reasoning in prose, because the items of a list do not state how they relate.
 
 ### Make the items of a list parallel
 
