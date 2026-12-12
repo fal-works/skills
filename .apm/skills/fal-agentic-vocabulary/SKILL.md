@@ -22,7 +22,7 @@ The vocabulary applies throughout the work, whether or not anything invokes it.
 
 A difficulty in the work is one occasion for consulting the vocabulary. A problem that local adjustment does not solve is usually a sign of one of the failures named in the sections that follow. Examples include a name that remains unsatisfactory, content that does not fit the structure, and an urge to qualify a statement or to keep material. The response is to consult the definition rather than to continue the local adjustment. A critique that questions one of the work's premises counts as the same kind of signal.
 
-Feedback from the user is another occasion for consulting the vocabulary. A remark can name a concern directly, or describe only its symptom. For example, a complaint about a name is usually about the structure that the name is meant to express, a case to which the Structural naming principle applies. Any concern in the vocabulary can be raised this way.
+Feedback from the user or from a reviewer is another occasion for consulting the vocabulary. A remark can name a concern directly, or describe only its symptom. For example, a complaint about a name is usually about the structure that the name is meant to express, a case to which the Structural naming principle applies. Any concern in the vocabulary can be raised this way. A remark is applied according to the reason for it, a case to which the Applicability principle applies. A revision made in answer to a remark is itself a change, and the principles apply to it as they apply to the original work.
 
 Under the Applicability principle, an antipattern name applies when the defined failure occurs, not merely when the case resembles a form mentioned in the definition. Each name identifies one kind of problem, so several names can apply to one case.
 
@@ -169,11 +169,13 @@ The principle can be overapplied by weakening a statement that the grounds suppo
 
 ### Principle of Applicability
 
-Applicability requires that what is already established be applied to a case according to the reason for which it was established. Examples of what is established are a rule, a decision, a criterion, and a named concept. Neither the wording of what is established nor the appearance of the case determines which cases it covers.
+Applicability requires that what is already established be applied to a case according to the reason for which it was established. Examples of what is established are a rule, a decision, a criterion, a named concept, and a correction that the user or a reviewer has made. Neither the wording of what is established nor the appearance of the case determines which cases it covers.
 
 The test is to state the reason, and then to show that the reason applies to the case. Where the reason cannot be stated, what is established is not yet understood well enough to be applied.
 
 A case can resemble the established wording, or resemble a case that is already covered. Either resemblance is weak evidence that the reason applies. The writer describes the case while reading the established wording, so the description adopts that wording. The case is therefore first described without the established wording.
+
+A correction usually points to a failure through a location, an example, or a form of wording. These show where the failure appeared, not how far it extends. The failure can be present wherever the reason for the correction applies, including places that the correction did not name. Removing or avoiding the form of wording that the correction mentioned can leave the failure in those places. Doing so can also change text where the failure did not occur.
 
 The **"false analogy"** antipattern applies what is established to a case because the case resembles the established wording or a case already covered, without checking that the reason applies there. What is established can be correct and exactly quoted, so nothing in the text shows the error.
 

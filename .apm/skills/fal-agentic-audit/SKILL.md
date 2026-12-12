@@ -33,7 +33,11 @@ An edit that the reviewer makes after the fresh pass is a change that no fresh p
 
 Scope starts with the files that a just-finished change touched or the files that the user names. It includes related material needed to judge the work. Preexisting text is in scope, not only the text that the current change touched.
 
-Within that scope, the regions do not have equal risk. Where there is a change to audit, the risk is in the changed text and at the boundaries where it adjoins the existing text. A reading of the change alone misses the risk at those boundaries. A defect that the user points to is the starting point of the pass and not its scope, because text that shows one antipattern usually shows others. Include the text around it in the scope. Without a change or a defect that the user points to, this step sets no focus. The end-to-end read of step 2 shows where to look.
+Within that scope, the regions do not have equal risk. Where there is a change to audit, the risk is in the changed text and at the boundaries where it adjoins the existing text. A reading of the change alone misses the risk at those boundaries.
+
+A defect that the user points to is the starting point of the pass. It limits neither the scope of the pass nor the kinds of failure that the pass judges. This is because text that shows one antipattern usually shows others. Include the text around that defect in the scope.
+
+Without a change or a defect that the user points to, this step sets no focus. The end-to-end read of step 2 shows where to look.
 
 ### 2. Read each file end-to-end
 
