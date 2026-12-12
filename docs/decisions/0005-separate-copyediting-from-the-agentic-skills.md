@@ -1,7 +1,7 @@
 ---
 status: accepted
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Separate copyediting from the agentic skills
@@ -31,6 +31,8 @@ The boundary between the new skills and the agentic skills is whether the text a
 `fal-write-ja` and `fal-improve-ja` are merged into the new skills and removed. `fal-write-ja` required a proofread after any substantial writing. `fal-docs-style` instead requires a copyedit when the user asks for one. It also requires one when the user invokes the skill with no other request after the agent writes or edits text in the session. Each user or project sets other triggers, such as substantial writing, in its own configuration.
 
 `fal-agentic-vocabulary` no longer contains antipatterns whose judgment the text alone settles, and `fal-agentic-audit` no longer has cues for them. The identifier cues of `fal-agentic-audit` remain and refer to the Structural naming principle, because naming an identifier needs the namespace of the code. The new skills do not use the antipattern names of `fal-agentic-vocabulary`. The dependency is therefore one-way, from the agentic skills to `fal-docs-style`.
+
+ADR 0006 places the instructions for delegating a copyedit in `fal-docs-style-copyedit` instead of `fal-docs-style`.
 
 ### Consequences
 
