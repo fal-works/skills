@@ -55,6 +55,8 @@ Cues help locate possible failures and identify the antipatterns to suspect or t
 
 Judge each suspected failure against the vocabulary's definitions and the relevant judgment notes. A cue alone does not establish a finding. The available evidence sometimes cannot settle the judgment. Concerns can also conflict over the same text, so judge which concern takes precedence in the case.
 
+A fresh context removes the session but not the auditor's ability to infer. The auditor can still infer a meaning that the text does not give. Examples are the meaning of an undefined term or notation, and of a phrase used for more than its words state. That the auditor understood a passage therefore does not show that its reader can. Where a judgment depends on what the reader can tell, the auditor finds the place that tells it. That place is in the text or in a namespace that the reader has.
+
 Unless the "Authority and reporting" section limits the pass to reporting, fix what the judgment confirms. Fix structure before judging the names and the explanations that depend on it, because a structural fix invalidates a judgment made on the old structure.
 
 ### 4. Revise the audit's own edits
