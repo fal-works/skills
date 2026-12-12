@@ -9,7 +9,11 @@ This skill states how the writer of a finished change has it audited against the
 
 ## Delegate the audit to a fresh context
 
-An auditor that has access to the session in which the change was made has the writer's knowledge rather than the reader's. When practical, therefore, delegate the audit to a new session or subagent that has no access to that session. Have the new session or subagent apply the `fal-agentic-auditor` skill. This skill calls such a session or subagent a "fresh context," an audit in it a "fresh audit," and its auditor the "fresh auditor." When delegating is not practical, run the audit in the current session by the procedure of that skill.
+An auditor that has access to the session in which the change was made has the writer's knowledge rather than the reader's. When practical, therefore, delegate the audit to a new agent that has no access to that session. The agent can be a subagent or a new session, and it can run on another model or in another application. This skill calls such an agent a "fresh context," an audit by it a "fresh audit," and its auditor the "fresh auditor." When delegating is not practical, run the audit in the current session by the procedure of the `fal-agentic-auditor` skill.
+
+The instructions of the user, or the configuration of the user or of the project, can assign the audit to a particular agent. In that case, delegate the audit to a new instance of that agent. The assignment can call the task by another name, such as "review." Where no agent is assigned, choose any new agent that is available and has no access to the session in which the change was made. Where the assigned agent is not available, delegate as though no agent were assigned, and tell the user which agent was used instead.
+
+Have the fresh context apply the `fal-agentic-auditor` skill, which the auditor reads together with the `fal-agentic-vocabulary` skill. Where the fresh context does not have these skills, pass it their files, including their reference files.
 
 The fresh context still needs a description of the change itself. The description states which files and regions the change touched, and what the change did to them. The auditor determines the focus of the audit from that description. A diff is sufficient.
 
