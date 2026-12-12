@@ -83,6 +83,8 @@ Where neither a statement nor the kind of unit identifies the purpose, the purpo
 
 The test is to name what the unit is for, on grounds other than what the unit currently includes, and then to state how the content under judgment serves it.
 
+What a unit is for can fix the point in time that the unit describes. Examples are a recorded moment, and the state before or after a process. A statement in the unit holds at that point, unless it names another point that it is about. A later change to the subject of the unit, or a decision about that subject, does not change a recorded moment.
+
 Where no existing unit is for the content, and the content is still worth its cost under the Necessity principle, the writer proposes a new unit or a change to the structure, or reports the content to the user. The urge to place such content in the unit under edit is the signal that the Redesign principle describes.
 
 The **"off-purpose content"** antipattern is content that does not serve what its unit is for. The content can be true, and it can match the subject of the unit. Its usual cause is that the unit was under edit when the content arose. A reader does not look for content of that kind in the unit, so the content can remain unread. Content that is worth its cost belongs in a unit that exists for it.
