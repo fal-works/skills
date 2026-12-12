@@ -17,6 +17,8 @@ Have the fresh context apply the `fal-agentic-auditor` skill, which the auditor 
 
 The fresh context still needs a description of the change itself. The description states which files and regions the change touched, and what the change did to them. The auditor determines the focus of the audit from that description. A diff is sufficient.
 
+For an artifact that the change touched or that the user names, the repository can fail to show who reads it and what that reader uses it for. In that case, pass these as well. That reader knows both, so this information does not give the auditor the writer's knowledge.
+
 Where the request of the user sets any of the following for the audit, pass it as well:
 
 - The files that the user names, which are in the scope of the audit.
