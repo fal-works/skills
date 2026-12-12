@@ -40,7 +40,7 @@ Reading alone misses some failures because you can infer what the text does not 
 4. Check the rules under "Sentences". In English, count the words of each sentence.
 5. Check the rules under "Relations between parts". Search the text for dashes, semicolons, colons, and parentheses, and read each enumeration and each example in turn.
 6. Check the rules under "References". Test each reference in turn, including each demonstrative, each pronoun, and each noun that refers to one specific thing. This is because any of them can fail to identify its target.
-7. Check the rules under "Paragraphs, lists, and tables". Count the sentences of each paragraph, and the sentences and points of each list item.
+7. Check the rules under "Paragraphs, lists, and tables". Count the sentences of each paragraph, and the sentences and points of each list item. Compare the form and the layout of each list item with those of its siblings.
 8. Check the rules under "Notation". Search for each kind of symbol that the rules cover.
 9. Check each replacement before it becomes final, as "Replacement check" describes.
 10. Read the text around your edits again. This is because a deletion makes the text before it and the text after it adjacent. A split or a reordering also changes what precedes each sentence.

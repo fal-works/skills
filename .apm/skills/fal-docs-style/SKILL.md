@@ -188,7 +188,7 @@ Keep a few short items inline in a sentence. Where the inline form stops being r
 
 ### Make the items of a list parallel
 
-Make the items of one list the same kind of thing, in the same grammatical form. Give each item one point, usually stated in a sentence or two. Where an item needs several points, give each point its own item, or write the material as prose. Where the material is long, write the prose under a heading of its own.
+Make the items of one list the same kind of thing, in the same grammatical form and the same layout. For example, where sibling items put their content in items nested under them, an item with only one point of content also puts that point in a nested item. Give each item one point, usually stated in a sentence or two. Where an item needs several points, give each point its own item, or write the material as prose. Where the material is long, write the prose under a heading of its own.
 
 ### Introduce a list with a complete sentence
 
