@@ -97,7 +97,7 @@ Judge a coined term also by whether it lets the reader recall the concept. A coi
 
 A general-purpose word, such as one that means "element", "layer", or "component", conveys only its everyday sense. Where the document makes such a word the fixed name of one concept, two problems can occur. One is that the reader cannot tell the boundary of the concept from the word and its context. The other is that the name conflicts with a use of the word in its everyday sense in the same document.
 
-A definition lets the reader look up what the name refers to, but it solves neither problem. Where either problem occurs, name the concept with a qualified term, such as one that states what the concept belongs to or what it does. However, a general-purpose word used in its everyday sense is ordinary where the context determines what it refers to.
+A definition lets the reader look up what the name refers to, but it solves neither problem. Where either problem occurs, name the concept with a qualified term, such as one that states what the concept belongs to or what it does. Where no qualified term fits, quote the word at each use, as "Use quotation marks for their roles, and not for an implied meaning" states. However, a general-purpose word used in its everyday sense is ordinary where the context determines what it refers to.
 
 ### Repeat a defined term in full
 
@@ -202,9 +202,13 @@ Make the first sentence under a heading add to the heading, such as by stating t
 
 ## Notation
 
-### Use quotation marks for a term at its introduction and for a word discussed as a word
+### Use quotation marks for their roles, and not for an implied meaning
 
-Do not use italics for a term at its introduction or for a word discussed as a word. This is because some writing systems, such as that of Japanese, have no italic form. Do not use quotation marks for emphasis, or to make a word look like an established term.
+Use quotation marks for a direct quotation in a sentence, for a term at its introduction, and for a word or phrase discussed as such. Avoiding other uses of quotation marks is no reason to omit them in these roles. Another notation can take their place, such as inline code for a code symbol, or a block quotation. Do not use italics for a term at its introduction or for a word or phrase discussed as such. This is because some writing systems, such as that of Japanese, have no italic form.
+
+Do not use quotation marks for emphasis, for an implied, figurative, or ironic meaning, or to make a word look like an established term. State the intended meaning in words instead.
+
+A term is usually quoted only at its introduction. The exception is an ordinary word or phrase that the document has had to give a meaning of its own, because no qualified term fits. The reader can take each use of such a term in its ordinary sense. Therefore, quote the term at each use, so that the reader can tell it from the ordinary word or phrase.
 
 ### Use bold only for a role that the document gives it
 
