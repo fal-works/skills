@@ -14,6 +14,10 @@ A skill's `description` only needs to state what the skill is useful for. Whethe
 
 These instructions require a copyedit of the prose that is written or changed in the files of this repository during a task. Prose includes comments and the `description` of a skill. The agent that commits the prose is responsible for the copyedit, or, where nothing is committed, the agent that reports the task to the user. Before the prose is committed or the task is reported as complete, that agent completes the copyedit and the follow-up that the `fal-docs-style-copyedit` skill describes. A copyeditor's own edits do not require another copyedit.
 
+## Auditing
+
+These instructions also require an audit of each change to a skill in `.apm/skills/`, including its reference files and its `description`. The agent that is responsible for the copyedit under "Copyediting" is responsible for the audit as well. Before the change is committed or the task is reported as complete, that agent has the change audited as the `fal-agentic-audit` skill describes. That agent also completes the review with the session context that the skill describes. As that skill states, the copyedit of the change follows the audit.
+
 ## Rules in `docs/agentic-vocabulary/`
 
 The rules in `docs/agentic-vocabulary/` apply to the following work:
