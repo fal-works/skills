@@ -74,6 +74,6 @@ Every sentence of a message costs the reader attention, so a sentence that the r
 ### Accuracy
 
 - Write the message from the changes that the commit contains, such as the staged diff, not from memory, a plan, or an earlier draft.
-- Use a type prefix, if any, only where the diff fits its meaning. For example, `refactor` means that the behavior is unchanged, so a change in output, in accepted input, or in the errors thrown is not a refactor.
+- Use a type prefix that matches the diff, such as `fix:` or `feat:`. For example, `refactor` means that the behavior is unchanged, so a change in output, in accepted input, or in the errors thrown is not a refactor.
 - Describe what this commit does. Do not claim an effect that a later commit completes, and do not describe future work.
 - Keep the terms and the spelling of identifiers as they are in the code at that commit, so that a reader can search the code for them.
