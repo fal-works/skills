@@ -18,7 +18,7 @@ These instructions require a copyedit of the prose that is written or changed in
 
 The rules in `docs/agentic-vocabulary/` apply to the following work:
 
-- A change to, or a review of, the `fal-agentic-vocabulary` skill or the `fal-agentic-audit` skill
+- Changing or reviewing the `fal-agentic-vocabulary` skill or the `fal-agentic-audit` skill
 - Writing or changing a reference, in any other skill, to a name that the `fal-agentic-vocabulary` skill defines, such as the name of a principle or an antipattern
 
 The README of that directory states which documents to read.
