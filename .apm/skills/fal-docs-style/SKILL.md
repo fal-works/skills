@@ -135,9 +135,13 @@ A dash or a semicolon joins the parts without stating how they relate. So does a
 
 The same applies between adjacent sentences. Where a sentence contrasts with the preceding one, follows from it, or turns to another topic, begin it with a connective that states the relation. A repeated phrase or a pair of opposite words does not state the relation.
 
-### Use a colon only after a list introduction or a label
+### Use a colon only after a label or the introduction to an enumeration
 
-A colon can end a sentence that introduces a list written on its own lines. It can also follow a label. Examples are a label at the start of a line or of a list item, and one at the start of the content of parentheses. Inside a running sentence, do not attach an enumeration or an elaboration with a colon. Write that content as a sentence of its own, or as a list. Join a label to its content with a colon rather than a dash.
+A colon can follow a label. A label is a word or a short noun phrase that names what follows it, as a heading does. It can be at the start of a line, of a list item, of the content of parentheses, or of a sentence in a paragraph. Join a label to its content with a colon rather than a dash.
+
+A colon can also follow a complete sentence that introduces an enumeration. The enumeration can be a list on lines of its own. Where its items are words or phrases rather than sentences, they can instead follow the colon on the same line.
+
+Do not end a statement with a colon and continue on the same line with another statement. Such a colon leaves the reader to infer how the statements relate, as a dash or a semicolon does. Write the second statement as a sentence of its own, or put its content in a list. Where "State how clauses and sentences relate" requires a connective, state the relation with one.
 
 ### Use parentheses only where the relation is clear
 

@@ -35,7 +35,7 @@ This file collects examples of the failures that a copyeditor identifies in Engl
   - Rule: "State how clauses and sentences relate"
   - Note: "which" can refer to "the cached value" or to the whole preceding clause. A cached value cannot update the access time, so the text settles that "which" refers to the clause. The clause that "which" introduces appends a second fact without stating how the two facts relate. Where the text settles the relation, rewrite the sentence so that it states the relation. An example is "When the function returns the cached value, the function also updates the access time." Where the text does not settle the relation, report the sentence and ask how the two facts relate.
 - "To do this: run the script."
-  - Rule: "Use a colon only after a list introduction or a label"
+  - Rule: "Use a colon only after a label or the introduction to an enumeration"
   - Rewording: "To do this, run the script."
 - "Returns X (when the cache is enabled)."
   - Rule: "Use parentheses only where the relation is clear"
