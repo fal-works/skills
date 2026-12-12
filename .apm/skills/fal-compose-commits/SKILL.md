@@ -21,9 +21,11 @@ The subject tests this principle. When the subject has to join two changes that 
 
 Commit boundaries follow the units of change, not the stages or the order of the work. For example, an implementation and the fix of the tests that it broke are one change. As two commits, neither makes sense on its own.
 
-### Keep the build and the tests passing at every commit
+### Keep each commit from breaking the build or a test
 
-At each commit in the history, the build and the tests pass. A change comes after the changes that it depends on. A broken commit in the middle of the history prevents a search for the commit that caused a defect, as with `git bisect`.
+Each commit builds where its parent builds, and no test fails at the commit unless that test already fails at the parent. A change comes after the changes that it depends on. A commit that breaks the build or a test hinders a search for the commit that caused a defect, as with `git bisect`. This principle therefore applies to the commits that remain in the history.
+
+The project's documents or settings, or the user, can state that the commits of a branch are squashed into one when the branch is merged. Only the state at the end of such a branch remains, and its commits serve only its review. Therefore, they do not have to meet this principle. A test that detects a defect can then be in a commit before the fix. This placement lets the reviewer see the test fail without the fix. This placement is an exception to "Give each commit one change that stands on its own" and "Draw the boundaries by the changes, not by the work".
 
 ### Separate mechanical changes from changes in behavior
 
@@ -39,7 +41,7 @@ When the commits are planned before implementation, the implementation can show 
 
 ### Check each intermediate commit of a division made after the work
 
-When changes are divided into several commits after the work, check that each intermediate commit builds and passes the tests. The state at such a commit may never have existed during the work, and in that case no one has tested it.
+When changes are divided into several commits after the work, check each intermediate commit against "Keep each commit from breaking the build or a test". The state at such a commit may never have existed during the work, and in that case no one has tested it.
 
 ## Message
 
