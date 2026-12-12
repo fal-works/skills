@@ -77,7 +77,7 @@ A word that refers to the time of writing becomes false or meaningless as time p
 
 ### Introduce a term before using it
 
-A term can take its meaning from its words, its context, the usage of the field, or a definition that the reader can reach. An example of a definition that the reader can reach is one in the project's documents. Where none of these gives the meaning, define the term at its first appearance. A term that the document coins, or uses in a narrower sense than usual, often meets this condition.
+A term can take its meaning from its words, its context, the usage of the field, or a definition that the reader can reach. An example of a definition that the reader can reach is one in the project's documents. Where none of these gives the meaning, define the term at its first appearance. A term that the document coins often meets this condition. So does a word or a phrase that the document uses for more or for less than its words state. The same applies to a symbol that represents a value, such as a letter in a notation.
 
 ### Count a project term as established only on clear evidence
 
@@ -85,9 +85,13 @@ A term that the project's documents define and use consistently can be used, eve
 
 ### Coin a term only for a recurring concept
 
-Coin a term only where the text refers to the concept repeatedly. Each coined term is one more definition for the reader to learn, so keep coined terms few.
+Coin a term only where the text refers to the concept repeatedly. Each coined term is one more definition for the reader to learn, so keep coined terms few. However, the descriptive phrase that the term would replace also has a cost, which the reader pays at each use. For example, the phrase can make each sentence that contains it hard to read. Weigh that cost against the cost of the definition.
 
-Judge a coined term by whether it lets the reader recall the concept. A coined term taken from an incidental feature of the concept does not.
+### Name a concept with words that read as the concept
+
+A reader takes a term first by its words, and a definition does not remove that reading. A word of the name, or the words read together, can ordinarily mean something that conflicts with the concept. In that case, the reader misreads the term even with the definition available. Choose a name whose ordinary reading fits the concept, and check the name as a whole as well as each of its words.
+
+Judge a coined term also by whether it lets the reader recall the concept. A coined term taken from an incidental feature of the concept does not.
 
 ### Do not make a general-purpose word the name of one concept
 
