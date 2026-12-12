@@ -37,6 +37,7 @@ A cue marks where to suspect an antipattern or where to apply a principle. Each 
 ### Structure
 
 - A paragraph over six sentences, the limit of the `fal-docs-style` skill, or a list item that makes more than one point. Suspect "overlong block."
+- A paragraph or a list item of roughly 500 or more characters of Latin-script text, or of fewer characters in a denser script. Suspect "overlong block."
 - A heading that needs "and" to cover its body. Suspect "split focus."
 - A document serving two roles, such as a tutorial that also serves as a reference. Suspect "split focus."
 - A document containing material of another genre, such as a README with changelog entries. Suspect "off-purpose content" and "misplacement."
