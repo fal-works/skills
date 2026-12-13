@@ -39,6 +39,10 @@ Before reporting a change as complete, apply the `fal-agentic-audit` skill to it
 After the audit of a change that includes a substantial amount of prose, delegate a copyedit as the `fal-docs-style-copyedit` skill describes.
 ```
 
+## Using with pstack
+
+[docs/using-with-pstack.md](docs/using-with-pstack.md) gives example instructions for using the skills of this package together with [pstack](https://github.com/cursor/plugins/tree/main/pstack), another set of agent skills. The example instructions are for a file such as `CLAUDE.md` or `AGENTS.md`.
+
 ## Design documents
 
 - [docs/decisions](docs/decisions/): ADRs that record structural decisions about this skill collection.
