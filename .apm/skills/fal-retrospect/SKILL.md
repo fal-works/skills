@@ -22,7 +22,9 @@ Write the replies, files, and report for this retrospective in the user's langua
 
 Assume that the context of this retrospective will be compacted into a summary several times. A summary omits details, and afterward you cannot tell from the summary which details are missing. Therefore, save everything needed for later work in files, and work from those files rather than from your memory or a summary.
 
-Save the files in a single directory whose contents persist after the computer restarts. Record each of the following as soon as it becomes available:
+Save the files in a single directory whose contents persist after the computer restarts. The directory must be outside any Git repository or already ignored by Git, because the files contain conversations that must not be committed by mistake.
+
+Record each of the following as soon as it becomes available:
 
 - The verbatim text of the user's messages in this retrospective, beginning with the request
 - The conversation from the past session
