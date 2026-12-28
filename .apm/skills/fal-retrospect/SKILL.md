@@ -16,27 +16,30 @@ A retrospective has no predetermined correct answer. The user's own view can als
 
 Write the replies, the files, and the report of this retrospective in the user's language.
 
-## Read the conversation of the past session
+## Read the conversation from the past session
 
 Find the record of the session that the user named. Products that run agents often store such a record, for example as a transcript file, or can export one. If you cannot find the record, ask the user for its location or for an export.
 
-From the record, write the user's messages and the agent's replies to a file, verbatim and in order. Include the messages that the user sent while the agent was working. This is because a product can store them in a different form from the other messages. Then read the file from start to end.
+From the record, write the user's messages and the agent's replies to a file, verbatim and in order. Include entries that a product can store in a different format from other messages. Examples are the messages that the user sent while the agent was working and the user's answers to the agent's questions. Then read the file from beginning to end.
 
-For a session of Claude Code, the bundled script extracts these messages and replies:
+For a Claude Code session, the bundled script extracts the conversation, including those messages and answers:
 
 ```sh
-python3 <directory of this skill>/scripts/claude-session-text.py <session name or ID> --project <working directory of the session> > <output file>
+python3 <directory of this skill>/scripts/claude-session-text.py <session name or ID> > <output file>
 ```
 
-The script searches `~/.claude/projects`. Its `--help` option describes the other options.
+A single session can consist of several transcripts with the same name, whereas an ID selects only one transcript. Therefore, find all transcripts for the session first. Run the script with `--list` and the name or the ID, or with `--list --project <directory in which the session ran>`. The list shows the ID, start time in UTC, initial working directory, and names of each transcript. For a transcript without a name, it shows a generated title.
 
-A name selects only the messages written while the session had that name, and a session ID selects only one transcript file. A session can also continue in another transcript file under the same name. Therefore, first run the script with `--list` and the same `--project`. With these options, the script shows the session ID of each transcript file and the session names recorded in it.
+Then pass the name or the title to the script. If that name or title also selects transcripts from other sessions, pass the IDs of the transcripts that belong to the session instead.
 
-If a transcript file with the name that the user gave also has another name, do not pass a name. Instead, run the script once for the session ID of each transcript file with the name that the user gave.
+In either of the following cases, extract the missing content yourself from the transcripts in `~/.claude/projects`:
 
-If the script does not find the session, or if its output contains no messages from the user, extract the conversation from the record yourself.
+- The session is not in the list for its directory.
+- The script prints a warning.
 
-Where the conversation does not show why something happened, also read the record of the agent's thinking and operations for that part of the session. Do not read that record for any other part.
+Where the conversation does not show why something happened, also read the record of the agent's thinking and operations for that part of the session. Do not read that record for any other part of the session. This is because most of it consists of tool inputs and outputs and would fill the context.
+
+For a Claude Code session, use the script's `--details`, `--since`, and `--until` options to print that part. Entries that the script never prints, such as the output of hooks, are only in the transcript itself. The script does not read subagent transcripts, which are located in the session's `subagents` directory.
 
 ## State only your understanding of the problem in the first reply
 
