@@ -91,7 +91,7 @@ Therefore, reread the user's messages and your understanding of the problem from
 - Before you choose candidates for the main proposal
 - Before you write the report
 
-Start from the version of your understanding of the problem that the user last confirmed. If the user has not confirmed any version, start from the first version. In either case, apply any later corrections from the user. The elements of your understanding are what the user wanted, what the user had difficulty with, and what you inferred about them. Check whether your work still addresses each element. Also check each element that you added later.
+The "baseline" is the version of your understanding of the problem that the user last confirmed. If the user has not confirmed any version, the baseline is the first version. In either case, the baseline includes any later corrections from the user. The elements of your understanding are what the user wanted, what the user had difficulty with, and what you inferred about them. Check whether your work still addresses each element of the baseline and each element that you added and that is not in the baseline.
 
 If your work no longer addresses an element, either address it again or record why you omitted it. Omitting an element is not an error in itself, but the report must inform the user of the omission.
 
@@ -103,7 +103,12 @@ Choose a measure that adds a rule or procedure as the main proposal only if you 
 
 Try a measure only to learn what existing records do not show, or to produce a concrete example to show the user.
 
-Have another agent argue against each candidate for the main proposal. This agent can be a subagent or a new session on any model. Skip this step only if you have no way to start another agent. Give the agent only the measure, the part of the problem that the measure is intended to solve, and the material that the measure is based on. An example of that material is the record of the past session. Do not tell the agent that you intend to recommend the measure.
+Have another agent argue against each candidate for the main proposal. This agent can be a subagent or a new session on any model. Skip this step only if you have no way to start another agent. Do not tell the agent that you intend to recommend the measure. Give the agent only the following:
+
+- The measure, and the part of the problem that it is intended to solve
+- The baseline, and each difference between it and your current understanding of the problem
+- The recorded text of the user's messages in this retrospective
+- The material that the measure is based on, such as the file that contains the conversation from the past session
 
 A counterargument can claim that your understanding of the problem is wrong. In that case, changing only how you try or word the measure is not sufficient. Either revise your understanding of the problem or establish why the counterargument does not hold. In either case, include the counterargument and your judgment in the report.
 
@@ -121,26 +126,29 @@ Finally, whether or not you wrote a second proposal, check the recorded text of 
 
 ## Write the report
 
-Write the report so that a reader who has not followed this retrospective can understand it in one reading. Do not use abbreviations or labels that you coined during the retrospective. When you mention a past situation, describe what happened rather than stating only when it occurred.
+Write the report so that a reader who has not followed this retrospective can understand it in one reading. Do not use abbreviations or labels that you coined during the retrospective, or terms that only this skill defines, such as "baseline". When you mention a past situation, describe what happened rather than stating only when it occurred.
 
 When the draft is complete, have a new agent review it before you give it to the user. Use an agent with no prior knowledge of this retrospective. Give it only the draft, and ask it to identify each passage whose meaning it cannot determine. Then revise those passages. Skip this check only if you have no way to start another agent.
 
 Begin the report with the following:
 
-- Your understanding of what the user had difficulty with
+- Your understanding of what the user wanted and what the user had difficulty with
 - The main proposal, or both proposals if the second proposal differs substantially
+- For each proposal in the report, each element of the baseline that it does not address, with the reason
+- Each inference that the user has not confirmed and on which your recommendation or a proposal in the report depends
 - What you want the user to decide
 
 Then include the following:
 
 - How actual situations from the past session would change under the proposal, quoting the relevant messages rather than referring to them only by file location
 - If you changed your understanding of the problem partway through, what you changed and how
-- Each element of your understanding of the problem that the proposal does not address, including any difficulty that the user raised, with the reason
+- For each proposal in the report, each element that you added to your understanding of the problem and that the proposal does not address. State the reason, and include only elements that are not in the baseline.
+- For each proposal in the report, each difficulty that the user raised in the past session or in this retrospective and that the proposal does not address. State the reason, and include only difficulties that are not elements of your understanding of the problem.
 - The facts that do not fit your understanding of the problem
 - The counterarguments from the other agent, and your judgment on them
 - The other measures that you considered, and why you did not choose them
 - If you could not have another agent argue against the candidates for the main proposal or check the draft, what made it impossible
-- What the proposal cannot prevent, the limits of what you tried, and what you did not try
+- For each proposal in the report, what it cannot prevent, the limits of what you tried, and what you did not try
 
 If you find an unrelated issue during this retrospective, record it in a file and include only the file location in the report. However, in the following cases, describe the issue itself in the report, because the user needs to know about it without opening the file:
 
