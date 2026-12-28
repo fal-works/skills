@@ -14,6 +14,7 @@ A general-purpose [APM](https://microsoft.github.io/apm/) package for software d
 - [fal-itemized-human-review](.apm/skills/fal-itemized-human-review/SKILL.md): Temporary HTML page on which the user reviews a text artifact item by item, with a decision and a note for each item.
 - [fal-whiteboard](.apm/skills/fal-whiteboard/SKILL.md): Discussion with the user on one draw.io diagram used as a shared whiteboard, with a script that checks the board and exports it to PNG. The script requires WSL and draw.io Desktop for Windows.
 - [fal-feedback](.apm/skills/fal-feedback/SKILL.md): Report a failure of another `fal-*` skill, for use as input when revising it.
+- [fal-retrospect](.apm/skills/fal-retrospect/SKILL.md): Retrospective that examines the failures of a past session and proposes measures against their recurrence. Includes a script that extracts the conversation of a Claude Code session.
 
 ## Install
 
