@@ -1,6 +1,6 @@
 ---
 name: fal-retrospect
-description: Review the failures of a past session and propose measures against their recurrence. Use only when the user explicitly asks for it. The first reply states only how the agent understands the problem that the user had. The agent then waits for the user's answer before it considers measures.
+description: Review the failures from a past session and propose measures to prevent them from recurring. Use only when the user explicitly asks for it.
 ---
 
 # Retrospective on a past session
@@ -10,11 +10,33 @@ This retrospective has two purposes:
 - To understand what the user was trying to do in a past session and what the user had difficulty with
 - To propose measures that reduce the same difficulties in later sessions
 
-The proposal takes a form in which the user can check its grounds and its reasoning and decide whether to adopt it.
+In this skill, "the problem" means both what the user wanted in the past session and what the user had difficulty with.
 
-A retrospective has no predetermined correct answer. The user's own view can also become definite only after the user sees your explanations and concrete examples. Therefore, do not aim mainly at giving the correct answer in one attempt. Instead, make a misunderstanding of the problem easy for the user to notice early and to correct with little effort.
+Present the proposal so that the user can check its basis and reasoning and decide whether to adopt it.
 
-Write the replies, the files, and the report of this retrospective in the user's language.
+A retrospective has no predetermined correct answer. The user's own view can also become clear only after the user sees your explanations and concrete examples. Therefore, do not focus primarily on giving the correct answer on the first attempt. Instead, make any misunderstanding of the problem easy for the user to notice early and correct with little effort.
+
+Write the replies, files, and report for this retrospective in the user's language.
+
+## Keep records in files
+
+Assume that the context of this retrospective will be compacted into a summary several times. A summary omits details, and afterward you cannot tell from the summary which details are missing. Therefore, save everything needed for later work in files, and work from those files rather than from your memory or a summary.
+
+Save the files in a single directory whose contents persist after the computer restarts. Record each of the following as soon as it becomes available:
+
+- The verbatim text of the user's messages in this retrospective, beginning with the request
+- The conversation from the past session
+- Each version of your understanding of the problem, beginning with the first, with the reason for each change and what the user confirmed or corrected
+- Each fact that you learned from the record of the agent's thinking and operations in the past session
+- Each fact that does not fit your understanding of the problem
+- Each measure that you considered, including its basis, the counterarguments, the results of trying it, and why you adopted or did not adopt it
+- Each step that you could not perform, and what made it impossible
+- The remaining work
+- The path to this skill
+
+If the context is compacted before you record something, retrieve it from its source, such as the record of this session. Do not retrieve it from the summary.
+
+Include the directory path in your replies so that a summary is more likely to retain it. After the context is compacted, reread this skill and your records before continuing. You do not need to reread the entire conversation from the past session.
 
 ## Read the conversation from the past session
 
@@ -47,76 +69,78 @@ After reading the conversation, write the following in your own words, and cite 
 
 - What the user wanted
 - What the user had difficulty with, taken as a whole
-- What the user did not state but you can infer, marked as an inference
+- What you can infer that the user did not state, marked as an inference
 - Other possible ways to understand the problem
 - What you are not confident about
 
-At this stage, do not write the number of failures, their classification, their causes, or measures. Work that starts from a list of failures tends to end in assigning a measure to each class. As a result, it overlooks what was happening as a whole.
+At this stage, do not include failure counts, classifications, causes, or measures. This is because starting from a list of failures tends to result in assigning a measure to each category. As a result, what was happening as a whole is overlooked.
 
-If the user asks you to collect the failures exhaustively, still state your understanding of the problem first, and collect the failures afterward. Use the collected failures to check whether your understanding is correct, and to find failures that it does not cover.
+If the user asks for an exhaustive list of failures, still state your understanding of the problem first and compile the list afterward. Use that list to check whether your understanding of the problem is correct and to find failures that this understanding does not cover.
 
-After giving your understanding of the problem as the reply, stop and wait for the user's answer. The only exception is a request to proceed without waiting for an answer. In that case, write your understanding to a file instead of replying, and continue.
+After replying with your understanding of the problem, stop and wait for the user's response. The only exception is a request to proceed without waiting for a response. In that case, record your understanding of the problem without replying and continue.
+
+## Check that your work still addresses your understanding of the problem
+
+While you develop a proposal, the understanding of the problem that you and the user agreed on can narrow without your noticing. For example, you might treat only one part of the problem as the cause and stop addressing the other parts.
+
+Therefore, reread the user's messages and your understanding of the problem from the files at each of the following points:
+
+- After the context is compacted
+- Before you choose candidates for the main proposal
+- Before you write the report
+
+Start from the version of your understanding of the problem that the user last confirmed. If the user has not confirmed any version, start from the first version. In either case, apply any later corrections from the user. The elements of your understanding are what the user wanted, what the user had difficulty with, and what you inferred about them. Check whether your work still addresses each element. Also check each element that you added later.
+
+If your work no longer addresses an element, either address it again or record why you omitted it. Omitting an element is not an error in itself, but the report must inform the user of the omission.
 
 ## Consider measures
 
-Save the following to files, in a location whose contents remain after the computer restarts:
+Do not merely refine the first measure that occurs to you. Develop several measures of different kinds and compare them. Include a measure that reduces existing rules or procedures, as well as the option of doing nothing.
 
-- The verbatim text of the user's messages in this retrospective, including the request
-- Your understanding of the problem as you first stated it
-- Each point at which you changed your understanding of the problem, and the reason
-- The measures that you did not adopt, and the reasons
-
-Do not only refine the first measure that occurs to you. Produce several measures that differ in nature, and compare them. Include in the comparison a measure that reduces existing rules or procedures, and the choice of doing nothing.
-
-Do not readily choose, as the main proposal, a measure that adds a rule or a procedure. If a similar rule already existed and the failure still occurred, first explain why that rule had no effect. If you cannot explain it, the same failure may continue even with another rule. In that case, choose a measure other than a rule as the main proposal.
+Choose a measure that adds a rule or procedure as the main proposal only if you can explain why measures that add neither are insufficient. If a similar rule already existed and the failure still occurred, first explain why that rule had no effect. If you cannot explain why, the same failure may recur even with another rule. In that case, choose a measure other than a rule as the main proposal.
 
 Try a measure only to learn what existing records do not show, or to produce a concrete example to show the user.
 
-Have another agent argue against each measure that is a candidate for the main proposal. The agent can be a subagent or a new session, on any model. Give it only the measure and the material that the measure is based on, such as the record of the past session. Do not tell it that you intend to recommend the measure.
+Have another agent argue against each candidate for the main proposal. This agent can be a subagent or a new session on any model. Skip this step only if you have no way to start another agent. Give the agent only the measure, the part of the problem that the measure is intended to solve, and the material that the measure is based on. An example of that material is the record of the past session. Do not tell the agent that you intend to recommend the measure.
 
-A counterargument can state that your understanding of the problem is wrong. In that case, changing only how you try the measure or how you word it is not a sufficient response. Either revise your understanding, or establish why you think that the counterargument does not hold. In both cases, write the counterargument and your judgment in the report.
+A counterargument can claim that your understanding of the problem is wrong. In that case, changing only how you try or word the measure is not sufficient. Either revise your understanding of the problem or establish why the counterargument does not hold. In either case, include the counterargument and your judgment in the report.
 
-## Before the report, check the proposal against the user's messages
+## Check the proposal against the user's messages before writing the report
 
-In long work, the understanding of the problem that you and the user agreed on can become narrower without your noticing. For example, you come to regard only one of several elements as the cause and no longer address the others. You cannot tell by yourself whether your understanding became narrower or correctly became deeper. However, the user can.
+Checking the main proposal against your understanding of the problem depends on your own judgment. You cannot tell on your own whether your understanding of the problem narrowed or became more accurate. However, the user can.
 
-Therefore, rebuild the main proposal in either of the following cases:
+Therefore, if you repeatedly revised or tried the main proposal without showing it to the user, give the user a second proposal for comparison. Derive the main points of the second proposal independently of the main proposal. By default, base the second proposal only on the recorded text of the user's messages in this retrospective, including the request. However, those messages might not describe the problem, such as when the user only confirmed your understanding of it. In that case, also include the verbatim text of the user's messages from the past session. Do not use your other records, a compaction summary, or the results of trying measures.
 
-- The context of this retrospective was compacted into a summary partway.
-- You tried measures repeatedly.
+If the two proposals are substantially the same, report the main proposal as it is.
 
-To rebuild the main proposal, derive the main points of a proposal independently of the proposal that you have developed. By default, the only material is the verbatim text of the user's messages in this retrospective, including the request. However, if the user has sent no message other than the initial request, add the verbatim text of the user's messages in the past session. Do not use a summary made by compaction, your own notes, or the results of trying measures.
+However, if they differ substantially, include both in the report and apply both to the same situation from the past session to show the difference. Do not combine the two, and do not rewrite the main proposal into something you have not checked. Also state which one you recommend and why.
 
-Compare the rebuilt proposal with the developed proposal. If the two are substantially the same, report the developed proposal as it is.
-
-However, if the two proposals differ, report both, and apply both to the same situation in the past session to show the difference. Do not mix the two, and do not rewrite the developed proposal into something that you have not checked. State also which one you recommend, and why.
-
-Finally, whether or not you rebuilt the proposal, check the verbatim text of the request item by item, and supply any missing answer.
+Finally, whether or not you wrote a second proposal, check the recorded text of the request item by item. Provide any missing answers in the report.
 
 ## Write the report
 
-Write the report so that a person who does not know the course of this retrospective can understand it in one reading. Do not use abbreviations or labels that you coined during the retrospective. When you mention a past situation, state what happened there, not only its time.
+Write the report so that a reader who has not followed this retrospective can understand it in one reading. Do not use abbreviations or labels that you coined during the retrospective. When you mention a past situation, describe what happened rather than stating only when it occurred.
 
-When the draft is complete, have it checked before you give it to the user. The checker is a new agent that does not know the course of this retrospective. Give it only the draft, and ask it to point out each passage whose meaning it cannot determine. Then fix those passages.
+When the draft is complete, have a new agent review it before you give it to the user. Use an agent with no prior knowledge of this retrospective. Give it only the draft, and ask it to identify each passage whose meaning it cannot determine. Then revise those passages. Skip this check only if you have no way to start another agent.
 
 Begin the report with the following:
 
-- What you understood the user to have had difficulty with
-- The main proposal, or both proposals if the rebuilt proposal differs
+- Your understanding of what the user had difficulty with
+- The main proposal, or both proposals if the second proposal differs substantially
 - What you want the user to decide
 
-Then write the following:
+Then include the following:
 
-- How actual situations in the past session would change under the proposal, with the messages quoted rather than only referred to by file location
-- If you changed your understanding of the problem partway, what you changed and how
-- The difficulties that the user raised and that the proposal does not address
+- How actual situations from the past session would change under the proposal, quoting the relevant messages rather than referring to them only by file location
+- If you changed your understanding of the problem partway through, what you changed and how
+- Each element of your understanding of the problem that the proposal does not address, including any difficulty that the user raised, with the reason
 - The facts that do not fit your understanding of the problem
 - The counterarguments from the other agent, and your judgment on them
 - The other measures that you considered, and why you did not choose them
-- If you could not start another agent for the counterarguments or for the check of the draft, a statement that the step was not done
+- If you could not have another agent argue against the candidates for the main proposal or check the draft, what made it impossible
 - What the proposal cannot prevent, the limits of what you tried, and what you did not try
 
-If you find an unrelated problem during the investigation, record it in a file, and give only the location of the file in the report. However, describe the problem itself in the report in either of the following cases:
+If you find an unrelated issue during this retrospective, record it in a file and include only the file location in the report. However, in the following cases, describe the issue itself in the report, because the user needs to know about it without opening the file:
 
-- The problem is a state that contradicts what the user decided earlier.
-- The problem is that you yourself broke an existing rule during this retrospective.
+- The issue is a state that contradicts an earlier decision by the user.
+- The issue is that you broke an existing rule during this retrospective.
