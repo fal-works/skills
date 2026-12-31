@@ -1,32 +1,42 @@
 ---
 name: fal-docs-style-copyedit
-description: How the writer of Japanese or English text has it copyedited against the fal-docs-style rules. States when a copyedit is required, what to pass to the copyeditor, and what to do with its report.
+description: How the writer of Japanese or English text has it copyedited against the fal-docs-style rules. Covers when a copyedit is required, what to pass to the copyeditor, and how to handle its report.
 ---
 
 # Docs style copyedit
 
-This skill states how the writer of a text has it copyedited against the rules of the `fal-docs-style` skill. The `fal-docs-style-copyeditor` skill states the procedure of the copyedit, and the copyeditor reads it together with `fal-docs-style`. This skill covers when a copyedit is required, what the writer passes to the copyeditor, and what the writer does with its report.
+This skill explains how the writer of Japanese or English prose has finished text copyedited against `fal-docs-style`. The copyeditor follows `fal-docs-style-copyeditor` together with `fal-docs-style`. This skill covers when a copyedit is required, what to pass to the copyeditor, and how to handle the resulting edits and report.
 
-## Delegate a copyedit to another agent when it is required
+## When a copyedit is required, delegate it to another agent
 
-A copyedit is required when the user asks for it, or when the configuration of the user or of the project requires it. It is also required when the user invokes this skill with no other request, after the agent has written or edited text in the session. In that case, its scope is the text that the agent wrote or edited in the session so far. Only the part of that text that can still be changed is in scope. Text in files is an example.
+Run a copyedit in any of three situations:
 
-The text looks natural in the context in which it was written, because the writer chose each word there. The writer therefore can fail to notice wording that is unclear to a reader without that context. For this reason, delegate the copyedit to a new agent that has no access to the current session. The agent can be a subagent or a new session, and it can run on another model or in another application.
+- The user asks for a copyedit.
+- User or project configuration requires a copyedit.
+- The user invokes this skill with no other request after you have written or edited text in the session. The copyedit's scope is then all text written or edited so far in the session that can still be modified, such as text in files.
 
-The instructions of the user, or the configuration of the user or of the project, can assign the copyedit to a particular agent. In that case, delegate the copyedit to a new instance of that agent. The assignment can call the task by another name, such as "proofreading". Where no agent is assigned, choose any new agent that is available and has no access to the current session. Where the assigned agent is not available, delegate as though no agent were assigned, and tell the user which agent was used instead.
+Delegate the copyedit to a new agent without access to the current session, whether a subagent or a separate session on any model or application. Prose tends to read naturally in the session where it was written because the writer chose every word with that working context in mind. Therefore, wording that confuses an outside reader can go unnoticed by the writer.
 
-Have the agent apply the `fal-docs-style-copyeditor` skill, which the copyeditor reads together with `fal-docs-style`. Where the agent does not have these skills, pass it their files, including their reference files. Where no agent is available for the copyedit, copyedit the text yourself by the procedure of `fal-docs-style-copyeditor`. In that case, tell the user that the copyedit was not delegated.
+User instructions or user or project configuration may assign copyediting (sometimes under another name, such as "proofreading") to a specific agent. When an agent is assigned, start a new instance of it. When none is assigned, pick any available new agent without access to the current session. If the assigned agent is unavailable, fall back to any available new agent without session access and tell the user which agent ran instead.
+
+Instruct the agent to apply `fal-docs-style-copyeditor` together with `fal-docs-style`. If the agent lacks those skills, pass their files along with their reference files.
+
+When no separate agent can be started at all, copyedit the text yourself following `fal-docs-style-copyeditor` and tell the user that the copyedit was not delegated.
 
 ## Pass the text without the context of its writing
 
-Pass the text to be copyedited as files with the regions to examine, as a diff, or directly where it is not in a file. Do not pass the reasons for the text, the discussion that led to it, or the instructions on content that shaped it. These would give the copyeditor the context in which the text was written.
+Provide the target text as whole files, files with specified regions, a diff, or inline text when it is not stored in a file. Omit the reasons for the text, the discussion behind it, and the content instructions that shaped it, since passing them recreates the writing context.
 
-Where the user or the project has set a style rule that takes precedence over the rules of `fal-docs-style`, pass that rule with the text. Pass also any instruction of the user on wording. Pass also the kind of text and its reader, such as a commit message for later developers or a chat reply to the user. Where the user has asked only for a report, tell the copyeditor not to edit the text.
+Include any user or project style rule that overrides or supplements `fal-docs-style`, along with any user instruction on wording. Also specify the kind of text and its intended reader, such as a commit message for future developers or a chat reply to the user. If the user asked for a report only, instruct the copyeditor not to edit the text.
 
 ## Check the edits and answer the questions in the report
 
-The copyeditor edits what the rules settle from the text alone, and reports the rest. Read each edit, or each proposed edit where the copyeditor was told not to edit. Where an edit changes what the writer meant, or no rule requires it, undo or discard it. Where an edit changed what the writer meant, also check whether the original needs rewording, because the edit shows a reading that the original allows. Where it does, reword it, or, where the user asked only for a report, report the rewording. Where the user asked only for a report, put the remaining proposed edits in the report to the user.
+Unless limited to reporting, the copyeditor directly edits what the rules settle from the text alone and reports everything else. Inspect every edit made, or every proposed edit when the user asked only for a report. Revert or discard any edit that changes your intended meaning or that no rule requires.
 
-The copyeditor's report also gives questions that the text alone did not answer. Answer each question from what the text does not show. Examples are the purpose of the document, what its reader already knows, and the grounds for a claim. Where the text is not one that you wrote or edited and you cannot answer a question, pass it to the user. If the answer shows no problem, leave the text unchanged. Otherwise, fix it, or, where the user asked only for a report, report the fix instead.
+Whenever an edit altered your intended meaning, check whether the original wording invites that misreading. If so, reword it. When the user asked only for a report, report that rewording along with the remaining valid proposed edits instead of editing the text.
 
-After the fixes and rewordings, where practical, delegate a follow-up copyedit of the parts that they changed to a new agent. Choose the agent as the section "Delegate a copyedit to another agent when it is required" states. Where delegating is not practical, check those parts yourself against the rules of `fal-docs-style`. A fix that only undoes an edit of the copyeditor, and a fix that is only reported, need neither. Check the edits and answer the questions of the follow-up copyedit in the same way. Then check the fixes that follow from it yourself against the rules of `fal-docs-style`, and do not delegate another copyedit for them. Without this limit, a copyedit could lead to fixes that require another, without end.
+The report also lists questions that could not be answered from the text alone. Answer each question using outside context, such as the document's purpose, what its reader already knows, or the grounds for a claim. If you did not write or edit the text and cannot answer a question, pass it to the user. When the answer shows no defect, leave the text unchanged. Otherwise, fix the text, or when the user asked only for a report, report the fix.
+
+After making fixes or rewordings, whenever delegation is practical, delegate a follow-up copyedit of the changed parts to a new agent. Choose that agent as described under "When a copyedit is required, delegate it to another agent". When delegation is impractical, check the changed parts against `fal-docs-style` yourself. A pure revert of a copyeditor edit needs no follow-up check, and neither does a fix that is only reported.
+
+Review the follow-up copyedit's edits and questions in the same way. Check any resulting fixes against `fal-docs-style` yourself without delegating another copyedit, so the process terminates.
