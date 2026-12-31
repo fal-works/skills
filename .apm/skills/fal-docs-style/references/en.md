@@ -1,60 +1,60 @@
 # English rules
 
-This file states how the rules of `SKILL.md` apply to English, and the rules that apply only to English. Each H2 section corresponds to the H2 section of `SKILL.md` with the same name.
+This file explains how the shared rules in `SKILL.md` apply to English and adds rules specific to English. Each H2 section corresponds to the matching H2 section in `SKILL.md`.
 
 ## Register
 
 ### Do not use contractions
 
-A contraction belongs to the register of conversation. Replace a contraction with its full form, such as "do not" or "it is".
+Contractions belong to conversational prose. Write full forms such as "do not" and "it is".
 
 ## Words and phrases
 
 ### Prefer a one-word verb to a phrasal verb
 
-Where a one-word verb in common use has the same meaning in that context and with that object, it replaces the phrasal verb. This is because the one-word verb is easier to translate. Where no such verb exists, or where the phrasal verb is a term of the field, the phrasal verb is acceptable. Examples of terms of the field are "set up", "log in", and "roll back".
+Replace a phrasal verb with a common one-word verb that means the same thing in context, because one-word verbs are easier to translate. However, when no natural one-word equivalent exists or a phrasal verb is an established domain term, keep the phrasal verb. Examples of such domain terms include "set up" and "roll back".
 
 ### State what "works" means
 
-Used to mean that something functions or succeeds, the verb "work" is a word that implies a claim. The rule "State the claim instead of a word that implies it" in `SKILL.md` applies. State the claim that the writer means.
+Using the verb "work" to mean that something functions or succeeds implies an unstated claim. Under "State the claim instead of a word that implies it" in `SKILL.md`, state the intended claim explicitly.
 
 ### Use "should" only for a recommendation
 
-Outside a recommendation, "should" leaves unclear which sense a sentence states, such as a requirement, an expectation, or the current state. Replace "should" with wording that states the intended sense, such as the following:
+Outside a recommendation, "should" leaves unclear whether a sentence states a requirement, an expectation, a permission, or actual behavior. Replace "should" with wording that makes the intended sense explicit, such as the following:
 
-- A requirement: "must", or an imperative.
-- A defined behavior or the current state: a plain statement of it, such as "the server sets the value to true".
-- A possible outcome, or an expectation that the writer has not verified: "can", "might", or a statement that the outcome is expected.
-- A permission: "can".
+- Requirement: "must" or an imperative.
+- Defined behavior or current state: a plain indicative statement, such as "the server sets the value to true".
+- Unverified expectation or possibility: "can", "might", or an explicit statement that the outcome is expected.
+- Permission: "can".
 
 ### Treat a verb outside its primary sense as a figure of speech
 
-The primary sense of some verbs describes an action or a state of a body or a physical object. Such a verb is a figure of speech when its subject or object is abstract. Examples are verbs of holding a posture, of living in a place, and of moving. Frequent use in English technical prose does not make such a verb a term of the field. A figurative term of the field names a concept or an operation of the field, as "bottleneck" and "mount" do.
+Verbs of bodily or physical action or state become figures of speech when applied to abstract subjects or objects. Examples include verbs of posture, living in a place, and motion. Frequent appearance in English technical prose does not make them domain terms. Established figurative domain terms name a specific technical concept or operation, as "bottleneck" and "mount" do.
 
 ## Sentences
 
 ### Keep a sentence under 26 words
 
-A sentence of 26 words or more usually states more than one thought, or joins its parts without stating their relation. A sentence that lists many short items can exceed the limit, because restructuring it gains little.
+Sentences of 26 words or more usually contain multiple thoughts or join clauses without stating how they relate. A sentence that lists many short items may exceed 26 words when splitting it adds no clarity.
 
 ### Use "that" for a restrictive clause and "which" for a nonrestrictive one
 
-When choosing between "that" and "which" for a clause that limits what the noun refers to, use "that" with no comma before it. For a clause that adds information about the noun, use "which" with a comma before it. The choice shows the reader whether the clause limits the noun. After a preposition, as in "the context in which", use "which" for a restrictive clause as well, because "that" cannot follow a preposition.
+To introduce a clause that restricts what its noun refers to, use "that" with no preceding comma. To introduce a clause that adds nonrestrictive information, use "which" preceded by a comma. After a preposition, as in "the context in which", use "which" even for a restrictive clause because "that" cannot follow a preposition.
 
 ## Notation
 
 ### Write headings in sentence case
 
-By default, capitalize only the first word of a heading and the words that are capitalized in running text, such as proper nouns. Keep the exact case of a case-sensitive identifier, even at the start of a heading.
+By default, capitalize only the first word of a heading and words normally capitalized in running text, such as proper nouns. Preserve the exact capitalization of case-sensitive identifiers even at the start of a heading.
 
 ### Use a serial comma
 
-By default, in a series of three or more items, place a comma before the "and" or "or" that introduces the final item.
+By default, place a comma before the "and" or "or" preceding the final item in a series of three or more items.
 
 ### Use straight quotation marks
 
-By default, use straight double quotation marks, and straight single quotation marks for apostrophes and nested quotations.
+By default, use straight double quotation marks, with straight single quotation marks for apostrophes and nested quotations.
 
 ### Place a comma or a period inside quotation marks only when it belongs to the quoted matter
 
-By default, place a comma or a period inside the quotation marks only where it is part of the quoted matter. Otherwise, place it outside. In technical text, quotation marks most often mark a term or a word discussed as a word. A comma or a period inside them would then read as part of the word.
+By default, place a comma or period inside closing quotation marks only when it belongs to the quoted text. Otherwise, place it outside. Because technical prose most often quotes terms or words discussed as words, punctuation placed inside quotation marks can be misread as part of the string.

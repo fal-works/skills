@@ -1,227 +1,236 @@
 ---
 name: fal-docs-style
-description: Style rules for the prose that an agent writes in Japanese or English, such as documents, code comments, commit messages, and chat messages. Useful as norms while writing and as the criteria for copyediting finished text.
+description: Style rules for prose written by an agent in Japanese or English, including documents, code comments, commit messages, and chat messages. Useful both as writing norms and as criteria for copyediting finished text.
 ---
 
 # Docs style
 
-This skill sets the style of the prose that an agent writes. The prose includes any natural-language text that the agent writes, such as documents, code comments, commit messages, and chat messages. The rules concern how the text expresses its content, from the choice of words to the layout of paragraphs, lists, and tables. They serve as norms while the agent writes. They also serve as the criteria when the finished text is copyedited.
+This skill defines style rules for natural-language prose written by an agent, including documents, code comments, commit messages, and chat messages. The rules govern how text expresses its content, from word choice to the structure of paragraphs, lists, and tables. Use them both as norms while writing and as criteria when copyediting finished text.
 
 ## Language-specific rules
 
-Before writing or copyediting Japanese, read [references/ja.md](./references/ja.md). Before writing or copyediting English, read [references/en.md](./references/en.md). Each file states how the rules of this file apply to its language, and the rules that apply only to that language. Its H2 sections correspond to the H2 sections of this file. The rules in this file apply to both languages. However, a reference file can state an exception to a rule of this file for its language.
+Before writing or copyediting Japanese, read [references/ja.md](./references/ja.md). Before writing or copyediting English, read [references/en.md](./references/en.md). The rules in this file apply to both languages unless the language's reference file states an exception. Each reference file explains how these shared rules apply to its language and adds rules specific to that language under matching H2 headings.
 
 ## Applying the rules
 
 ### Give precedence to instructions and project style rules, and follow a document's existing choice where the rules leave it open
 
-A specific instruction from the user takes precedence over these rules. So does a written style rule of the project that the text belongs to. For some choices, these rules give at most a default. Examples are the polite or the plain style of Japanese, the line wrapping, and a glyph that no rule fixes. Where the rest of a document follows one such choice consistently, text written or edited in that document follows it as well.
+Specific user instructions and written project style rules take precedence over this skill. Some rules here set only a default or leave a choice open. Examples include polite versus plain Japanese, line wrapping, and glyphs that no rule fixes. When writing or editing inside a document that already follows one choice consistently, match that choice.
 
 ### Keep the wording of a quotation and of an expression discussed as a word or an example
 
-A quotation, and an expression that the text discusses as a word or as an example, keep their wording. The rules apply to the text around them.
+Preserve the exact wording of direct quotations and of expressions discussed as words or examples. Apply these style rules only to the surrounding prose.
 
 ### Reject an expression for failing a criterion, not for its kind
 
-A kind of expression, such as a figure of speech or an inanimate subject, contains expressions that pass a criterion and expressions that fail it. Rejecting the whole kind makes the text differ from what fluent writers of the language write.
+Categories such as figures of speech or inanimate subjects include both acceptable and defective expressions. Banning an entire category produces prose unlike what fluent writers of the language actually write.
 
 ### Do not keep an attested form that a rule replaces
 
-That a form is attested does not exempt it from a rule of this skill. A rule can state another form for an expression, such as one that is hard to read, easy to misread, or uncommon though not wrong. Where a rule does so, write the form that the rule states, even where the original form is attested. Writing that form is not an over-correction.
+Attested usage does not exempt an expression from these rules. Some rules replace attested forms that are hard to read, easy to misread, or uncommon. Use the specified replacement even when the original form is attested. Making that replacement is not an over-correction.
 
 ## Register
 
 ### Write in a formal, precise, and neutral register
 
-Write as an official reference does, with accuracy and plain explanation. Avoid the register of marketing and of casual conversation. Each sentence conveys its content and nothing else. Wording chosen to sound friendly, lively, or impressive conveys no content. Neither does a phrase written only because documents usually contain it. Write plain sentences that are easy to translate.
+Write with the plain accuracy of official reference documentation, avoiding both marketing language and casual conversation. Every sentence conveys content alone. Omit phrasing meant only to sound friendly, lively, or impressive, as well as boilerplate included merely out of convention. Write straightforward sentences that are easy to translate.
 
 ## Words and phrases
 
 ### State the claim instead of a word that implies it
 
-A word that implies more than it states leaves the reader to guess which claim the writer means. For example, a statement that an approach succeeds can mean that it gives the correct result, meets its purpose, or causes no problem. An explanatory phrase states the one that the writer means.
+Words that imply more than they state force the reader to guess which claim is meant. Saying that an approach "succeeds", for example, might mean that it produces the right output, meets its purpose, or causes no errors. State the intended claim explicitly.
 
 ### Write a descriptive phrase instead of an unestablished compound
 
-A compound made by joining words without the words that relate them resembles an established term. The writer understands it only because the writer already knows its meaning. In contrast, the reader has to reconstruct how its words relate, and often cannot. The same happens when a statement is condensed into a phrase to save words.
+Joining words without the function words that relate them can make an ad hoc phrase look like an established term. The writer already knows how the parts relate, whereas the reader must reconstruct that relation and often cannot. Condensing a statement into a noun phrase to save words causes the same difficulty.
 
-Where an established word for the concept exists, use it. Otherwise, write a descriptive phrase, even where it is longer. When unsure whether a compound is established, write the descriptive phrase in its place.
+When an established term exists, use it. Otherwise, write a descriptive phrase, even if it is longer. When unsure whether a compound is established, use a descriptive phrase.
 
-Two kinds of compound are outside this rule. One meets three conditions. It follows an established pattern, restoring its omitted words gives only one relation between its words, and no established word for the same concept exists. Such a compound is ordinary word formation, even where the writer has not seen it before. The other kind is a compound that the document defines as a term at its first appearance.
+Two kinds of compounds are exempt from this rule:
 
-A pattern is established where the language uses it to form new words. Several established words formed by the pattern usually show this.
+- A compound formed by an established word-formation pattern, if no established term exists and restoring omitted words gives only one relation. Meeting those three conditions makes the compound ordinary word formation even if unfamiliar.
+- A compound explicitly defined as a term on its first appearance in the document.
+
+A pattern is established when the language uses it to form new words, as several existing words formed by that pattern usually show.
 
 ### Prefer a direct statement to a figure of speech
 
-An idiom, a metaphor, or a word used outside its primary sense conveys its meaning through the conventions of its language. A reader whose native language differs may not understand it, and a translation can lose it. Even a fluent reader may be unable to tell which operation or fact it means.
+Idioms, metaphors, and words used outside their primary sense rely on language-specific conventions. Non-native readers and translations can miss their meaning, and even fluent readers may not know which concrete operation or fact is meant.
 
-To judge such a phrase, state the operation or the fact that it means without reusing its wording, and compare the statement with the phrase. Where the statement is more direct and keeps the meaning, it replaces the phrase. Otherwise, the phrase stays.
+To test a figurative expression, restate the intended operation or fact without reusing the figurative wording. If the direct statement is clearer and preserves the full meaning, use it instead. Otherwise, keep the figurative expression.
 
-A figurative term that the field has established is a term of the field and is outside this rule.
+Figurative expressions established as domain terminology count as technical terms and are exempt.
 
-Where a reader notices an idiom or a metaphor as a figure, do not extend it across successive sentences. The same applies across nearby passages, such as the comments of one region of code. Do not use different idioms or metaphors of that kind together in one paragraph either, because they distract the reader from the subject.
+When a reader would notice an idiom or metaphor as figurative, do not extend it across adjacent sentences. Do not extend it across nearby passages either, such as comments in one region of code. Likewise, do not combine different noticeable figures of speech in a single paragraph, because they distract the reader from the subject.
 
 ### Give an inanimate subject a verb that the language ordinarily uses with it
 
-A verb of will, speech, feeling, or cognition can attribute a human act to a program, a document, or another inanimate thing. Where the language ordinarily uses the verb with such a subject, the verb is ordinary, as in a rule that states a condition. Otherwise, replace the verb with one that the language ordinarily uses with that subject, or make the actor the subject. However, an inanimate subject is ordinary in itself, as in a function that returns a value.
+Verbs of will, speech, feeling, or cognition can attribute human agency to a program, document, or other inanimate thing. Inanimate subjects themselves are normal, as in a function returning a value. Verbs that the language conventionally pairs with them, as in a rule stating a condition, are also acceptable. Otherwise, choose a verb ordinarily paired with that subject, or make the actor the subject.
 
 ### Use an absolute word only for a statement without exception
 
-A superlative or an absolute word, such as a word that means "always", "never", "best", or "guaranteed", claims that the statement holds without exception. Where the statement holds only within a scope or under a condition, state that scope or condition instead. This applies where the difference affects what the reader does with the statement.
+Superlatives and absolutes, such as words meaning "always", "never", "best", or "guaranteed", claim that a statement holds without exception. A statement may hold only under a condition or within a scope. Whenever that limit affects how the reader uses the statement, state the limit instead.
 
 ### Describe the current state, not the change
 
-A word that refers to the time of writing becomes false or meaningless as time passes. Words that mean "now" or "currently", and a word that means "new" in the sense of recently added, are examples. A narration of a change assumes that the reader knew the earlier version. Examples are narrations of what the described thing replaced and of what it was called before. Unless the text or the section exists to record or report a change, write neither such a word nor such a narration. Commit messages, release notes, decision records, and a chat reply that reports what the agent changed are examples of such texts.
+Time-bound words, such as words meaning "now", "currently", or "new" in the sense of recently added, become false or meaningless over time. Narrating a change, such as what a component replaced or used to be called, assumes familiarity with an earlier version. Unless the text or section exists to record or report changes, omit both. Examples of such texts include commit messages, release notes, decision records, and chat replies that report what changed.
 
 ## Terms
 
 ### Introduce a term before using it
 
-A term can take its meaning from its words, its context, the usage of the field, or a definition that the reader can reach. An example of a definition that the reader can reach is one in the project's documents. Where none of these gives the meaning, define the term at its first appearance. A term that the document coins often meets this condition. So does a word or a phrase that the document uses for more or for less than its words state. The same applies to a symbol that represents a value, such as a letter in a notation.
+A reader can learn a term's meaning from its constituent words, its context, domain usage, or an accessible definition such as one in project documentation. When none of these establishes the meaning, define the term on first use. Terms coined in the document and ordinary words or phrases given a narrower or broader sense usually require a definition. Symbolic notation, such as letters representing values, usually requires one as well.
 
 ### Count a project term as established only on clear evidence
 
-A term that the project's documents define and use consistently can be used, even where it is not attested in general writing. So can a word that the user uses in instructions or conversation for a concept in the text. This holds for the user's word only where the user is the reader of the text. In contrast, that a term appears in existing documents is only weak evidence. This is because those documents can be the output of an LLM and contain the failures that this skill covers.
+A term explicitly defined and consistently used in project documentation counts as established even if unattested in general writing. When the user is the reader, a term that the user applies in instructions or conversation to the concept named in the text also counts. However, mere appearance in existing project files is weak evidence, because earlier LLM output may contain the very defects this skill prevents.
 
 ### Coin a term only for a recurring concept
 
-Coin a term only where the text refers to the concept repeatedly. Each coined term is one more definition for the reader to learn, so keep coined terms few. However, the descriptive phrase that the term would replace also has a cost, which the reader pays at each use. For example, the phrase can make each sentence that contains it hard to read. Weigh that cost against the cost of the definition.
+Coin a term only when the text refers to the concept repeatedly. Every coined term adds a definition for the reader to learn, so keep coined terms scarce. Weigh that learning cost against the cost of repeating a long descriptive phrase that makes each sentence hard to read.
 
 ### Name a concept with words that read as the concept
 
-A reader takes a term first by its words, and a definition does not remove that reading. A word of the name, or the words read together, can ordinarily mean something that conflicts with the concept. In that case, the reader misreads the term even with the definition available. Choose a name whose ordinary reading fits the concept, and check the name as a whole as well as each of its words.
+Readers interpret a term first by the ordinary meaning of its words, and a definition does not erase that reading. If an individual word or the whole phrase ordinarily suggests something incompatible with the concept, readers will misread the term despite its definition. Choose a name whose ordinary reading fits the concept, checking both the full phrase and each word in it.
 
-Judge a coined term also by whether it lets the reader recall the concept. A coined term taken from an incidental feature of the concept does not.
+Also verify that a coined name helps the reader recall the concept. Names drawn from an incidental feature of the concept fail that test.
 
 ### Do not make a general-purpose word the name of one concept
 
-A general-purpose word, such as one that means "element", "layer", or "component", conveys only its everyday sense. Where the document makes such a word the fixed name of one concept, two problems can occur. One is that the reader cannot tell the boundary of the concept from the word and its context. The other is that the name conflicts with a use of the word in its everyday sense in the same document.
+General-purpose words, such as words meaning "element", "layer", or "component", convey only their everyday sense. Fixing such a word as the dedicated name of one concept in a document can cause two problems:
 
-A definition lets the reader look up what the name refers to, but it solves neither problem. Where either problem occurs, name the concept with a qualified term, such as one that states what the concept belongs to or what it does. Where no qualified term fits, quote the word at each use, as "Use quotation marks for their roles, and not for an implied meaning" states. However, a general-purpose word used in its everyday sense is ordinary where the context determines what it refers to.
+- Readers cannot tell the concept's boundary from the word and its context.
+- The specialized sense clashes with everyday uses of the same word elsewhere in the document.
+
+A definition lets readers look up the referent, but it prevents neither problem. When either problem occurs, add a qualifier stating what the concept belongs to or does. Where no qualified term fits, quote the word at every use under "Use quotation marks for their roles, and not for an implied meaning". However, using a general-purpose word in its everyday sense is acceptable whenever context identifies what it refers to.
 
 ### Repeat a defined term in full
 
-A later mention of a defined term that drops its qualifier leaves a word that has only its everyday sense. However, where the context has already determined what the term refers to, the term can be shortened.
+Dropping the qualifier from a defined term on later mentions reduces it to an everyday word. Unless the immediate context already fixes what the term refers to, write the full defined term.
 
 ### Use one term for one concept
 
-A second term for a concept that the document has already named reads as a second concept.
+Introducing a second term for a concept already named in the document makes readers assume a second concept is meant.
 
 ## Sentences
 
 ### Write one thought per sentence
 
-A sentence that states two thoughts, or a long sentence built from several clauses, leaves the reader to separate them. Short sentences are the result of separating thoughts, not of condensing the words.
+Combining two thoughts or several clauses in one sentence forces the reader to separate them. Short sentences result from separating thoughts, not from compressing phrasing.
 
-When splitting a sentence, keep the relation between its parts. Where the parts relate by cause, contrast, or condition, state the relation in the resulting sentences with a connective.
+When splitting a sentence, preserve the logical relation between its parts. Express relations such as cause, contrast, or condition with an explicit connective in the resulting sentences.
 
 ### Put the condition before the instruction
 
-In a sentence that tells the reader to do something, state the condition, the situation, or the purpose before the instruction. The reader can then tell whether the instruction applies before reading it.
+When telling the reader to perform an action, state the condition, situation, or goal before the instruction so the reader knows immediately whether it applies.
 
 ### Contrast with an alternative only where the reader assumes it
 
-A negation makes the reader read the rejected alternative as well as the point, and it often adds nothing. The exception is an alternative that the reader already assumes, such as the practice or the reading that the reader would otherwise follow. In that case, the contrast is the point.
+Negating an alternative forces the reader to process both the rejected idea and the intended point, and it often adds nothing. Include a negative contrast only when the reader would otherwise assume the rejected practice or interpretation.
 
-Where the point and the negation are both short, write them in one sentence. Where either is long, write the negation as a sentence of its own. A prohibition that has no positive point to set against it also takes a sentence of its own.
+When the point and the negation are both brief, combine them in one sentence. Whenever either part is long, give the negation its own sentence. A standalone prohibition with no positive counterpart also takes its own sentence.
 
-A passage that defends a statement against a doubt, such as one saying that a choice is deliberate, follows the same rule. Write it only where the reader would otherwise have the doubt.
+Passages that defend a statement against doubt, such as noting that a choice is deliberate, are included only when readers would otherwise share that doubt.
 
 ## Relations between parts
 
 ### State how clauses and sentences relate
 
-A dash or a semicolon joins the parts without stating how they relate. So does a clause that adds a second fact at the end of a sentence without a connective. Join clauses with a word that states their relation, such as a connective of cause, contrast, or condition. Where no single connective states the relation, write separate sentences.
+Dashes, semicolons, and trailing clauses attached without a conjunction join statements without showing how they relate. Join clauses with a connective that states their relation, such as cause, contrast, or condition. When no single connective states the relation, write separate sentences.
 
-The same applies between adjacent sentences. Where a sentence contrasts with the preceding one, follows from it, or turns to another topic, begin it with a connective that states the relation. A repeated phrase or a pair of opposite words does not state the relation.
+Apply the same rule between adjacent sentences. When a sentence contrasts with, follows from, or shifts away from the preceding sentence, open it with a connective that states the relation. Repeating a phrase or pairing opposite words does not state how two sentences relate.
 
 ### Use a colon only after a label or the introduction to an enumeration
 
-A colon can follow a label. A label is a word or a short noun phrase that names what follows it, as a heading does. It can be at the start of a line, of a list item, of the content of parentheses, or of a sentence in a paragraph. Join a label to its content with a colon rather than a dash.
+Use a colon in two places:
 
-A colon can also follow a complete sentence that introduces an enumeration. The enumeration can be a list on lines of its own. Where its items are words or phrases rather than sentences, they can instead follow the colon on the same line.
+- After a label, meaning a word or short noun phrase that names what follows it like a heading. A label can appear at the start of a line, a list item, a parenthetical, or a sentence in a paragraph. Always separate a label from its content with a colon rather than a dash.
+- After a complete sentence that introduces an enumeration. Format the enumeration as a vertical list, or continue on the same line when the items are words or short phrases rather than sentences.
 
-Do not end a statement with a colon and continue on the same line with another statement. Such a colon leaves the reader to infer how the statements relate, as a dash or a semicolon does. Write the second statement as a sentence of its own, or put its content in a list. Where "State how clauses and sentences relate" requires a connective, state the relation with one.
+Do not end a statement with a colon and continue on the same line with another statement. Like a dash or semicolon, that pattern leaves the relation unstated. Write the second statement as its own sentence, or format a list. When writing a separate sentence, include any connective required under "State how clauses and sentences relate".
 
 ### Use parentheses only where the relation is clear
 
-Add information in parentheses only in the following two cases:
+Place supplementary material in parentheses only in two cases:
 
-- The reader can restore the relation, as with a definition, a paraphrase, the original term, or a concrete value of what precedes the parentheses.
-- The parentheses state their relation to the sentence, as with a phrase that means "for example".
+- The reader can immediately infer how the parenthetical relates to what precedes it, as with a definition, paraphrase, original-language term, or concrete value.
+- The parenthetical explicitly states its relation to the sentence, as with a phrase meaning "for example".
 
-In both cases, keep the content short and supplementary. Some readers skip parentheses, so information that the statement depends on, such as a cause or a condition, belongs in the sentence. Where the preceding text does not state what kind of thing a name in parentheses refers to, state the kind inside the parentheses. An example is "(the `parse` function)".
+Keep parenthetical content brief and nonessential. Because some readers skip parentheses, put conditions, causes, and other essential qualifiers in the main sentence. When preceding text does not show what kind of entity a parenthesized name refers to, state its kind inside, as in "(the `parse` function)".
 
 ### Mark examples and the extent of an enumeration
 
-In the sentence that introduces or contains an enumeration, state what it lists. Also show whether it lists every member or gives examples. Place an example after the general statement that it illustrates, and mark it as an example. Without these marks, the reader cannot tell whether a list is complete, or whether a statement is a rule or an instance of one.
+In any sentence that introduces or contains an enumeration, state what kind of items it lists and indicate whether the list is complete or illustrative. Place each example after the general statement it illustrates, and mark it explicitly as an example. Readers can then distinguish rules from instances and exhaustive lists from samples.
 
 ## References
 
 ### Refer to a thing by its name or its subject
 
-A reference to another passage by position, order, count, or recency does not identify its target and can become wrong when the text changes. The exception is a target directly adjacent to the reference, such as a list that directly follows its introduction. A number in a numbered list is also a name where the reference names the list. An example is "cause 1 in the list of causes".
+References by position, order, count, or recency (such as "above" or "the former") fail to identify targets reliably and break when text moves. Direct adjacency is an exception, as when a sentence introduces the list immediately following it. An item number also counts as a name when paired with the name of its list, as in "cause 1 in the list of causes".
 
-A short reference, such as a demonstrative or a pronoun, is clear only where one target fits it at that point. This is usually so where the preceding sentence names the target. A noun that refers to one specific thing without naming it is also a short reference. The reader takes such a noun, and a noun after a demonstrative, in its ordinary sense, so that sense has to fit the target.
+Pronouns, demonstratives, and generic nouns for one specific entity are clear only when a single target fits, usually because the preceding sentence named it. Readers interpret such a generic noun, or a noun following a demonstrative, in its ordinary sense, so that sense must fit the intended target.
 
 ### Keep the logic of a restated rule
 
-Where the text restates a rule, a criterion, or a condition from elsewhere, keep how its conditions combine, such as "and" and "or". Also keep the scope of each negation. A restatement in the writer's own words easily changes these while keeping the topic.
+When restating a rule, criterion, or condition from elsewhere, preserve how its conditions combine (such as "and" versus "or") and the scope of each negation. Paraphrasing freely can alter logical structure even while keeping the topic intact.
 
 ### Repeat the wording when a point is stated again
 
-Where a point already made appears again, make the sameness visible. Repeat its name or its key phrase, or refer to the place where it was made. A restatement in different words reads as a new point, and the reader has to compare the passages to learn that it is not.
+When returning to a point made earlier, make the correspondence clear by reusing its name or key phrasing, or by citing the earlier passage. Restating the same point in different words makes it look like a new claim and forces the reader to compare both passages.
 
 ## Paragraphs, lists, and tables
 
 ### Give each paragraph one role
 
-A paragraph groups closely related sentences for one role in the text. Where a paragraph changes role partway, split it at that point.
+Group closely related sentences into a paragraph that serves one role in the text. If a paragraph shifts to a second role partway through, split it at that boundary.
 
 ### Put the key point first in a paragraph
 
-Readers do not always read every sentence, so a key point placed at the end of a paragraph can go unread.
+Open each paragraph with its main point so readers who skim do not miss a conclusion placed at the end.
 
 ### Keep a paragraph within six sentences
 
-Where a paragraph has more than six sentences, first check whether it contains content that the reader does not need, and remove such content. Where it still has more than six sentences, split it at the boundary between its roles. A split made only to meet the count leaves the cause of the length unexamined. A paragraph that has one role and nothing to remove can exceed the limit.
+When a paragraph exceeds six sentences, first remove anything the reader does not need. If more than six sentences remain, split the paragraph where its roles divide rather than breaking at an arbitrary sentence count. A paragraph that serves one indivisible role with nothing removable may exceed six sentences.
 
 ### Choose between a sentence, a list, and a table by the material
 
-Where the text enumerates parallel items that each state something, such as causes, cases, or steps, put them in a list. Do so even where there are only two items. An item states something where it is a clause, or a noun phrase with a description of its own. Where each item is a short word or phrase, such as a name, keep the items inline. Also keep them inline where a list does not fit, such as inside a list item or a table cell. Where each item needs a paragraph of its own, write the paragraphs as prose rather than as list items.
+When parallel items each make a statement (such as causes, cases, or steps), put them in a list, even for two items. An item makes a statement when it is a clause or a noun phrase with a description of its own. By contrast, keep short words or phrases inline. Where a list does not fit, such as inside a table cell or list item, also keep items inline. When each item requires a full paragraph, write ordinary paragraphs instead of list items.
 
-Use a table only where each item has three or more attributes, such as a name, a type, and a description. Put short facts in the cells of a table, and put explanations in the surrounding prose. Keep connected reasoning in prose, because the items of a list do not state how they relate.
+Write connected reasoning as prose rather than a list, because list items do not state how they relate to one another.
+
+Use a table only when each entry has at least three attributes, such as a name, a type, and a description. Keep table cells to brief facts and put explanations in the surrounding prose.
 
 ### Make the items of a list parallel
 
-Make the items of one list the same kind of thing, in the same grammatical form and the same layout. For example, where sibling items put their content in items nested under them, an item with only one point of content also puts that point in a nested item. Give each item one point, usually stated in a sentence or two. Where an item needs several points, give each point its own item, or write the material as prose. Where the material is long, write the prose under a heading of its own.
+Give every item in a list the same kind of content, grammatical form, and layout. If some items place their content in nested sub-items, for example, an item with only one sub-point must also place it in a nested sub-item. Limit each item to a single point, usually one or two sentences. When an item requires several points, split them into separate items, write prose instead, or give longer material its own heading.
 
 ### Introduce a list with a complete sentence
 
-Write the sentence before a list so that it is grammatically complete without the list. A list that directly follows a heading needs no introduction where the heading states what the list contains.
+Introduce a list with a sentence that is grammatically complete on its own. However, when a list directly follows a heading that already states what the list contains, omit the introductory sentence.
 
 ### Begin a section with what its heading does not state
 
-Make the first sentence under a heading add to the heading, such as by stating the scope of the section or its first point. A sentence that only restates the heading gives the reader nothing.
+Start each section with information beyond the heading, such as the section's scope or its first point, rather than restating the heading in prose.
 
 ## Notation
 
 ### Use quotation marks for their roles, and not for an implied meaning
 
-Use quotation marks for a direct quotation in a sentence, for a term at its introduction, and for a word or phrase discussed as such. Avoiding other uses of quotation marks is no reason to omit them in these roles. Another notation can take their place, such as inline code for a code symbol, or a block quotation. Do not use italics for a term at its introduction or for a word or phrase discussed as such. This is because some writing systems, such as that of Japanese, have no italic form.
+Use quotation marks for inline quotations, terms on first introduction, and words or phrases discussed as words. Inline code or a block quote can serve instead. Never omit quotation marks in these required roles merely to reduce punctuation. Do not substitute italics for terms on first introduction or words discussed as words, because scripts such as Japanese have no italic form.
 
-Do not use quotation marks for emphasis, for an implied, figurative, or ironic meaning, or to make a word look like an established term. State the intended meaning in words instead.
+Do not use quotation marks for emphasis, figurative or ironic nuance, or making an ordinary word look technical. Express the intended meaning in plain words instead.
 
-A term is usually quoted only at its introduction. The exception is an ordinary word or phrase that the document has had to give a meaning of its own, because no qualified term fits. The reader can take each use of such a term in its ordinary sense. Therefore, quote the term at each use, so that the reader can tell it from the ordinary word or phrase.
+Normally, quote a defined term only on first introduction. However, when an ordinary word or phrase takes a document-specific sense because no qualified term fits, quote every use to distinguish it from everyday usage.
 
 ### Use bold only for a role that the document gives it
 
-For example, where a document gives bold the role of marking a term at its definition, bold is added to the quotation marks there. Do not use bold for emphasis or for the phrase that begins a list item. Where an item needs a label, write the label followed by a colon.
+Reserve bold for a consistent role that the document gives it, such as marking defined terms alongside quotation marks at their point of definition. Do not use bold for emphasis or for lead-in phrases in list items. When a list item needs a label, follow the plain-text label with a colon.
 
 ### Write the same symbol in the same glyph throughout a document
 
-Do not mix different glyphs of one symbol in a document, such as straight and curly quotation marks.
+Use one consistent glyph for a given symbol throughout a document rather than mixing variants such as straight and curly quotation marks.
 
 ### Follow the line wrapping of the document, and break lines at boundaries in the text
 
-In a document that does not wrap its lines, do not add line breaks inside a paragraph. Where a line has to be wrapped by hand, as in a comment in source code, choose the break by the structure of the text. Where possible, break at the end of a sentence. Otherwise, break at a boundary between clauses, or, where a clause does not fit on one line, between phrases. Do not break a line inside a phrase.
+In documents without hard line wrapping, do not insert line breaks inside paragraphs. Where manual wrapping is required, as in code comments, break at sentence ends first, then between clauses, or between phrases for long clauses. Never break a line inside a phrase.
