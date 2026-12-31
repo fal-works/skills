@@ -1,158 +1,153 @@
 # Cues and judgment notes for code and comments
 
-This file contains the cues and the judgment notes for code structure, code comments, and doc comments. The `fal-agentic-auditor` skill states how to use them.
+This file supplies audit cues and judgment notes for code structure, inline comments, and doc comments, used as `fal-agentic-auditor` describes.
 
 ## Cues
 
-A cue marks where to suspect an antipattern or where to apply a principle. Each cue ends by naming the antipatterns to suspect or the principles to apply. Use the definitions in the `fal-agentic-vocabulary` skill to determine whether the suspected failure occurs. The material for that judgment is the section that defines the antipattern or the principle, including the principle's test and the paragraph on its overapplication. Where the antipattern or the principle has an entry under "Judgment notes" in this file, that entry is part of the material. Where a cue says to do something, such as to read, to search, or to compare, that work is part of finding the cue.
+Each cue marks where to suspect an antipattern or test a principle, ending with the specific concepts to check. Confirm suspected failures against the definitions, tests, and overapplication notes in `fal-agentic-vocabulary`, supplemented by any matching entry under "Judgment notes." When a cue instructs the auditor to read, search, or compare, performing that check is part of detecting the cue.
 
 ### Comment phrasing
 
-- Negation or comparison phrasing, such as "not X," "rather than," or "instead of." Suspect "unsolicited clarification," "session leak," and "unsolicited history."
-- A comment that defends a claim or a choice against a doubt or an objection, such as `// This is intentional` or `// Not a bug`. Suspect "unsolicited clarification" and "session leak."
-- A caveat or a concession beside a claim. Suspect "unsolicited clarification."
-- A comment stating a prohibition. Suspect "unsolicited clarification" and "context-bound statement."
-- A comment stating what the code does not handle. Suspect "unsolicited clarification" and "context-bound statement."
-- Narration of what the change replaced, such as `// renamed from Z` or `// previously returned Y`. Suspect "unsolicited history."
-- A qualifier that refers to a previous version, such as "the refactored path." Suspect "version-bound description."
-- A comment that paraphrases the name, the signature, or the code beside it. Suspect "redundant statement."
-- A comment that tells the reader how to read the code rather than why the code is as it is. Suspect "wrong-layer patch."
-- A comment that names the current callers or what they are assumed to have done, such as "Used by X" or "Assumes callers validated the input." Suspect "caller-bound framing" and "snapshot reasoning."
-- A doc comment that describes the thing in the caller's domain, use case, or terminology. Suspect "caller-bound framing."
-- A justification that cites who currently calls the thing, which inputs occur, or the present shape or placement of the code. Suspect "snapshot reasoning" and "unwarranted condition."
-- A comment stating a condition for adopting or rejecting a design choice, such as "extract this only once a second caller exists" or "no check here, because X already validates the input." Suspect "unwarranted condition."
-- Wording that claims sameness, such as "same as X" or "as in X." Suspect "false analogy."
-- A comment that records an undecided matter or asks its reader a question, such as a TODO that asks which behavior is intended. Suspect "untracked question," "offloaded decision," and "off-purpose content."
-- A comment on an optional field stating that the value is present under some condition, such as "should never be null when X." Suspect "wrong-layer patch."
-- A doc comment on a public surface naming types, mechanisms, or steps that its reader cannot see. Suspect "exposed internals" and "unabstracted detail."
-- A doc comment on a declaration that details one of its members, such as a type doc describing the behavior of one field. Suspect "unabstracted detail."
+- Negation or contrast phrasing such as "not X," "rather than," or "instead of." Suspect "unsolicited clarification," "session leak," and "unsolicited history."
+- Defensive remarks preempting doubt or criticism, such as `// This is intentional` or `// Not a bug`. Suspect "unsolicited clarification" and "session leak."
+- Caveats or concessions attached to a statement. Suspect "unsolicited clarification."
+- Prohibitions in comments. Suspect "unsolicited clarification" and "context-bound statement."
+- Notes listing cases the code does not handle. Suspect "unsolicited clarification" and "context-bound statement."
+- Historical narration of what changed, such as `// renamed from Z` or `// previously returned Y`. Suspect "unsolicited history."
+- Version-relative qualifiers such as "the refactored path." Suspect "version-bound description."
+- Comments that paraphrase the adjacent identifier, signature, or code lines. Suspect "redundant statement."
+- Comments explaining how to read the code rather than why the code is written that way. Suspect "wrong-layer patch."
+- Comments naming current callers or caller assumptions, such as "Used by X" or "Assumes callers validated input." Suspect "caller-bound framing" and "snapshot reasoning."
+- Doc comments framed in one caller's domain, workflow, or vocabulary. Suspect "caller-bound framing."
+- Justifications appealing to current call sites, currently observed inputs, or today's file layout. Suspect "snapshot reasoning" and "unwarranted condition."
+- Conditions stated for adopting or deferring a design choice, such as "extract once a second caller exists" or "skip check because X validates." Suspect "unwarranted condition."
+- Claims of equivalence such as "same as X" or "as in X." Suspect "false analogy."
+- Unresolved questions or deferred choices left in comments, such as a TODO asking which behavior is wanted. Suspect "untracked question," "offloaded decision," and "off-purpose content."
+- Comments on nullable or optional fields asserting conditional presence, such as "never null when X." Suspect "wrong-layer patch."
+- Public doc comments mentioning private types, internal mechanisms, or hidden steps. Suspect "exposed internals" and "unabstracted detail."
+- Declaration-level doc comments detailing one individual member, such as a struct doc explaining a single field's edge cases. Suspect "unabstracted detail."
 
 ### Enumerations, references, and terms in comments
 
-- A list or an enumeration, in list notation or inline, such as "A, B, or C" or "A, B, and C." Unless the text presents the list as examples, ask whether other plausible items could also belong, and whether a change to the code would make the list incomplete. Suspect "unabstracted detail" and "staleness surface."
-- A concrete value or identifier, such as a count, a path, a line number, a version, or a date. Suspect "staleness surface."
-- A point stated again, in the same or in different wording. Suspect "redundant statement."
-- A reference that neither the repository nor a public source resolves, such as "as discussed" or "as agreed." Suspect "vestige" and "session leak."
-- A reference that locates code by its position, such as "the call above." Suspect "staleness surface."
-- A term in backticks that names no symbol. Search the repository first. Suspect "unmarked coinage."
-- A compound label that matches no declaration. Search the repository first. Suspect "unmarked coinage."
-- A comment that states what a term means, such as "below, the state after the flush is called settled." Apply the Defined terms principle.
+- Explicit lists or inline series (such as "A, B, or C" or "A, B, and C") not marked as examples. Ask whether other valid cases belong and whether routine code edits will make the list stale. Suspect "unabstracted detail" and "staleness surface."
+- Hardcoded specifics in prose, such as counts, file paths, line numbers, versions, or dates. Suspect "staleness surface."
+- The same point stated twice, whether verbatim or paraphrased. Suspect "redundant statement."
+- Unresolvable conversational references such as "as discussed" or "as agreed." Suspect "vestige" and "session leak."
+- Positional code references such as "the call above." Suspect "staleness surface."
+- Terms in backticks that name no symbol. Search the repository first. Suspect "unmarked coinage."
+- Multi-word compound labels that match no declaration. Search the repository first. Suspect "unmarked coinage."
+- Comments stipulating local terminology, such as "below, the post-flush state is called settled." Apply the Defined terms principle.
 
 ### Names
 
-- A qualifier that refers to a previous version, such as `newParser`, `parserV2`, or `legacyHandler`. Suspect "version-bound description" and "needless backward compatibility."
-- An identifier that has to be reread to determine how its words relate, such as one combining three nouns and a qualifier. Before renaming, judge the concept. Apply the Structural naming principle.
-- An identifier that is an unqualified general word, such as a `budget` field that stores a retry budget or a type named `Handler`. Before treating the name as merely too broad, examine whether the concept is sufficiently defined and whether the name states what the thing promises. Apply the Structural naming principle.
-- Several similar names in one region. Suspect "wrong-layer patch," as the first of the causes that the Structural naming principle lists.
-- A qualifier that only distinguishes two names. Suspect "wrong-layer patch," as the first of the causes that the Structural naming principle lists.
-- A symbol named for its caller. Suspect "caller-bound framing," as the second of the causes that the Structural naming principle lists.
-- A public symbol named for its representation or mechanism. Suspect "exposed internals," as the second of the causes that the Structural naming principle lists.
-- A name that needs "and." Suspect "split focus."
+- Version-relative identifiers such as `newParser`, `parserV2`, or `legacyHandler`. Suspect "version-bound description" and "needless backward compatibility."
+- Multi-noun identifiers that require rereading to untangle how their words relate. Judge the underlying concept first under the Structural naming principle.
+- Unqualified generic identifiers such as `budget` for a retry budget or a type named `Handler`. Check the concept's definition and the boundary's promise before treating the name as merely broad, applying the Structural naming principle.
+- Clusters of near-identical names in one scope. Suspect "wrong-layer patch," the first cause under the Structural naming principle.
+- Qualifiers added solely to keep two colliding names apart. Suspect "wrong-layer patch," the first cause under the Structural naming principle.
+- Identifiers named after their current caller. Suspect "caller-bound framing," the second cause under the Structural naming principle.
+- Public identifiers named after private data representations or internal mechanics. Suspect "exposed internals," the second cause under the Structural naming principle.
+- Identifiers containing "and," or needing "and" to name their role. Suspect "split focus."
 
 ### Structure
 
-- A function or a block too large to understand in one reading. Suspect "overlong block."
-- A body that mixes orchestration with low-level manipulation. Suspect "split focus."
-- A caller that accesses another module's internals. Suspect "misplacement."
-- A flag or a special case that the current change inserted into the existing structure. Suspect "under-scoped change."
-- A change that only adds, leaving every existing element in place. Suspect "under-scoped change."
-- Entry points or wrappers multiplied per use site. Suspect "under-scoped change."
-- The old interface kept beside its replacement, such as an alias, a deprecated wrapper, a parameter kept so that callers do not break, or both paths behind a flag. Suspect "needless backward compatibility."
-- A null check or a guard. Suspect "vestige" and "wrong-layer patch."
-- A branch that returns a default, substitutes a null or an empty value, or ignores an error. Suspect "silent fallback."
+- Functions or blocks too long to grasp in a single reading. Suspect "overlong block."
+- Function bodies mixing high-level orchestration with low-level data manipulation. Suspect "split focus."
+- Callers accessing another module's private state or helpers. Suspect "misplacement."
+- Boolean flags or special-case branches inserted into an unchanged structure by the current edit. Suspect "under-scoped change."
+- Purely additive diffs that leave every preexisting construct untouched. Suspect "under-scoped change."
+- Separate entry points or thin wrappers proliferating per call site. Suspect "under-scoped change."
+- Superseded interfaces kept beside replacements, such as aliases, deprecated wrappers, unused parameters kept for callers, or old and new paths both kept behind a flag. Suspect "needless backward compatibility."
+- Null checks or guards. Suspect "vestige" and "wrong-layer patch."
+- Branches that silently return fallback defaults, substitute empty values or null, or suppress errors. Suspect "silent fallback."
 
 ### Units questioned or compared
 
-A word or a form does not mark these cues. Each is found by examining the units that the cue names, as the cue states.
+No surface phrase flags the cues in this section. Detect them by actively questioning and comparing units as specified.
 
-- A departure from the form shared by siblings, such as in naming convention, argument order, layout, or language. Read the siblings first. Suspect "sibling mismatch."
-- A change applied to one unit whose siblings keep the old form. Suspect "sibling mismatch" and "under-scoped change."
-- Explanation or code devoted to one case, such as a comment, a helper, a parameter, or a branch, where neighboring cases receive less or none. Compare what each case received with the region as a whole. Suspect "salience leak."
-- An element or a claim that nothing in scope requires or supports, such as a helper, a type, or a parameter that nothing uses. Ask what in scope motivates it. Suspect "session leak" and "vestige."
-- A comment that makes a factual claim about a class of things, how often something happens, what causes something, what does not exist or does not happen, or an effect of the code that depends on conditions outside the code, such as load or user behavior. Ask whether the available evidence justifies the scope and the certainty that a reader takes from the wording, and, where the claim is inferred, whether the comment says so. Suspect "overclaim."
-- A rule or a verdict stated without limit or conditions. Ask whether a reader can determine its scope from the code and comment, considering any stated reason. Suspect "context-bound statement."
-- A comment whose reading is not obvious, where neither the code nor the nearby comments settle how it was meant. Suspect "context-bound statement."
-- A function or a block. Ask what subject its logic is about, judging by the data that it reads and writes, and whether the module that contains it covers that subject. Suspect "misplacement."
-- A code element, such as a constant or a branch, that repeats a definition from elsewhere. Suspect "staleness surface" and "misplacement."
-- A constraint that the code enforces, such as a validation or an assertion. Ask which party guarantees or imposes it, and whether the enforcement is in that party's code. Suspect "misplacement" and "under-scoped change."
-- A unit of code, such as a function, a block, a type, or a module. Ask what its parts do and how they relate to one another. Suspect "split focus" and "misplacement."
-- A new code element, such as a function, type, or module, that overlaps an existing element in responsibility or in the cases that it enumerates. Search beyond the module under edit. Suspect "unintegrated addition" and "under-scoped change."
-- A specialization of an existing general type defined as though unrelated. Suspect "unintegrated addition."
-- A construct that also appears in code that looks similar, such as a guard, a lock, a retry, or a cache. Suspect "false analogy."
-- A choice in the change that the user might dispute, such as an added dependency, a behavior changed beyond what the change needs, or a narrowed scope. Suspect "silent decision."
-- A name at its declaration. Ask whether a reader who has not seen its use sites can tell what it names. Suspect "caller-bound framing" and "wrong-layer patch."
-- A comment that states what code does or guarantees, whether that code is adjacent or elsewhere. Read the code and verify each claim. Verify an absence claim across its full scope. Suspect "silent contradiction."
-- Every comment in focus, and every part of one. Suspect "over-documentation."
+- Peer units in a scope: read siblings first and check for deviations in naming, parameter order, file layout, or human language. Suspect "sibling mismatch."
+- Edited units: check whether sibling units retain an older pattern that the edit superseded. Suspect "sibling mismatch" and "under-scoped change."
+- Cases in a region: compare the dedicated code and commentary for each case (such as helpers, parameters, branches, or notes). Check how each case compares with neighboring cases and with the region as a whole. Suspect "salience leak."
+- Helpers, types, parameters, and claims: ask what inside the current scope requires or supports each one, especially where nothing uses it. Suspect "session leak" and "vestige."
+- Comments claiming class properties, frequencies, causes, nonexistence, or load- and user-dependent effects: check that in-scope evidence supports their scope and certainty. Also check that inferences are marked. Suspect "overclaim."
+- Unqualified rules or verdicts in comments: check whether readers can tell their scope from the code and surrounding comments, considering any stated reason. Suspect "context-bound statement."
+- Comments with non-obvious readings: check whether adjacent code or nearby comments settle the intended meaning. Suspect "context-bound statement."
+- Every function or block: judge from the state it reads and mutates whether its host module owns that subject. Suspect "misplacement."
+- Constants, branches, or tables: check whether they duplicate a definition maintained elsewhere. Suspect "staleness surface" and "misplacement."
+- Runtime validations or assertions: ask which party guarantees or imposes the constraint and whether enforcement is in that party's code. Suspect "misplacement" and "under-scoped change."
+- Every function, block, type, or module: ask what each internal part does and how the parts cohere. Suspect "split focus" and "misplacement."
+- Newly added functions, types, or modules: search beyond the edited module for existing elements with overlapping responsibilities or case lists. Suspect "unintegrated addition" and "under-scoped change."
+- Narrow subtypes: search the codebase for an existing general type that they specialize independently. Suspect "unintegrated addition."
+- Guards, locks, retries, or caches: compare them with similar-looking code nearby to verify that the reason for the construct applies here. Suspect "false analogy."
+- Engineering choices in the change (such as new dependencies, unrequested behavior changes, or narrowed scope): check whether the user might dispute them. Suspect "silent decision."
+- Every declaration name: ask without inspecting call sites whether an outside reader can tell what it names. Suspect "caller-bound framing" and "wrong-layer patch."
+- Every comment claiming what code does, guarantees, or never does: read the target code across the full claimed scope to verify accuracy. Suspect "silent contradiction."
+- Every comment and sub-clause in focus: test whether it is worth its cost. Suspect "over-documentation."
 
 ## Judgment notes
 
-Use the definitions in the `fal-agentic-vocabulary` skill to determine whether a suspected failure occurs and what the fix is. The notes here cover only what those definitions do not determine. Examples of what the notes cover are the following:
-
-- What to do when the judgment cannot be made
-- A fix that the auditor might not think of
-- A priority between concerns that the definition does not state
-- A case that this medium handles in its own way
+Apply the definitions in `fal-agentic-vocabulary` first. These notes cover medium-specific cases, priorities between principles, non-obvious fixes, and how to act when evidence is incomplete.
 
 ### The "redundant statement" antipattern
 
-A short doc summary that reads as redundant with the name passes where it states the intent or the scope that the name does not state.
+A brief doc summary echoing parts of an identifier is worth its cost when it states intent or scope that the identifier leaves open.
 
 ### The "unsolicited clarification" antipattern
 
-A negation or a prohibition written as its own sentence is worth its cost only where its benefit to the reader is substantial. Where deleting a qualifier would make the claim false, the qualifier stays, or the claim is reworded to the scope in which it is true.
+Standalone negative sentences or prohibitions are worth their cost only when they prevent a costly, plausible mistake. Keep qualifiers whose removal falsifies a claim, or narrow the claim directly to its true scope.
 
 ### The "staleness surface" antipattern
 
-Where code that repeats a definition from elsewhere has to stay, the fix can make a change at the source either take effect at this place or fail visibly. An example of the first is deriving the value from the source. An example of the second is an exhaustive match that stops compiling when a case is added.
+When duplicated definitions must remain, derive the secondary value from the source or make divergence fail visibly (as with an exhaustive match at compile time).
 
 ### The "needless backward compatibility" antipattern
 
-Where the request did not require keeping an old interface that remains beside its replacement, the fix replaces it and migrates the callers. Where it cannot be determined whether the request required keeping it, leave the interface and report it.
+When the request did not ask to preserve a superseded interface alongside its replacement, remove the old interface and migrate its callers. When it cannot be confirmed whether keeping the old interface was required, leave it in place and report it.
 
 ### The "overclaim" antipattern
 
-Where the material in scope settles what the grounds support, reword the statement to claim no more than that. Where it does not, leave the statement unchanged and report it, because a weakened statement can claim less than the writer had established.
+When in-scope code and evidence establish the exact supported boundary, tighten the comment's claim directly. Otherwise report the comment untouched, since guessing a weaker claim risks understating what the writer actually verified.
 
 ### The "false analogy" antipattern
 
-Where the reason for what is established is not known, such as the reason that a copied construct had at its source, report the construct or the wording and leave the code unchanged.
+When the rationale behind the original construct or rule cannot be determined from the repository, leave the code untouched and report the questionable parallel.
 
 ### The "silent decision" antipattern
 
-Whether the choice was presented to the user is not visible in the code. Report the choice for someone who has access to the session context to check. A comment added to the code is not the fix.
+Code alone never shows whether a disputable choice was presented to the user. Report the choice for review with session context rather than adding an explanatory code comment.
 
 ### The "untracked question" antipattern
 
-The comment can be the only record of the matter, so deleting it is not by itself a fix. Where the repository has no place that tracks open questions, report the matter and leave the comment unchanged.
+Because an inline TODO may be the sole record of an unresolved question, never delete it without migrating it. When the repository has no place where open questions are tracked, leave the comment intact and surface the question in the report.
 
 ### The "silent contradiction" antipattern
 
-If the code might be wrong instead of the comment, report the conflict and leave both sides unchanged.
+Whenever the code rather than the comment might be wrong, leave both untouched and report the discrepancy.
 
 ### The "caller-bound framing" antipattern
 
-A reference that only names the caller, such as "Used by X," can remain while the structure work that removes it is deferred. Elaborating on how the caller behaves or what it passes turns a caller fact into an intrinsic property and violates the boundary.
+A minimal note such as "Used by X" may stay while structural decoupling is deferred. Elaborating on caller behavior or passed values breaches the contract boundary.
 
 ### The "session leak" antipattern
 
-Where the element or the comment indicates a property of the code that surprises a fresh reader, the fix can replace it with a direct statement of the property instead of deleting it.
+When a leaked element or comment indicates a surprising property that outside readers need to know, replace it with a direct statement of that property.
 
 ### The "salience leak" antipattern
 
-Where one case has dedicated code that neighboring cases do not have, the case can sometimes be handled as part of the general one.
+Dedicated branches or helpers that are built for a single case and absent from sibling cases can often be merged into the general path.
 
 ### The "context-bound statement" antipattern
 
-Where the context in which the comment was written is not known, leave the comment unchanged, because a rewording replaces the writer's meaning with the auditor's guess. Report the comment and the meaning taken from the code and the comment, for someone who knows the context to compare.
+When a comment's original context is unknown, leave it unchanged rather than guessing a rewrite. Report both the comment and the meaning taken from the code and comment.
 
 ### The "version-bound description" antipattern
 
-Where removing the qualifier leaves nothing that distinguishes the thing, two elements are candidates for one name, and which of them the name refers to has not been decided. The fix is to make that decision. The superseded element usually falls under the "vestige" antipattern and is deleted.
+When stripping a version qualifier such as `new` or `v2` causes a name collision, two constructs compete for one name. Decide which construct owns the concept. The superseded one usually falls under the "vestige" antipattern and can be deleted.
 
 ### The "unmarked coinage" antipattern
 
-A concept that keeps needing a coined label usually needs a declaration of its own. Judge the concept under the Structural naming principle before replacing the label.
+Recurring coined labels in comments usually signal a concept missing its own declaration. Evaluate the concept under the Structural naming principle before replacing the label.
 
 ### Principle of Defined terms
 
-Judging that a definition is too broad or too narrow needs a basis for the intended boundary, such as the code that the term describes or a specification. Where no basis determines the boundary, report the definition and leave it unchanged. Where a use departs from the definition and it is unclear which one is wrong, report both and leave them unchanged.
+Judging a definition overly broad or narrow requires an objective benchmark such as the code described or a governing specification. Report unsettled boundaries or conflicts between a definition and usage without editing when it is unclear which side is right.
