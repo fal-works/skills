@@ -1,20 +1,22 @@
 # Requirements of the board check
 
-`scripts/board-check.py` runs in WSL and exports the board to PNG with draw.io Desktop for Windows. The checks of the board run before the export, so they report their results even when the export fails.
+`scripts/board-check.py` runs inside WSL and invokes draw.io Desktop for Windows to export PNG previews. The checks on the board run before the export step, so the script still prints their findings even when PNG export fails.
 
 ## Requirements
 
-- The agent runs in WSL on Windows.
-- `python3` is available in WSL. The script uses only the standard library.
-- draw.io Desktop for Windows is installed at one of the following locations. If several Windows users have a per-user installation, the script uses the first one that it finds.
-  - The default per-user location, `%LOCALAPPDATA%\Programs\draw.io\draw.io.exe`.
-  - The machine-wide location, `C:\Program Files\draw.io\draw.io.exe`.
-- The C: drive is mounted at `/mnt/c`, the default location in WSL.
-- WSL can run Windows programs. This is enabled by default, and the `[interop]` section of `/etc/wsl.conf` can disable it.
-- The script runs outside any sandbox of the agent's shell. A sandbox can block the socket that WSL uses to start a Windows program. The export then fails with an error such as `UtilBindVsockAnyPort:317: socket failed 1`.
+- Execution inside WSL on Windows.
+- `python3` installed in WSL. The script uses only the Python standard library.
+- draw.io Desktop for Windows installed at either of the following standard paths:
+  - Per-user default: `%LOCALAPPDATA%\Programs\draw.io\draw.io.exe`
+  - Machine-wide default: `C:\Program Files\draw.io\draw.io.exe`
 
-The agent usually cannot meet a missing requirement by itself. In that case, tell the user which requirement is missing.
+  When multiple Windows user profiles have per-user installations, the script uses the first match found.
+- The Windows `C:` drive mounted at `/mnt/c` (the WSL default).
+- WSL Windows interop enabled. It is enabled by default unless disabled under `[interop]` in `/etc/wsl.conf`.
+- Execution outside any agent shell sandbox that blocks WSL interop sockets. A blocked socket causes PNG export to fail with errors such as `UtilBindVsockAnyPort:317: socket failed 1`.
+
+When the agent cannot satisfy a missing requirement itself (such as installing host software or changing WSL configuration), report the missing requirement to the user.
 
 ## Confirmation
 
-Run the script on a board file. The export has succeeded when the last line of the output is `png: <path>` and the PNG exists at that path.
+Run the script against an uncompressed `.drawio` file. Export succeeds when output ends with `png: <path>` and the PNG file exists at that path.

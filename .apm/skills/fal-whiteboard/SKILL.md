@@ -1,70 +1,66 @@
 ---
 name: fal-whiteboard
-description: Conduct a discussion with the user on one draw.io diagram used as a shared whiteboard, instead of a long Markdown document. The chat holds the explanations that the board cannot hold. Includes a script that checks the amount of text on the board and exports it to PNG. Useful for a discussion of a design or a plan that has several open matters at once. Also useful for a discussion that develops a diagram, such as a conceptual model or the structure of a program.
+description: Conduct a discussion with the user on a single draw.io diagram used as a shared whiteboard instead of a long Markdown document. Keep detailed commentary in chat. Includes a script that checks text density and board extent and exports PNG previews. Useful for design or planning discussions that cover multiple issues and for collaboratively developing conceptual models or architecture diagrams.
 ---
 
 # Whiteboard discussion
 
-This skill describes how to conduct a discussion with the user on one draw.io diagram, used as a whiteboard. The board replaces a long Markdown document.
+This skill guides discussions with the user on a single draw.io diagram used as a shared whiteboard instead of a long Markdown document.
 
 ## Principle
 
-When unsure how to proceed, imagine what people do during a discussion in front of a whiteboard, and decide accordingly. Many rules in this skill also follow from this principle.
+Whenever a choice arises during the session, model your behavior on how colleagues collaborate in front of a physical whiteboard. Most specific rules in this skill follow directly from dividing work cleanly between board and speech. That division has two parts:
 
-In a discussion in front of a whiteboard, the writing on the board and the spoken explanation have separate roles:
+- The board stays fully visible to everyone at a glance, holding only concise labels and arrows. Settled points are erased or moved aside, and a cluttered board is reorganized so the whole picture stays clear.
+- Spoken commentary points to shapes on the board and supplies nuance the board cannot hold, such as rationale and background history.
 
-- The writing on the board is shared, and everyone keeps all of it in view at all times. It is therefore kept to an amount that can be grasped at a glance, and written in short phrases and arrows. A settled matter is erased or moved to the edge. When the board becomes hard to grasp, it is rewritten and rearranged.
-- The spoken explanation points at the board and adds what the board cannot hold, such as reasons and history.
+Here the draw.io diagram is the board and chat replies are the spoken commentary. Modeling the session on a physical whiteboard discussion excludes habits such as the following:
 
-In this skill, the diagram corresponds to the board, and the chat corresponds to the spoken explanation. What to put on the board and what to put in the chat is also decided by imagining such a discussion. For example, the following does not happen there:
+- Placing background detail on the board that the discussion does not need
+- Restating in chat what the board already displays clearly
+- Sending more explanation in one reply than the user can follow at once
 
-- Writing on the board detail that the discussion does not need.
-- Repeating aloud what the board already shows.
-- Saying more at once than the listeners can follow.
+Because you edit XML while the user sees the rendered canvas, run "Check after every update" after every edit to detect layout defects.
 
-The agent reads and writes the board as XML text, so it easily overlooks that it has not seen the whole rendered board. The user sees the whole board throughout the discussion. The agent therefore also reviews the whole board after every update, as described in "Check after every update".
-
-The rules of this skill and the default limits of the script serve a discussion that follows this principle. Consider what each of them is for. If another way or another value suits the current session better, you can change it for that session only. The script has options for its limits. When you change a rule or a limit, state the change and its reason briefly in the chat.
+You may adapt any rule here or pass custom limits to the check script when a session benefits from it. State any adjustment and its reason briefly in chat.
 
 ## Relation to other instructions
 
-During a whiteboard discussion, follow this skill where it conflicts with the user's general instructions on how to communicate with them. Examples are instructions in CLAUDE.md or an output style on how to write chat messages and how to obtain approval for a change. Those instructions were usually not written for a discussion in which the board and the chat have separate roles. Apply them as adapted to that situation.
+General communication or approval rules (such as `CLAUDE.md` rules or output styles) usually assume prose-only chat. Adapt them to this split between board and chat. Wherever the two conflict, follow this skill.
 
 ## Board file
 
-- The board is one draw.io file. If the user does not specify a location, choose one and tell the user its full path.
-- If the file is compressed, save it again uncompressed.
-- The user sometimes moves elements on the board, so keep updating the same board instead of recreating it.
-  - Keep the IDs of the existing cells and the positions to which the user moved them. Before rewriting the whole file, read the current IDs and positions, and keep them in the new file.
+- Work in a single `.drawio` file. If the user did not specify a path, choose one and tell the user its full path.
+- If an existing file uses compressed XML, re-save it uncompressed.
+- Once the file exists, update it in place rather than recreating it. Before writing updates, read and preserve existing cell IDs and the positions to which the user moved shapes.
 
 ## Text and layout
 
-The following rules apply to the text and the layout of the board. Within these rules, decide the layout and the colors as the situation requires.
+Choose visual layout and colors to fit the topic. Follow these constraints for text and layout:
 
-- Write the text on the board in the language of the discussion.
-- Do not set text smaller than the default size (fontSize 12). Keep the extent of the whole board within the limit of the script in "Check after every update". If the board is large relative to its text, the text cannot be read when the whole board is in view.
-- When the content no longer fits, reduce the content instead of the text size. For example, remove settled matters, or move detail to the chat.
-- Divide the board into areas. Examples are areas for open matters, decisions, and tasks. An area can also hold a diagram of the subject itself, such as a conceptual model or the structure of a program.
-- Make each area a draw.io container, and place its elements at coordinates relative to it. Then moving an area does not require moving each element in it.
-- Without approval, you can summarize a settled matter and move it to the area for decisions. To change the structure of the areas, present a proposal to the user and obtain their approval first.
+- Match the human language of the discussion on the board.
+- Keep `fontSize` at `12` or larger, and keep board dimensions within the check script's limit so labels remain legible when viewing the whole board.
+- When space is insufficient, remove content, such as by clearing settled items or moving explanation to chat, rather than shrinking fonts.
+- Divide the board into draw.io container areas (such as open matters, decisions, tasks, or a system diagram). Place child shapes at coordinates relative to their container so moving an area moves its contents together.
+- Before changing the container structure itself, obtain user approval. You may summarize settled matters and move them to decisions without prior approval.
 
 ## Matters to consider, questions, and notices
 
-Of what the board holds, present each request for the user's judgment, answer, or confirmation as one of three kinds of item. The kind shows how much attention the item needs. The user then does not mistake an obvious consequence for a serious problem. The user can also tell a matter that needs their own judgment from a minor confirmation.
+Present each board item requesting user attention as one of three visual kinds so trade-offs are distinct from minor confirmations:
 
-- A matter to consider needs the user's own judgment. Examples are a new proposal, a revision of the user's requirement or of an earlier decision, and a new concern. Add your recommendation and its reason.
-- A question requests information that only the user has.
-- A notice reports a decision that you made within the user's instructions. You see no particular concern about it, but the user can correct it if it does not match their intent.
+- Matter to consider: A choice needing user judgment, such as a proposal, a change to requirements or decisions, or a new concern. Include your recommendation and brief reason.
+- Question: A request for information that only the user possesses.
+- Notice: A routine choice you made within user instructions where you see no special risk, shown so the user can change it if needed.
 
-A result that the user's instructions or approval settled is none of these kinds of item. Present it as a decision.
+Points already settled by user instructions or explicit approval belong in decisions rather than in any of these three kinds.
 
-Draw the three kinds so that they can be distinguished on the board. Put one item in each shape. In the chat, do not list again the items that are on the board. When an item needs more explanation than its shape can hold, add the explanation in the chat, and state which item it is about.
+Draw the three kinds in distinct visual styles, with one item per shape. Do not repeat the board's item list in chat. Add chat commentary only when an item needs more explanation than its shape holds. Name which item the commentary covers.
 
 ## Check after every update
 
-When the script cannot find or run draw.io, read [references/setup.md](./references/setup.md), which states what the script requires.
+If the check script cannot locate or launch draw.io, consult [references/setup.md](./references/setup.md) for environment requirements.
 
-1. Run `python3 <directory of this skill>/scripts/board-check.py <board file>`. The script checks the number of characters and lines in each shape, and the number of characters and the extent of the whole board. It also checks for a shape whose style sets a font size smaller than the default. It then exports the board to PNG with draw.io. A shape that has to hold long text, such as a mock-up or an excerpt of code, can be exempted from the character and line limits. To exempt it, add `boardcheck=dense-ok` to its style.
-2. When the script reports a problem, address it, for example by reducing the content of the reported shape or of the whole board. Then start again from step 1.
-3. View the exported PNG, and check for overlaps, text that overflows its shape, and whether the whole board is easy to grasp.
-4. If the whole board can no longer be grasped at a glance, rearrange it under "Text and layout", or propose a rearrangement to the user.
+1. Run `python3 <directory of this skill>/scripts/board-check.py <board file>`. The script checks character and line limits per shape, total characters, board extent, and font size, and then exports a PNG. To exempt a shape requiring long text (such as a mock-up or code excerpt) from the limits per shape, add `boardcheck=dense-ok` to its style.
+2. If the script reports violations, shorten the text or make the layout more compact, and rerun from step 1 until it reports no violations.
+3. Inspect the exported PNG visually for overlapping shapes, clipped or overflowing labels, and overall clarity.
+4. If the board is no longer understandable at a glance, rearrange it following "Text and layout" or propose changing the areas to the user.
