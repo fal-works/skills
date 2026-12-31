@@ -1,60 +1,60 @@
 ---
 name: fal-itemized-human-review
-description: Build a temporary HTML review page on which the user judges a text artifact item by item, with a binary decision and a one-line note for each item, and then apply the returned result. Useful when the user wants to inspect every small unit of information in a document or plan, such as each list item or sentence, and decide on removal, adoption, or a partial change.
+description: Build a temporary HTML review page where the user judges a text artifact item by item with a binary decision and a one-line note. Then apply the returned decisions. Useful when the user wants fine-grained control over adopting, removing, or adjusting individual sentences or list items in a document or plan.
 ---
 
 # Itemized human review
 
-This skill supports a review that the user performs by hand. The agent divides a text artifact into items, presents them on one HTML page, and receives the user's decision on each item. The agent then applies those decisions to the artifact. The page is a temporary file for the user to read.
+This skill supports fine-grained manual review by the user. Divide a text artifact into items, render them in a temporary HTML page, and apply the user's returned decisions back to the artifact.
 
-The user reads each item in isolation and decides on it independently of the other items.
+The user reads and judges each item in isolation from the rest.
 
 ## Items
 
-An item is the smallest unit that the user can decide on without deciding on another item at the same time. A list element is the typical item. A single sentence inside a paragraph is also an item when the user can decide on it alone. Statements that cannot be decided on separately form one item. As separate items, one of them could be removed while another is kept, and the kept statement would no longer make sense.
+An item is the smallest passage the user can accept or reject without simultaneously deciding on another passage. List items are typical units, and standalone sentences within a paragraph also qualify when decidable alone. Whenever removing one coupled statement would leave the remaining statement broken or nonsensical, keep the coupled statements together in one item.
 
-An item that overlaps with another item, or that depends on another item, has an agent's note that names the other item by its ID. The user then sees the relation before deciding on either one.
+Give any item that overlaps with or depends on another item an agent note citing the other item's ID. The user then sees the relation before deciding.
 
-Every statement in the artifact belongs to exactly one item, including a statement between two list elements, such as a transitional sentence.
+Partition the artifact exhaustively. Every sentence or line, including transitional prose between lists, belongs to exactly one item.
 
 ## Content of each item
 
-- An ID that does not change during the review, such as `A12`. When the review covers several files, the ID begins with a letter assigned to each file.
-- The item's location in the artifact when the page is written, such as its line number and section heading.
-- The original text, verbatim.
-- A summary in the user's language that states what the item says, in one sentence.
-- The agent's note, only where it helps the user decide, such as a note that names an overlapping item.
-- A control for the binary decision.
-- A one-line text field for a note from the user.
+- A stable ID that stays fixed throughout the review (such as `A12`), prefixed with a per-file letter when reviewing multiple files at once.
+- The item's original location when generated, such as section heading and line number.
+- The original text, quoted verbatim.
+- A one-sentence summary in the user's language stating what the item says.
+- An optional agent note included only when it aids judgment, such as a note citing the IDs of overlapping or dependent items.
+- A binary decision control.
+- A single-line text input for a user note.
 
-The purpose of the review determines what the binary decision means, such as keep or remove, and adopt or reject. The page states that meaning at the top. The initial decision of every item is the option that leaves the artifact unchanged. The user writes in the note field anything that the binary decision cannot express, such as a partial change, a rewording, or a question.
+At the top of the page, state what the binary options mean (such as keep or remove, or adopt or reject). Default every item to whichever option leaves the artifact unchanged. Users enter partial edits, rewordings, or questions in the note field whenever the binary choice is too coarse.
 
 ## The page
 
-The page is one HTML file with no external resources. It is readable in both light and dark color schemes. The item data is defined in one array in the script, and the page renders the items from that array. An item whose decision differs from the initial decision is visibly marked.
+Build a self-contained HTML file with no external assets, legible in both light and dark color schemes. Define all items in one JavaScript array, render them from it, and visually mark any item whose decision differs from the default.
 
-The page stores the decisions and the notes in `localStorage`, so that the user can close the page and resume later. The storage key includes the file name, so that two review pages do not share state.
+Store decisions and notes in `localStorage` under a key containing the filename, so the user can resume later without key collisions with other review pages.
 
-The page produces the result as plain text in a read-only text area, together with a button that copies it to the clipboard. The first line of the result names the page file, so that the agent can match the result to the page. After that line, the result lists only the items whose decision the user changed or to which the user added a note, one item per line, in this form:
+Render the output as plain text inside a read-only text area paired with a copy-to-clipboard button. Line 1 names the HTML file so that the returned output can be matched to the page. Subsequent lines list only items with a changed decision or a note, one per line, in this format.
 
 ```text
 <ID>: <decision> / <note>
 ```
 
-A line for an item whose decision is unchanged but that has a note shows the unchanged decision.
+Items whose decision stayed at the default while receiving a note still display that unchanged decision before the slash.
 
-After writing the page, check that the script parses, for example by extracting it and running `node --check`. Also check that the number of items on the page matches the number of items into which the agent divided the artifact.
+After writing the file, check that the script parses (for example, by extracting it and running `node --check`). Also confirm that the rendered item count matches your division.
 
 ## Saving and delivering the page
 
-The page is saved where the user says. Without such an instruction, it is saved in the current working directory.
+If the user requested a path, save the HTML file at that path. Otherwise, save it in the current working directory.
 
-The message in which the agent gives the user the page states the path, the meaning of the binary decision, and how to return the result, which is to paste the copied text into the chat. It also briefly states how the artifact was divided into items, and the overlaps and dependencies that the agent's notes name.
+In your reply, state the path, the binary options' meaning, and how to return results (pasting the copied text into chat). Briefly summarize how you divided the artifact into items, and highlight any overlaps or dependencies recorded in agent notes.
 
 ## Applying the result
 
-The pasted text is the user's instruction. Each line applies to the item with that ID. Locate each item in the artifact by its original text, because the line numbers can have changed since the page was written. When the artifact has changed and an item's original text is no longer there, report the item instead of guessing its new location or wording.
+Treat the pasted output lines as direct user instructions keyed by item ID. Match each item back to the artifact by its verbatim original text rather than line numbers, which may have shifted since the page was generated. If an edited artifact no longer contains an item's verbatim text, report that item rather than guessing its new location or wording.
 
-A decision alone is applied as stated. A note is applied as an instruction about that item. Where a note does not determine the intended change, ask the user about that item and apply the other lines.
+Apply binary decisions without a note directly. Execute user notes as edit instructions scoped to that item. If a note leaves the intended edit ambiguous, ask the user about that specific item, and apply all clear items immediately.
 
-After the user has accepted the changes to the artifact, offer to delete the page. Delete it only when the user explicitly agrees.
+Once the user accepts the updated artifact, offer to delete the temporary HTML file. Remove it only after explicit user confirmation.
