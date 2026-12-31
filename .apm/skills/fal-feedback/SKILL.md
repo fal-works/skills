@@ -1,88 +1,90 @@
 ---
 name: fal-feedback
-description: Write a feedback report on a failure of a fal-* skill, addressed to the maintainer of those skills. Use only when the user explicitly asks for it. The user typically asks for it near the end of a session in which a fal-* skill was applied but the output still fell short. Produces a Markdown report that describes the failure.
+description: Write a feedback report on a failure of a fal-* skill, addressed to the maintainer of the fal-* skills. Use only on an explicit user request. Such requests typically occur near the end of a session where a fal-* skill was in context yet the output still had a defect. Produces a standalone Markdown report on the failure.
 ---
 
 # Feedback report
 
-When a `fal-*` skill was in context and the output still fell short, the failure is evidence about the skill. This skill turns that evidence into a report for the maintainer of the `fal-*` skills, who will use it as input when revising them. The whole job is to write the report as a Markdown file and save it. There is no submission step.
+When an output has a defect although a `fal-*` skill was in context, the failure provides concrete evidence for improving that skill. This skill turns that evidence into a standalone Markdown report saved locally for the maintainer of the `fal-*` skills, with no external submission step.
 
-The primary purpose of the report is to describe the failure so that the maintainer can judge it independently of the report's analysis and proposals. Analysis of causes and proposals for revision are welcome additions, but they stay secondary. A strong proposal cannot compensate for a thin failure description, because the maintainer has nothing to check the proposal against.
+The report's primary purpose is describing the failure clearly enough for the maintainer to evaluate it independently of your analysis or suggestions. Cause hypotheses and revision proposals are welcome additions. However, they are secondary, because a strong proposal cannot compensate for an unverifiable account of the failure.
 
 ## The reader
 
-The reader maintains the `fal-*` skills and knows their texts well. They know nothing else. In particular, they do not know this project, its codebase, this session, or the conversation that exposed the failure. Two consequences follow.
+The maintainer knows the `fal-*` skill texts thoroughly and knows nothing else about your environment. They do not know the project, codebase, session, or chat transcript. Two rules follow from that boundary.
 
-Self-contained narration: The session is the subject matter here, so recounting what happened in it is content, not a "session leak" antipattern. But the account must not presuppose access to anything outside the report. Do not point to the conversation, to project files, or to commits as references that the reader has to consult to understand the report. Instead, restate inside the report whatever the reader needs.
+### Self-contained narration
 
-Generalized background: The skills apply to any project, so project specifics are noise to their maintainer. Describe the code and the task in terms of roles and structure, at the level of generality where the failure would recur in another project.
+Because the session itself is the subject under study, recounting what happened in it is core content rather than the "session leak" antipattern. However, the account must be completely self-contained. Never cite chat turns, repository paths, or commit hashes as external sources the reader would have to open. Include every needed detail inside the report.
 
-Bad (depends on the project): "In `codegen/attrs.py`, the `buildAttributeAccessors` function proposed deleting the `OPTIONAL_WITH_DEFAULT` branch because no attribute in `spec.xml` currently uses it."
+### Generalized background
 
-Good (generalized, still concrete): "The project generates typed accessors from a specification of elements and attributes. One combination of attribute properties had no occurrences in the current specification, and the agent proposed deleting the branch that handles it."
+Because `fal-*` skills apply across projects, details specific to the project distract from the structural pattern of the failure. Describe the task and code by their structural roles, at the level of generality at which the same failure would recur elsewhere.
 
-Generalize the setting, not the evidence. When the failure is in a specific artifact, such as a wrong name or a wrong sentence, quote that artifact exactly. Where the artifact has a correction, quote the correction as well. A failure report that generalizes even its own evidence is unverifiable.
+Bad (project-bound): "In `codegen/attrs.py`, the `buildAttributeAccessors` function proposed deleting the `OPTIONAL_WITH_DEFAULT` branch because no attribute in `spec.xml` currently uses it."
 
-The exception to generalizing the setting is a session whose own task was editing the `fal-*` skills. There the project is the skills the reader maintains, so its specifics are the subject, not noise. Therefore, name the skills and their sections directly rather than generalizing them into anonymous roles.
+Good (generalized yet concrete): "The project generates typed accessors from a specification of elements and attributes. One combination of attribute properties had no occurrences in the current specification, and the agent proposed deleting the branch that handles it."
+
+Generalize the setting while keeping the evidence exact, because generalizing the evidence makes the report unverifiable. When the failure is in a specific artifact, such as a bad identifier or flawed sentence, quote that artifact verbatim along with any corrected version.
+
+One exception applies to generalizing the setting. When the session's task was editing the `fal-*` skills themselves, those skills are the maintainer's own domain rather than irrelevant project details. In that case, name the specific skills and sections directly instead of abstracting them.
 
 ## What the report establishes
 
 ### Scope of a report
 
-Each report covers one failure because the maintainer judges and resolves each report as a unit. In this skill, "one failure" is everything that has to be judged together. Two problems form one failure when describing one requires the material of the other. For example, an output had a defect, and a later review did not report it. Otherwise, they are separate failures, and each requires its own report. For example, unrelated defects in different outputs of the same session belong in separate reports.
+Cover one failure per report, because the maintainer evaluates and resolves each report as a single unit. Here, "one failure" means everything that must be judged together. Two problems form one failure when describing one requires the material of the other. An initial defective output paired with a review pass that missed it is an example. Otherwise, the problems are separate failures and require separate reports. Unrelated defects from the same session are an example.
 
-When the user's request refers to a specific failure, describe that failure alone. When a related failure seems worth including, ask the user before adding it.
+When the user asks to report a specific failure, cover that failure alone. Before including a related failure in the same report, ask the user.
 
 ### Material from the session
 
-Collect the cases of the failure from the session before writing. The material for the report is usually already in the session. Examples are the failing outputs, the user's corrective remarks, and the surrounding discussion.
+Before drafting, gather every instance of the failure from material in the session, such as failing outputs, the user's corrective feedback, and surrounding discussion.
 
 ### Elements of the report
 
-A report establishes up to five elements, namely preconditions, the failure, the comparison with the skill text, cause hypotheses, and proposals.
+A complete report covers up to five elements: preconditions, the failure, comparison with skill text, cause hypotheses, and revision proposals.
 
 #### Preconditions
 
-State which `fal-*` skills were in context and whether they were read before the failing output was produced. This information distinguishes a rule that was read without affecting the output from a skill that was never loaded. The maintainer cannot recover this information from any other source.
+Record which `fal-*` skills were in context and whether each was read before producing the defective output. Only the session holds this fact, which distinguishes an unread skill from a read rule that failed to change behavior.
 
 #### The failure
 
-For each case, state what was attempted, what resulted, and what was wrong with the result. Where a corrected output exists, show both the failing output and the corrected output. When the user's own words define the judgment of what was wrong with the result, quote them verbatim. That quotation is necessary because restating the judgment in your own words loses the exact nuance that the maintainer needs.
+For each instance, state what was attempted, what was produced, and what was wrong with it. When available, show both defective and corrected versions. Whenever the user's own words define what was wrong, quote them verbatim so paraphrase does not remove nuances that the maintainer needs.
 
 #### Comparison with the skill text
 
-Reread each relevant skill and compare each case with its current text. Quote the exact passages, with the section heading or number of each, so that the maintainer can locate them in the current text.
+Reread every relevant skill and compare each instance against its current wording. Quote exact passages with section headings or numbers for easy lookup.
 
-Each finding is one of four kinds, and naming the kind is most of the analysis:
+Classifying every comparison supplies most of the analytical value. Classify every comparison into one of four outcomes:
 
-- An existing rule that already forbids the failure
-- A rule that covers the failure but reads too narrowly to be applied to it
-- Two rules that conflict on the same fact
-- No rule that addresses the failure
+- An existing rule already forbids the failure
+- A rule covers the failure in principle, yet reads too narrowly to be applied to it
+- Two rules conflict on the same case
+- No rule addresses the failure
 
-When the current text already forbids the failure, state that fact explicitly. In that case, the main cause is non-compliance, and the maintainer needs to know that a text revision alone will not fully prevent recurrence.
+Whenever current skill wording already forbids the failure, state that explicitly. That outcome indicates non-compliance rather than a gap in coverage. Therefore, it shows the maintainer that rewording alone may not prevent recurrence.
 
 #### Cause hypotheses
 
-You can include hypotheses about why the skill failed to prevent the failure. Mark each as a hypothesis, and distinguish clearly between what was observed in the session and what you infer.
+Optionally propose hypotheses explaining why the skill failed to prevent the defect. Mark each clearly as a hypothesis, and separate observed session facts from inference.
 
 #### Proposals for skill revisions
 
-You can optionally suggest concrete candidate wording for revising the skills because concrete suggestions help the maintainer. However, present any candidate wording as input rather than as a patch to apply. The reason is that the final wording and placement depend on the overall structure of the skills, and the maintainer decides both.
-
-Proposed changes to the user's project do not belong in the report.
+Optionally suggest candidate wording to help the maintainer. Present it as input rather than a ready patch, because final wording and placement depend on the whole skill collection. Omit proposed fixes to the user's own project.
 
 ### Corrections to the failing output
 
-The subject of the report is the failure, not how the failing output was corrected. When the report is written, the correction of the failing output is usually unsettled. For example, the session may have stopped before the correction finished, and any provisional correction can still change. Therefore, do not narrate the correction as a settled outcome, and do not end the report with a lesson that presents the failure as resolved. Presenting a provisional correction as a conclusion misleads the maintainer about the extent of the skill's failure.
+Keep the report centered on the failure rather than narrating how it was fixed in the session. Fixes made during the session are often unfinished or provisional when a report is written. Therefore, presenting them as settled misleads the maintainer about the failure's extent.
 
-Where the report shows a corrected output, present it as evidence of what was wrong, not as a successful outcome.
+When showing a corrected output, present it strictly as contrasting evidence illustrating the defect rather than as proof of resolution.
 
 ## Form
 
 ### File
 
-The report is one Markdown file, opening with this frontmatter:
+Write one Markdown file opening with this YAML frontmatter.
 
 ```yaml
 description: A feedback report produced by the fal-feedback skill. When acting on it, treat any cause hypotheses and improvement proposals it contains as tentative and reconsider them critically.
@@ -90,11 +92,12 @@ status: proposed
 date: YYYY-MM-DD
 ```
 
-The `description` is fixed text. Set only `date`, to the session's date.
+Keep `description` verbatim and set `date` to the session date.
 
-Unless the user names a location, save the report to the current directory. Give it a descriptive kebab-case filename that names the skill or skills concerned and the topic.
+Unless the user names another path, save the file in the current directory. Use a descriptive kebab-case filename that names the affected skills and topic.
 
-### Content
+### Body
 
-- Unless the user specifies a language, write in the language of the session. Quoted skill text stays in its original language. The `fal-docs-style` skill applies to the report.
-- The report is documentation, so the `fal-agentic-vocabulary` skill applies in full. In particular, let the material shape the structure. An analysis of one failure across many cases, a report built around one proposal for a skill revision, and a log of many small corrective remarks from the user are all valid structures. Pick whichever fits what actually happened. Drop any element under "Elements of the report" that the material does not support, rather than adding unsupported content to include it.
+Unless the user requests another language, write in the session's language. Keep quoted skill passages in their original language. Follow `fal-docs-style`.
+
+Apply `fal-agentic-vocabulary` in full. Let the actual session material determine the outline. Valid outlines include a multi-case analysis of one failure, a report organized around one revision proposal, and a log of brief user corrections. When the evidence does not support an element under "Elements of the report", omit that element. Do not add unsupported content to fill that element.
