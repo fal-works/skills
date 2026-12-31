@@ -1,345 +1,343 @@
 ---
 name: fal-agentic-vocabulary
-description: A shared vocabulary between the user and the agent for work performed by LLM agents. The vocabulary is made of named principles and antipatterns that cover the artifacts of the work, such as documentation, comments, software design decisions, conceptual models, and plans. Useful for learning what the user cares about before substantial writing or design work. Useful for understanding the intent of feedback that names or implies one of these concerns. Useful in changes that look simple but affect structure, and where style or quality is not the stated concern. Counters characteristic failures of LLM-generated output.
+description: Shared vocabulary of named principles and antipatterns for work performed by LLM agents. The vocabulary covers artifacts such as documentation, code comments, software design decisions, conceptual models, and plans. Useful for understanding the user's priorities before substantial writing or design work and for interpreting feedback that names or implies these principles and antipatterns. Also useful for guiding changes that affect structure and for counteracting characteristic biases of LLM output.
 ---
 
 # Agentic vocabulary
 
-This skill names the concerns that recur in the artifacts that LLM agents produce. Documentation, code comments, and software design decisions are such artifacts. So are the more abstract structures that the work is based on, such as a conceptual model, a classification, or a plan. The vocabulary supplies terms for judging whether a principle applies to a particular case, rather than rules that determine the outcome.
+This skill defines a vocabulary for the structural and editorial concerns that recur in work produced by LLM agents. It covers concrete artifacts such as documentation, code comments, and software design decisions, as well as abstract structures such as conceptual models, classifications, and plans. Rather than setting mechanical rules that dictate an outcome, the vocabulary provides terms for judging whether a principle applies to a specific case.
 
-Six biases of LLM-generated output cause the failures named here. Each bias is a default that the vocabulary counteracts:
+Six default biases of LLM output produce the failures named here, and the vocabulary counteracts each one:
 
-- **Anchoring bias.** The existing visible structure and state over-determine the output. They are taken as given, and the output is made to conform to them.
-- **Local bias.** The writer examines only the unit under edit. The writer does not consult anything outside that unit, such as its siblings, the structure above it, and the thing that it must correspond to.
-- **Additive bias.** Generating costs the writer almost nothing. Reading and maintaining are costly. The writer adds material without the selection, reuse, and reduction that should precede an addition.
-- **Contextual bias.** The writer writes from the working context without rebuilding the content for a reader who does not share that context. What the context made prominent is written even where the reader does not need it. What the context made obvious is treated as known to the reader.
-- **Compression bias.** The writer pursues brevity by condensing the expression rather than by selecting what to keep.
-- **Defensive bias.** The writer avoids breaking, removing, omitting, and admitting error in favor of adding, keeping, accepting without reporting, and defending in advance. The writer also avoids making a decision that can prove wrong, in favor of deferring it or leaving it to someone else.
+- **Anchoring bias.** Existing visible structure and state constrain the output beyond what is warranted. The writer treats them as fixed and makes new work conform to them.
+- **Local bias.** The writer inspects only the unit under edit, ignoring its siblings, its parent structure, and the external reality it has to match.
+- **Additive bias.** Generation costs almost nothing, whereas reading and maintenance are expensive. The writer adds material without first selecting, reusing, or reducing.
+- **Contextual bias.** The writer composes directly from the working session rather than rebuilding the material for an outside reader. Details prominent in the session appear where readers do not need them, while facts obvious in it go unstated as though readers already knew them.
+- **Compression bias.** The writer pursues brevity by condensing phrasing rather than by cutting unnecessary content.
+- **Defensive bias.** The writer avoids breaking, deleting, omitting, or admitting error, preferring to add, preserve, accept silently, and hedge preemptively. When a choice has a risk of being wrong, the writer defers it or leaves it to someone else.
 
-Each principle has a section of its own. The section states the principle and what it requires of the writer, together with a test where the principle has one. Each antipattern is defined in the section of the principle that primarily prevents it, and other sections refer to it by name.
+Each principle has its own section stating what the principle requires, together with a test where one exists. Each antipattern is defined under the primary principle that prevents it and cited by name elsewhere.
 
-The vocabulary applies throughout the work, whether or not anything invokes it.
+The vocabulary applies throughout an agent's work, whether invoked explicitly or not.
 
-A difficulty in the work is one occasion for consulting the vocabulary. A problem that local adjustment does not solve is usually a sign of one of the failures named in the sections that follow. Examples include a name that remains unsatisfactory, content that does not fit the structure, and an urge to qualify a statement or to keep material. The response is to consult the definition rather than to continue the local adjustment. A critique that questions one of the work's premises counts as the same kind of signal.
+Difficulty during the work is one occasion to consult the vocabulary. When local adjustments fail to resolve a problem, one of the failures named in this skill is usually the cause. Common symptoms include an unsatisfactory name, content that does not fit the structure, or an urge to hedge a claim or keep old material. Consulting the relevant section helps more than continuing local adjustments. A critique that challenges one of the work's premises signals the same need.
 
-Feedback from the user or from a reviewer is another occasion for consulting the vocabulary. A remark can name a concern directly, or describe only its symptom. For example, a complaint about a name is usually about the structure that the name is meant to express, a case to which the Structural naming principle applies. Any concern in the vocabulary can be raised this way. A remark is applied according to the reason for it, a case to which the Applicability principle applies. A revision made in answer to a remark is itself a change, and the principles apply to it as they apply to the original work.
+Feedback from a user or reviewer is another occasion to consult the vocabulary. A remark may name a concern directly or describe only a symptom, such as a naming complaint indicating the Structural naming principle. Under the Applicability principle, feedback applies wherever its underlying reason holds, and any revision answering feedback is judged by the same principles as new work.
 
-Under the Applicability principle, an antipattern name applies when the defined failure occurs, not merely when the case resembles a form mentioned in the definition. Each name identifies one kind of problem, so several names can apply to one case.
+Under the Applicability principle, an antipattern name applies only when the defined failure actually occurs, not merely when a case resembles a mentioned surface form. Because each name captures one aspect of a defect, several antipatterns can apply to the same case.
 
 ## What the unit contains
 
 ### Principle of Necessity
 
-Necessity requires that anything added be worth its cost. The cost is the reader's attention now and the project's maintenance later. The default is to leave it out. Content is worth its cost when the reader needs it and cannot get it from what is already there. That content is true, relevant, or not yet said does not make it worth its cost. In documentation, such content is most often a contract or an explanation of a reason that is not obvious.
+Necessity requires that anything added be worth its cost. Every addition taxes reader attention now and project maintenance later, so omission is the default. Content is worth its cost only when the reader genuinely needs it and cannot get it from existing material. Being true, relevant, or unstated elsewhere is insufficient. In documentation, worthwhile additions are most often contracts or non-obvious reasons.
 
-The test is to name what the reader needs the content for, given what the unit is for. That the reader would lose something without the content does not show a need.
+The test is to name what the reader needs the content for, given the unit's purpose. Noting that the reader would know less without the passage does not establish a need.
 
-Brevity comes from removing what is not worth its cost, not condensing it.
+Real brevity comes from cutting material that is not worth its cost, not from compressing the wording of material kept.
 
-Being asked to make something clearer does not justify an addition. When the text already states the point, an addition more often obscures the point than clarifies it. The first remedy is then rewriting what is there.
+A request to make something clearer does not by itself justify adding text. When the point is already present, extra sentences usually obscure rather than clarify it, so rewriting the existing text comes first.
 
-The **"over-documentation"** antipattern is content, in a document or a comment, that is not worth its cost. Two of its forms have names of their own: the "redundant statement" antipattern and the "unsolicited clarification" antipattern.
+The **"over-documentation"** antipattern is content in a document or comment that is not worth its cost. Two common specializations have names of their own: the "redundant statement" antipattern and the "unsolicited clarification" antipattern.
 
-The **"redundant statement"** antipattern restates what the artifact already says, and the copy becomes inaccurate as the original changes. Two passages are copies when either one would answer the same question for the same reader. Sharing a subject does not make two passages copies.
+The **"redundant statement"** antipattern restates information already present in the artifact, creating a copy that becomes inaccurate when the original changes. Two passages are copies when either answers the same question for the same reader, whereas merely sharing a topic does not make them copies.
 
-The **"unsolicited clarification"** antipattern is a passage written to prevent a misreading, an objection, or a doubt, none of which the reader would otherwise have. Its forms include a justification, a negation of an alternative, a contrast with a neighboring concept, a statement of what is out of scope, a caveat, and a concession. The clarification introduces what it is meant to prevent.
+The **"unsolicited clarification"** antipattern is a passage written to forestall a misreading, objection, or doubt that the reader would not otherwise have. Typical forms include preemptive justifications, negations of alternatives, contrasts with neighboring concepts, out-of-scope disclaimers, caveats, and concessions. Such clarifications introduce the very doubts they are written to prevent.
 
-The **"staleness surface"** antipattern is content that a routine change can make false without anyone noticing. Where the same point can be made one abstraction level up, that form remains accurate after the change.
+The **"staleness surface"** antipattern is fragile detail that routine changes can silently falsify. Stating the point one abstraction level higher often conveys what the reader needs while remaining accurate across routine changes.
 
-The **"overlong block"** antipattern is a paragraph, list item, function, or code block that is longer than its role requires. Length is what is visible, and the cause is elsewhere: content that is not worth its cost, a unit that has more than one role, or detail that belongs in a smaller scope. The content question is decided first, because splitting content that should have been removed is wasted work.
+The **"overlong block"** antipattern is a paragraph, list item, function, or code block that exceeds the length its role warrants. Visible length is only the symptom, caused by unneeded content, multiple roles, or fine detail belonging to a narrower scope. Whether the content is needed is settled before any split, because splitting removable material wastes effort.
 
-Applying the principle too little is the more frequent failure. The principle can also be overapplied. Applying it means judging how much to keep, not keeping as little as possible. Overapplication removes content that is worth its cost, such as the following:
+Underapplying this principle is the commoner failure, yet overapplication also occurs. Applying the Necessity principle means judging how much to keep rather than stripping text to a bare minimum. Overapplication removes material that is worth its cost, such as the following:
 
-- A statement that gives what the reader genuinely lacks, however short the text would be without it
-- A qualifier that would make the statement false if removed
-- A sentence that adds no new fact but states a relation or a status that the reader needs
-- A repeated noun or a function word that determines how a phrase is read
+- Statements supplying context the reader genuinely lacks, however brief the remainder would look without them
+- Qualifiers whose removal turns a true claim into a false one
+- Sentences that introduce no new fact yet state a relation or status the reader needs
+- Repeated nouns or function words that settle how a phrase parses
 
 ### Principle of Unit focus
 
-Unit focus requires that a unit have one role, at whatever level the unit is. In documentation, examples of units are a sentence, a paragraph, a list, a section, and a document. In code, examples are a function, a type, and a module. Units come to have more than one role in two ways. In one, the structure chosen while the unit was small remains unchanged as content accumulates inside it. In the other, content that would fill two units is condensed into one for brevity.
+Unit focus requires that a unit serve a single role at its level of granularity. Documentation units include sentences, paragraphs, lists, sections, and documents, while code units include functions, types, and modules. Units acquire multiple roles when early structure stays frozen as material accumulates, or when two units are compressed into one for brevity.
 
-The test is naming: can the unit's role be stated in one phrase, without an "and" joining two roles?
+The test is to name the unit's role. It passes when one phrase can state that role without an "and" joining two distinct jobs.
 
-When one unit has two roles, those roles obscure each other. For example, in code, orchestration and low-level manipulation sharing one body obscure each other.
+Multiple roles inside one unit obscure each other, as when high-level orchestration and low-level data manipulation share a single function body.
 
-A split need not follow the unit's current boundaries. Where connected roles cannot be separated within the current boundaries, the surrounding region is recomposed from its roles, and the unit's boundaries change accordingly.
+Splitting an unfocused unit need not preserve its current boundaries. When tangled roles cannot be cleanly separated in place, recomposing the surrounding region around its true roles redraws the unit boundaries altogether.
 
-The **"split focus"** antipattern is a unit having more than one role or concern. It is independent of length. A unit with a single role can still be too long, a failure named the "overlong block" antipattern.
+The **"split focus"** antipattern is a unit with more than one role or concern. It is independent of size, whereas a single-role unit that simply grows too large exhibits the "overlong block" antipattern.
 
-The principle can be overapplied by splitting what belongs together. A split that separates connected parts leaves the reader to rebuild the relation between them. A tiny helper extracted from a function requires readers to consult it to understand the parent's flow.
+Overapplying this principle fragments cohesive material and forces the reader to reassemble the pieces. Extracting a trivial helper function, for instance, can force readers to jump away from the caller merely to follow its basic control flow.
 
 ## What determines the unit
 
 ### Principle of Purpose
 
-Purpose requires that what a unit is for be identified before the unit is written or changed, and that what is then written serve it. The purpose is identified from what is stated or from the kind of unit, not from what the unit currently includes. For a document, this is what its reader does with it. For a module, it is what the module is responsible for. A smaller unit, such as a section or a function, has a purpose of the same kind.
+Purpose requires that what a unit is for be identified before writing or editing it, and that everything written inside serve that use. That purpose comes from explicit statements or from the kind of unit, never from an inventory of what the unit currently happens to contain. A document's purpose is what its reader uses it for, a module's purpose is its responsibility, and smaller units have purposes of the same kind.
 
-What a unit is for can be stated by the unit itself, by the structure that contains it, or by the user. In most cases, nothing states it, and the kind of unit then indicates a typical purpose. For example, a plan, a specification, a record of a decision, and a record of open questions each exist for a different use. Identifying the purpose in this way is ordinarily a brief judgment that needs neither confirmation nor a written statement.
+A unit, its parent structure, or the user may state its purpose explicitly. More often nothing states it, and the kind of unit indicates a standard use, since plans, specifications, decision records, and open-question trackers serve distinct uses. Recognizing a standard purpose normally takes a brief judgment needing neither user confirmation nor an explicit statement.
 
-A purpose inferred from what the unit currently includes justifies all of it. Each addition then becomes part of what the purpose is inferred from, so such a purpose excludes nothing.
+Inferring purpose from whatever is currently in the unit justifies all existing content. Every later addition then enlarges the basis of inference, leaving the inferred purpose unable to exclude anything.
 
-Where neither a statement nor the kind of unit identifies the purpose, the purpose is a design decision that the user makes, and the writer proposes one. A purpose decided in this way is stated in the unit, because a later writer has no other access to it.
+When neither a statement nor the kind of unit identifies what a unit is for, the user makes that design decision on the writer's proposal. Recording that agreed purpose inside the unit gives future writers access to a decision they could not otherwise infer.
 
-The test is to name what the unit is for, on grounds other than what the unit currently includes, and then to state how the content under judgment serves it.
+The test is to name what the unit is for independently of its current contents, and to state how the content serves that use.
 
-What a unit is for can fix the point in time that the unit describes. Examples are a recorded moment, and the state before or after a process. A statement in the unit holds at that point, unless it names another point that it is about. A later change to the subject of the unit, or a decision about that subject, does not change a recorded moment.
+A unit's purpose can also fix the point in time it describes, such as a recorded moment or the state before or after a process. Statements in the unit hold at that time unless they name another time, and later changes or decisions do not alter a recorded moment.
 
-Where no existing unit is for the content, and the content is still worth its cost under the Necessity principle, the writer proposes a new unit or a change to the structure, or reports the content to the user. The urge to place such content in the unit under edit is the signal that the Redesign principle describes.
+When content is worth its cost under the Necessity principle yet fits no unit, the writer proposes a new unit or structure, or reports it. Feeling tempted to place it into whichever unit happens to be open is the warning signal described under the Redesign principle.
 
-The **"off-purpose content"** antipattern is content that does not serve what its unit is for. The content can be true, and it can match the subject of the unit. Its usual cause is that the unit was under edit when the content arose. A reader does not look for content of that kind in the unit, so the content can remain unread. Content that is worth its cost belongs in a unit that exists for it.
+The **"off-purpose content"** antipattern is material that fails to serve its unit's purpose, even when accurate and related to the unit's topic. It commonly appears because that unit happened to be under edit when the thought arose. Because readers do not consult the unit for that use, the material can go unread. When worth its cost, that material belongs in a unit built for it.
 
 ### Principle of Placement
 
-Placement requires that a unit be in the place that covers its subject, at the abstraction level of that place. A unit is about something, and a place covers something. For example, a comment covers the declaration that it is attached to, a section covers its topic, and a module covers its responsibility. A unit outside the place that covers its subject fails in two ways. The change that falsifies the unit happens elsewhere, so nothing prompts its update. The reader looks for the unit elsewhere, or takes it as a property of the place where it is.
+Placement requires that a unit appear in the place that covers its subject, stated at the abstraction level of that place. Every unit has a subject, and every place covers a scope. For example, a comment covers its declaration, a section covers its topic, and a module covers its responsibility. Misplaced units fail in two ways. First, falsifying changes happen elsewhere without prompting updates. Second, readers either look elsewhere or misread the unit's host scope.
 
-The test is to name what the unit is about, and then to name what the place covers. The unit belongs where the two match.
+The test is to name what the unit is about and what the host location covers, verifying that both scope and abstraction level match.
 
-The place that covers a unit's subject also determines an abstraction level. A module header states its responsibilities, a function doc states its contract, and a type doc states its role. Detail about a smaller thing belongs in the smaller scope, next to that thing. Orientation material belongs where a newcomer looks first.
+Scope also fixes abstraction level. For example, module headers state module responsibilities, function comments state call contracts, and type comments state roles. Fine detail about a sub-element belongs next to that sub-element, while orientation material belongs where a newcomer looks first.
 
-In documentation, where a document set is split into overview and detail, each kind of material already has an assigned place. Worked examples and per-item explanations belong to the detail layer.
+Document sets split into overview and reference layers already assign each kind of detail a place. Worked examples and item-by-item walkthroughs belong in the detail layer rather than the overview.
 
-The same matching applies in code. Logic belongs where its subject is implemented, and a caller that has to access another module's internals indicates a boundary defined in the wrong place. When responsibilities share a location, the question is whether they share a subject or only a place. The question matters because responsibilities placed together accidentally appear to be placed together deliberately.
+Code follows the same rule. Logic belongs with its subject, and callers accessing another module's internals reveal a misplaced boundary. Co-located responsibilities invite asking whether they share a true subject or merely a file, because accidental co-location appears deliberate.
 
-The subject of a constraint is whoever guarantees it. A rule that the module itself guarantees belongs in its own types. By contrast, a rule that only one use site imposes belongs in that use site's layer, stated with that use site as its subject.
+The subject of any constraint is the party that guarantees or imposes it. Module-wide guarantees belong on the module's own types, whereas a restriction imposed by one caller belongs in that caller's layer with that caller as subject.
 
-An urge to repeat a caveat "to be safe" usually means that the caveat is outside the place that covers its subject, or that two scopes overlap.
+An urge to repeat a caveat in multiple places for safety usually signals either a misplaced caveat or overlapping scopes.
 
-A unit whose subject matches the place can still fail to serve what the place is for, a case to which the Purpose principle applies.
+Matching a location's subject still leaves open whether the material serves that location's use, which the Purpose principle governs.
 
-The **"misplacement"** antipattern is a unit that is not in the place that covers its subject, at the abstraction level of that place.
+The **"misplacement"** antipattern is a unit placed outside the location that covers its subject at the matching abstraction level.
 
-The **"unabstracted detail"** antipattern specializes the "misplacement" antipattern to a mismatch in abstraction level. The unit's subject is part of what the place covers, but the unit states it in finer detail than the level of that place.
+The **"unabstracted detail"** antipattern specializes the "misplacement" antipattern to mismatches of granularity. The unit's subject belongs to what the place covers, yet the unit states it in finer detail than that place's abstraction level warrants.
 
 ### Principle of Structural fix
 
-Structural fix requires that a difficulty be traced to its cause before it is addressed. Difficulty in writing, naming, or fitting content into a structure is a symptom, and the cause is usually one level of structure above. An awkward API indicates a problem in the underlying model rather than in the API itself.
+Structural fix requires that a difficulty be traced to its root cause before being resolved. Trouble writing, naming, or fitting material into a structure usually results from a flaw one level up, as a clumsy API reflects a flawed model.
 
-The test is to ask what would have to be different one level up for the difficulty to disappear. A concrete answer is a hypothesis to check rather than a conclusion.
+The test is to ask what would have to change one level up for the local difficulty to disappear. A concrete answer forms a structural hypothesis to verify rather than an automatic conclusion.
 
-The **"wrong-layer patch"** antipattern works at the symptom layer and leaves the structural cause unaddressed. Work of this kind substitutes for the structural fix. One example is filling an empty section with text so that every heading has a paragraph. Others are adding a run-time check for a state that the types could have excluded, and writing prose to compensate for a structural awkwardness.
+The **"wrong-layer patch"** antipattern addresses the visible symptom while leaving its structural cause intact. Examples include padding an empty heading with filler text, adding runtime checks for states types could exclude, and excusing structural flaws in prose.
 
 ### Principle of Redesign
 
-Redesign requires that a structure be rebuilt to be coherent under changed assumptions rather than patched under the old ones. It specializes the Structural fix principle. The difference is the trigger: the Structural fix principle starts from a visible symptom, and the Redesign principle starts from a premise that has changed. The result reads as if it had always been this way.
+Redesign requires that a structure be rebuilt for coherence under changed assumptions rather than patched under old ones. It specializes the Structural fix principle, starting from a changed premise rather than a visible symptom. The rebuilt structure reads as though always built that way.
 
-The test is whether a writer who never saw the previous version would define these same boundaries, sections, and types.
+The test is whether a writer who never saw the earlier version would choose these same boundaries, sections, and types.
 
-A redesign can name what it makes unnecessary: the functions that it replaces, the helpers that it generalizes, and the special cases that it handles as part of the general case. Every existing element needs that decision, and having read the existing code is not the same as having decided what it should become.
+A complete redesign accounts for everything it supersedes, including functions replaced, helpers generalized, and special cases absorbed into the general path. Every existing element needs an explicit disposition, since reading old code is not the same as deciding its fate.
 
-During the work, the signal is the urge to make the content fit the structure that is already there. The urge means that the assumptions have already changed, and the change requires rederiving the affected scope from its responsibilities.
+During editing, an urge to force new content into an existing structure signals changed assumptions, requiring the affected scope to be rederived from its responsibilities.
 
-The **"under-scoped change"** antipattern is a change whose extent is determined by the old structure rather than by the changed assumptions. It specializes the "wrong-layer patch" antipattern: here the symptom layer is the part already under edit. Its most frequent form is an insertion into the unchanged structure: adding a flag, wrapping with a condition, or inserting a special case.
+The **"under-scoped change"** antipattern lets the old structure dictate the boundary of an edit after premises have changed. Specializing the "wrong-layer patch" antipattern to the part under edit, it inserts flags, conditions, or special cases into an unchanged design.
 
-The **"vestige"** antipattern is a remnant, such as dead code, superseded structure, or an assumption that no longer applies, that the current design has made unnecessary. It specializes the "under-scoped change" antipattern and describes that failure by its result. The remnant exists because some edit omitted the deletions that the design required, and that edit need not be the current change. "Vestigial" means superseded, not merely unexercised: code that nothing reaches today still belongs when the design has a reason for it.
+The **"vestige"** antipattern is a superseded remnant, such as dead code, obsolete structure, or an outdated assumption, that the current design makes unnecessary. Specializing the "under-scoped change" antipattern by its result, it arises when a current or earlier edit omits deletions required by the design. "Vestigial" means superseded rather than merely unexecuted today, since unreached code still belongs when the current design accounts for it.
 
-When the change required replacement, the **"needless backward compatibility"** antipattern keeps the old interface alongside the new one. It specializes the "under-scoped change" antipattern to the case where the old structure is kept deliberately. In the "vestige" antipattern, by contrast, the remnant is overlooked. The trigger is the writer's own thought that the callers must not break, substituting for a decision that was not made. The user decides whether the old interface is kept. Where the user requests the change and does not ask to keep the old interface, the old interface is removed.
+The **"needless backward compatibility"** antipattern deliberately preserves a superseded interface alongside its replacement when full replacement was called for. Unlike the "vestige" antipattern, where remnants remain by oversight, this specialization of the "under-scoped change" antipattern assumes uncritically that callers cannot break. Compatibility is the user's decision, so when the user asks for a replacement without asking to keep the old interface, the old interface is removed.
 
 ### Principle of Examined assumptions
 
-Examined assumptions requires that a judgment take something as given only where there is a reason to do so. What a judgment takes as given is its assumption. Such judgments include those about placement, classification, naming, scope, and whether something should exist. Examples of an assumption are the current state and a consideration's role as a condition for the conclusion.
+Examined assumptions requires that a judgment treat something as given only when a sound reason justifies doing so. What a judgment takes as given is its assumption, across placement, classification, naming, scope, and whether an element belongs at all. Common unexamined assumptions treat the current state as permanent or treat a relevant fact as a decisive condition.
 
-The current state includes who uses a thing, what the existing text says, and how the existing structure divides its subject. The current state is what has accumulated so far, and much of it is neither guaranteed nor decided.
+The current state includes current callers, existing wording, and how existing structure divides its subject. Much of that state reflects historical accumulation and is neither guaranteed nor deliberately chosen.
 
-A judgment that treats a consideration as a necessary or sufficient condition for its conclusion assumes that the consideration can have that role. A consideration can be true and relevant without being such a condition. A consideration has that role only where the purpose or the constraints of the work justify its use in that role. Those constraints include the criteria that the work has established.
+Treating a consideration as a necessary or sufficient condition assumes that it legitimately governs the conclusion. A fact can be accurate and relevant without carrying decisive weight unless the work's purpose, constraints, or established criteria give it that role.
 
-The test is to name what the judgment takes as given, and then to state why it can be taken as given. That it is the current state is not a reason. Neither is that a critique raised the consideration or that the consideration is easy to check. Examples of a reason are a contract, an invariant, and readers who rely on a shared form.
+The test is to identify what the judgment takes as given and state why it holds firm. Existing today, appearing in feedback, or being easy to check is no reason. A contract, an invariant, or reader reliance on shared form is.
 
-Where structure and content conflict, the same test determines which of the two is adjusted. Where the structure can be taken as given, the unit conforms, a case to which the Sibling consistency principle applies. Where it cannot, the structure is revised, a case to which the Structural fix principle applies.
+When structure and content conflict, this test settles which side yields. Justified structure holds firm under the Sibling consistency principle, whereas unjustified structure gives way under the Structural fix principle.
 
-A judgment that fails the test is visible in its result. For example, a judgment about placement results in the "misplacement" antipattern. A judgment about a name or a description results in the "caller-bound framing" antipattern, and a judgment about the scope of an edit results in the "under-scoped change" antipattern.
+Unexamined assumptions produce visible defects. Examples include the "misplacement" antipattern in placement, the "caller-bound framing" antipattern in naming, and the "under-scoped change" antipattern in edit scope.
 
-The **"snapshot reasoning"** antipattern is a judgment that takes the current state as fixed, although that state can change. Examples of such a state are who calls a thing, what references it, which inputs occur, and how a document under review is currently divided. The work itself can change the state, and so can a later change after which the result has to remain correct. In the clearest case, work on a thing takes the current form of that same thing as its basis.
+The **"snapshot reasoning"** antipattern treats mutable state (such as callers, references, inputs, or outline divisions) as fixed, though current or future edits can change it. In its sharpest form, an edit redesigning an artifact treats that artifact's current shape as an immovable constraint.
 
-The **"unwarranted condition"** antipattern treats a consideration as a necessary or sufficient condition for the conclusion of a judgment. In this failure, neither the purpose nor the constraints of the work justify using the consideration in that role. One cause is a visible fact about the existing structure. Examples are where a piece of information is written and whether another item already covers a case. The existing structure then over-determines the judgment, and the fact is used as a condition that nothing warrants. Where the "snapshot reasoning" antipattern treats a fact as fixed, this antipattern treats a fact as a condition, however stable the fact is.
+The **"unwarranted condition"** antipattern elevates a fact into a necessary or sufficient condition without justification from the work's purpose or constraints. Visible facts about existing structure, such as where information currently appears or whether another item covers a case, often distort judgments this way. Whereas the "snapshot reasoning" antipattern treats a mutable fact as fixed, unwarranted condition treats a fact as a governing condition regardless of its stability.
 
 ### Principle of Calibrated claims
 
-Calibrated claims requires that a statement claim no more than the writer's grounds support, wherever the difference affects what the reader does with the statement. It specializes the Examined assumptions principle to the judgment that a statement expresses. What that judgment takes as given is the part of the claim that the grounds do not establish. Examples of grounds are what the writer observed or checked, what a source states, and what the writer inferred from these.
+Calibrated claims requires that a statement claim no more than the writer's grounds support whenever the difference affects what the reader does with it. Specializing the Examined assumptions principle to statements, it targets claims exceeding the writer's observations, checks, sources, or inferences from them.
 
-What a statement claims is what its reader takes it to claim. The reader has only the wording, and usually takes a statement without a qualifier to hold in every case that the wording covers, and to be established. A writer often settles neither how strong a claim the grounds support nor how strong a claim the wording makes.
+A statement claims whatever its reader reasonably takes it to claim from the text alone. Readers normally take an unqualified statement as an established truth across every case its words cover. Yet writers often leave unsettled both how strong a claim their grounds support and how strong a claim their wording makes.
 
-The test is to name the grounds, and then to read the statement as holding in every case that its wording covers and as established. The statement passes where the grounds support that reading. It also passes where the reader would do the same with the claim that the grounds do support, as with a generalization whose exceptions do not affect the reader's use of it.
+The test is to state the underlying grounds and then read the statement as an established universal claim across its literal scope. It passes when the grounds support that reading, or when readers act identically under the narrower supported claim, as with harmless exceptions to a rule.
 
-A word that limits the scope or the certainty of a statement is part of the claim, not a caveat added to it.
+Words that bound scope or certainty form part of the claim itself rather than extra caveats added to it.
 
-The occasions for the test are the kinds of statement in which the reader's reading tends to exceed the grounds. They include a statement about a class of things, a statement of how often something happens, a statement that one thing causes another, a statement that something does not exist or does not happen, and a prediction of how a person or a system will behave.
+Statements prone to exceed their grounds include claims about whole classes, frequencies, causes, nonexistence or nonoccurrence, and predicted human or system behavior.
 
-The **"overclaim"** antipattern is a statement that its reader takes to claim more than the writer's grounds support, in scope or in certainty, where the difference affects what the reader does with the statement. Its forms include what holds in some cases stated as holding in all, a tendency stated as a rule, and an inference stated as an established fact. The remedy is wording that states the claim that the grounds support, and a single word that limits the scope or the certainty is often enough. Where what the reader does with the statement needs the stronger claim, the remedy is to obtain the grounds for it.
+The **"overclaim"** antipattern is a statement taken as broader or more certain than the writer's grounds support, where that difference affects what the reader does. Common forms state partial observations as universal rules, tendencies as invariants, or inferences as verified facts. The remedy is wording calibrated to the grounds (often via one limiting word) or obtaining stronger grounds when the reader's use requires the stronger claim.
 
-The principle can be overapplied by weakening a statement that the grounds support as written, or by qualifying statements alike without regard to their grounds. A statement weakened in either way tells the reader less than the writer knows, and the reader has to establish again what the writer had already established. Where every statement carries a qualifier, the reader also cannot tell which statements are uncertain.
+Overapplying this principle weakens verified facts or adds uniform hedges to every sentence. Understating established facts withholds knowledge the writer already confirmed, forcing readers to verify it again, while indiscriminate hedging hides which statements have real uncertainty.
 
 ### Principle of Applicability
 
-Applicability requires that what is already established be applied to a case according to the reason for which it was established. Examples of what is established are a rule, a decision, a criterion, a named concept, and a correction that the user or a reviewer has made. Neither the wording of what is established nor the appearance of the case determines which cases it covers.
+Applicability requires that any established rule, decision, criterion, named concept, or review correction be applied according to the reason for which it was established. Neither the literal phrasing of the rule nor superficial similarity to an earlier case decides coverage.
 
-The test is to state the reason, and then to show that the reason applies to the case. Where the reason cannot be stated, what is established is not yet understood well enough to be applied.
+The test is to state the underlying reason for what was established and verify that the same reason operates in the case at hand. When that reason cannot be stated, the rule is not yet understood well enough to apply reliably.
 
-A case can resemble the established wording, or resemble a case that is already covered. Either resemblance is weak evidence that the reason applies. The writer describes the case while reading the established wording, so the description adopts that wording. The case is therefore first described without the established wording.
+Resemblance to established wording or a covered case is weak evidence, especially because describing a case while reading a rule borrows the rule's wording. Describing the case in plain, independent terms first avoids begging the question.
 
-A correction usually points to a failure through a location, an example, or a form of wording. These show where the failure appeared, not how far it extends. The failure can be present wherever the reason for the correction applies, including places that the correction did not name. Removing or avoiding the form of wording that the correction mentioned can leave the failure in those places. Doing so can also change text where the failure did not occur.
+Review corrections usually cite a single line, example, or phrase, marking where a failure surfaced rather than its full extent. The failure recurs wherever the correction's reason holds, while merely avoiding the cited phrase misses sibling failures and alters passages where the reason never applied.
 
-The **"false analogy"** antipattern applies what is established to a case because the case resembles the established wording or a case already covered, without checking that the reason applies there. What is established can be correct and exactly quoted, so nothing in the text shows the error.
+The **"false analogy"** antipattern applies an established rule or precedent based on surface resemblance without verifying that its underlying reason holds in the new setting. Because the cited rule itself may be valid and accurately quoted, nothing inside the sentence reveals the error.
 
 ### Principle of Focused review
 
-Focused review requires that what the writer presents for the user's review be everything that needs the user's judgment and nothing else. The user's attention for review is limited. A matter that needs the user's judgment and is not presented is not reviewed. A matter that does not need it takes attention from those that do.
+Focused review requires that the writer present for user review everything needing the user's judgment and nothing else. Because review attention is scarce, unpresented judgment calls go unexamined while routine choices dilute focus on the decisions that matter.
 
-The work has to settle matters such as a choice between designs, the scope of a change, and a premise that the rest of the work depends on. A matter needs the user's judgment in two cases. In one, the writer has made a decision that the user might dispute. In the other, the decision needs something that only the user has. No other decision is presented to the user.
+Across design choices, scope, and premises, two cases need user judgment: a disputable writer choice, or a choice needing input only the user has. Every other choice stays out of the review request.
 
-The writer makes a decision wherever the writer has what the decision needs. This includes a decision that the user has the authority to make. For such a decision, the writer decides what to propose, and the artifact states the proposal as its content, not as an open question. Writing the proposal does not replace the user's approval, and the user can reject or change the proposal when reviewing the artifact.
+Whenever the writer has what the decision needs, including matters under the user's authority, the writer states a concrete proposal rather than an open question. Stating a proposal does not preempt user authority, since the user can revise or reject it on review.
 
-Where the decision needs something that only the user has, such as information, a preference, or a priority, and the work needs the decision now, the writer asks the user for it.
+When a decision immediately needs input only the user has, the writer asks directly. When work does not yet need that decision, it remains an open question in a place where open questions are tracked. That place is one the user consults to see what remains undecided, until work needs the answer.
 
-Where the work does not yet need such a decision, the matter remains an open question. An open question is kept in a place where open questions are tracked, meaning a place that the user consults to learn what is undecided. The question is asked when the work needs the decision.
+Recording a choice inside an artifact does not ensure review unless the user reads it as a decision. When the user is the artifact's reader, as with a plan or proposal, the writer states the decision there. When the artifact serves other readers, the writer states the decision when reporting the work. What the artifact itself says is judged for its own readers under the Necessity and Session-blind principles.
 
-That a decision is written somewhere in the artifact does not mean that the user reviews it. Whether the user reads it as a decision depends on how and where the writer states it. Where the user is the reader of the artifact, as with a plan or a proposal, the place is the artifact. Where the artifact is written for other readers, the writer states the decision when reporting the work to the user. What that artifact says about the decision is judged for its own readers, a case to which the Necessity and Session-blind principles apply.
+The test is to check whether the choice requires input only the user possesses. If not, and the choice is disputable, the test is whether the user will recognize it as a decision without searching. For undecided matters, the test is whether they appear in a place where open questions are tracked.
 
-The test is to ask whether the decision needs anything that only the user has. Where it needs nothing of that kind and the user might dispute the decision, the test is then whether the user would read it as a decision without searching for it. For a matter that remains undecided, the test is whether it is in a place where open questions are tracked.
+A shared premise underlying several downstream choices can itself be disputable and belongs explicitly alongside those choices. Dividing a proposal into isolated item-by-item questions tends to leave shared premises unstated everywhere.
 
-A premise that several decisions depend on can itself be a decision that the user might dispute, so a proposal states such a premise together with those decisions. Where a proposal is divided into separate questions, a premise that the questions share tends to be stated in none of them.
+The **"silent decision"** antipattern settles a disputable matter without the user reading it as a decision. It either omits all mention of an assumed premise or narrowed scope, or buries the choice as established fact inside descriptive prose.
 
-The **"silent decision"** antipattern settles a matter that the user might dispute, without the user reading it as a decision. The decision can be stated nowhere, as with an assumed premise or a scope narrowed without a statement. It can also be stated where the user does not read it as a decision, such as a decision written as an established fact or inside the description of something else.
+The **"untracked question"** antipattern leaves an undecided matter outside a place where open questions are tracked. Examples include notes in unrelated units (the "off-purpose content" antipattern) and remarks left mid-conversation. With nothing prompting resolution when work needs it, the question goes unanswered.
 
-The **"untracked question"** antipattern is a matter that remains undecided and is not in a place where open questions are tracked. Its forms include a note in a unit that exists for something else, to which the "off-purpose content" antipattern also applies, and a matter mentioned in the conversation among other content. Nothing prompts a decision on such a matter when the work needs it, and the user may not have read it where it was written. The matter can then remain undecided.
+The **"offloaded decision"** antipattern leaves a choice to the user, directly or as an open question, when the writer already has what deciding needs. Typical forms include bare option lists without a recommendation, questions answerable by inspecting the codebase, and proposals broken into piecemeal approval prompts.
 
-The **"offloaded decision"** antipattern leaves to the user a decision although the writer has what the decision needs. The writer does this by asking the user directly or by adding the matter to a record of open questions. A question that leaves to the user a part of the work that the writer can do is the same failure. Its forms include a list of open questions without a recommendation, a question that the writer's own investigation could answer, and a proposal divided into separate questions, each of which asks only for approval.
-
-The principle can be overapplied by asking the user for a decision before the work needs it.
+Overapplying this principle interrupts the user for decisions before the work actually depends on them.
 
 ## What is already there
 
 ### Principle of Sibling consistency
 
-Sibling consistency requires that a unit match the form that its siblings already share: density, tone, vocabulary, language, structure, naming convention, argument order, and a module's layout. That shared form is information that readers learn from one sibling and apply to the next. A choice that is better for one sibling alone makes that information unreliable for the whole set.
+Sibling consistency requires that a unit match the form shared by its peers, including density, tone, vocabulary, language, outline, naming, parameter order, and layout. Readers infer patterns from one sibling and rely on them across the rest, so an isolated local improvement breaks predictability across the entire group.
 
-The test is to state the form that the siblings share before writing the unit. A unit written without that statement conforms only accidentally.
+The test is to state the shared conventions of the sibling set explicitly before drafting the new unit, rather than relying on accidental conformity.
 
-Where the shared structure allows variation, such as optional sections or permitted merging, using that flexibility is conforming. Where the material does not fit even then, the mismatch is reported rather than resolved silently in one place, a case to which the Visible conflict principle applies.
+Using variation that the shared structure allows, such as optional sections or permitted merging, counts as conforming. When material genuinely does not fit even then, the conflict is reported under the Visible conflict principle rather than resolved silently in one place.
 
-The **"sibling mismatch"** antipattern is a unit whose form departs from its siblings. The usual forms are a list item several times the length of those around it, a passage written in a different language from the document, and a module laid out unlike its neighbors. Within a document, its own parts form the nearest sibling set.
+The **"sibling mismatch"** antipattern is a unit breaking form with its peers, such as an outsized list item, a language shift, or an odd layout. Within a single document, peer sections or peer list items form the nearest sibling group.
 
-The principle can be overapplied by condensing text to match sparser siblings instead of removing what is not worth its cost under the Necessity principle.
+Overapplying this principle compresses substantive content merely to match terse neighbors, rather than cutting unneeded material first under the Necessity principle.
 
 ### Principle of Discovery
 
-Discovery requires that what already exists be found first, and that the addition be related to it. The search extends beyond the unit under edit. This is because an existing type for the same concept is usually defined in another module. An existing statement of the same fact is usually written in another document.
+Discovery requires that existing elements be located first and any addition be explicitly related to them. Search extends beyond the unit under edit because existing types for the same concept usually appear in other modules and existing statements in other documents.
 
-The test is to name what the addition relates to: the element that it extends, specializes, replaces, is merged into, or is deliberately placed beside. When none of these can be named, the writer has usually not searched.
+The test is to name the existing element that the addition extends, specializes, replaces, merges into, or deliberately accompanies as a peer. Inability to name any relation usually reveals that no search took place.
 
-During the work, the signal is a plan or a proposal stated only as adding something. Such a statement does not show whether the relation that the test requires has been decided.
+A plan or proposal framed purely as adding something signals during the work that the required relation to existing material remains unsettled.
 
-Without a relation between the existing element and the addition, improvements never propagate from one to the other. Readers are left to determine for themselves how the two relate.
+Unconnected additions keep future fixes from propagating between counterparts and leave readers to determine how overlapping pieces relate.
 
-The **"unintegrated addition"** antipattern is a new element placed without being related to the existing model. It takes several forms: something that overlaps what is already there, a specialization of an existing general type defined as though unrelated, and a section written in its own vocabulary and classification rather than the one already in use. The degree of overlap does not define the failure. An exact duplicate is only the most extreme case, and elements that model different concepts can look alike and still diverge once their relation is decided.
+The **"unintegrated addition"** antipattern adds an element without relating it to the existing model. Examples include overlapping logic, an unlinked subtype, and a parallel vocabulary. Overlap size does not define the failure. Exact duplication is merely the extreme case. Even distinct concepts that look similar need their relation settled so they diverge cleanly.
 
-The principle can be overapplied by merging the addition into an existing element because that element was found. Where the addition has a role that the existing element does not have, merging the two can cause the "split focus" antipattern, and the addition can instead be a new element that is deliberately placed beside the existing one.
+Overapplying this principle merges a distinct role into an existing element merely because search found it, causing the "split focus" antipattern instead of peer placement.
 
 ### Principle of Visible conflict
 
-Visible conflict requires that a mismatch between two things that must correspond be reported rather than hidden. In code, an invariant that the type system cannot enforce is asserted rather than hidden. That is the established fail-fast principle. In documentation, when a description and the thing that it describes disagree, the conflict is reported rather than resolved by changing one side to match the other without reporting the change.
+Visible conflict requires that any discrepancy between two things expected to agree be made visible rather than hidden. In code, invariants that static types cannot enforce are asserted, following the established fail-fast principle. In documentation, disagreements between prose and its subject are reported rather than silently patched on one side.
 
-The test is whether a violation would be reported to someone who can act on it.
+The test is whether a violation is reported directly to someone able to act on it.
 
-The **"silent fallback"** antipattern hides a violation of an invariant that should have held, such as returning a default, suppressing an error, or substituting null. It then proceeds as though nothing happened.
+The **"silent fallback"** antipattern hides a broken invariant in code, such as by returning a default, suppressing an error, or substituting null. Execution then proceeds as though nothing failed.
 
-The **"silent contradiction"** antipattern is an unreported disagreement between a description and the thing that it describes.
+The **"silent contradiction"** antipattern is an unreported disagreement between a description and the reality it purports to describe.
 
 ## What is outside the boundary
 
 ### Principle of Reader's position
 
-Reader's position requires that output start from what the reader can see rather than from what the writer knows. The first judgment is who the reader is and what they already have, because everything that follows is judged from that position. The writer has three things that the reader does not, and each affects the output in its own way:
+Reader's position requires that every artifact start from what its target reader can see rather than from what its writer knows. Identifying who reads the artifact and what context they possess comes first, because three distinct knowledge gaps separate writer from reader:
 
-- Boundary: The writer sees internals and current callers. The reader has only what the boundary exposes. The Contract principle addresses this concern.
-- Session: The writer has instructions, discussion, and the previous version. The reader has none of it. The Session-blind principle addresses this concern.
-- Namespace: The writer knows the referent and can interpret an imprecise term correctly. The reader can understand only terms that resolve in a public namespace. The Words that resolve principle addresses this concern.
+- Boundary: The writer sees internals and current callers, whereas an external reader sees only the exposed boundary. The Contract principle governs this gap.
+- Session: The writer holds instructions, discussion, and earlier versions, whereas a future reader has none of them. The Session-blind principle governs this gap.
+- Namespace: The writer knows the referent behind imprecise shorthand, whereas the reader resolves only shared public namespaces. The Words that resolve principle governs this gap.
 
-A symbol name and a doc comment are addressed to the same reader, and the same three concerns apply to both.
+Identifiers and doc comments address the same reader and answer to all three principles alike.
 
 ### Principle of Contract
 
-Contract requires that a name or a description say what its boundary promises to the outside, and nothing besides. The placement of the name or the description determines which boundary applies. A public function's name and doc comment are at the public boundary, a comment inside the body is within it, and a design note inside a module is at the module's boundary. The Contract and Placement principles connect here: the subject determines the place, and the place determines the boundary.
+Contract requires that a name or description state what its boundary promises to outsiders and nothing beyond that promise. Its placement determines which boundary applies. Public symbols and their doc comments are at the public boundary, body comments are within it, and module design notes are at the module boundary. The Contract and Placement principles connect here, because subject determines placement and placement determines the boundary.
 
-The test is whether the name or the description can be restated as a promise with the thing itself as its subject. A mechanism becomes part of the promise only when the boundary guarantees it. It then can no longer change freely, so it is no longer internal. Facts about current callers are observable from outside but are not what the thing promises.
+The test is whether the name or description can be phrased as a promise whose subject is the element itself. A mechanism is part of that promise only when the boundary guarantees it, in which case it cannot change freely and is no longer internal. Facts about current callers are external observations rather than promises.
 
-Names and descriptions addressed to internal readers are outside this principle. Where an implementation note belongs is a question for the Placement principle. Stating an internal fact at the boundary has one use: explaining behavior that is observable from outside and otherwise surprises.
+Comments and names addressed strictly to internal maintainers fall outside this principle and follow the Placement principle instead. At an external boundary, mentioning an internal mechanism has one valid use: explaining externally visible behavior that would otherwise surprise callers.
 
-Two antipatterns violate this boundary in opposite directions.
+Two antipatterns breach this boundary from opposite directions.
 
-The **"exposed internals"** antipattern states implementation concepts to a reader outside the boundary, who cannot see them and never asks about them.
+The **"exposed internals"** antipattern leaks private implementation concepts to external readers who neither see them nor care about them.
 
-The **"caller-bound framing"** antipattern names or describes a thing from its current caller's viewpoint rather than by what the thing promises.
+The **"caller-bound framing"** antipattern names or describes a general element from one current caller's perspective rather than stating what the element itself promises.
 
 ### Principle of Session-blind
 
-Session-blind requires that the work be composed for a reader who never saw this session. Its material is the understanding that the writer gained in the session, not the session itself. A work composed from the session itself keeps what the session made prominent and relies on what the session made obvious.
+Session-blind requires that finished work be composed for a reader who never witnessed the working session. Understanding gained during the session, not the session itself, provides the material. Session-bound writing inflates what the session highlighted and omits what the session made obvious.
 
-The test is whether a writer who gained the same understanding without this session would state this fact, use this framing, give this point this emphasis, select this example, and choose these words.
+The test is whether a writer with the same understanding who never experienced this session would choose this fact, framing, emphasis, example, and phrasing.
 
-The session is not only what is visible in the conversation. A line of reasoning that occurred only in the writer's own thinking counts too.
+Private chains of reasoning inside the writer's own thoughts belong to the session just as much as visible chat messages do.
 
-During the work, the signal is that the units of the work correspond to the points that the session raised, such as a passage or a special case for each concern that was discussed. Such a correspondence does not show whether the session or the understanding selected the units, so the test applies to each of them.
+Units matching discussion points one-for-one (a passage or branch per concern raised) warn that the session may have selected them, so each unit is tested.
 
-Mentioning a rejected alternative always looks justifiable from inside the session. It is worth its cost only when a fresh reader would expect that alternative and the choice needs explaining. The test is whether a reader who has never heard of the alternative benefits from being told about it.
+Mentioning a rejected alternative typically looks justifiable inside the session. However, it is worth its cost only when an outside reader would expect that alternative and need the reason. The test is whether a reader who never heard of the alternative benefits from learning about it.
 
-The **"session leak"** antipattern is a trace of the session in the output: an instruction restated, a rejected alternative mentioned, and a pointer to something that exists only for this session.
+The **"session leak"** antipattern leaves raw traces of the session in the output, such as restated instructions, rejected session alternatives, or pointers to session-only artifacts.
 
-The **"salience leak"** antipattern is the session increasing the emphasis that a point receives or narrowing the example chosen for it. The same effect also reduces the emphasis on what the session did not raise. A point can be omitted entirely, not only de-emphasized.
+The **"salience leak"** antipattern lets session history distort proportion, giving excess emphasis or narrow examples to discussed points while de-emphasizing or omitting undiscussed points.
 
-The **"context-bound statement"** antipattern is a statement whose meaning depends on the context in which it was made. It is written for a reader who does not have that context. Examples of such a context are the question that a remark answered, the case that a decision settled, and the conditions under which a result was obtained. The reader takes the statement to mean something else, usually something more general or more certain, and nothing in the text shows the difference. The fix for the statement is wording that gives a reader outside the context the meaning that the statement had inside it. That wording can be a narrower claim or a different claim, and sometimes the fix is to remove the statement.
+The **"context-bound statement"** antipattern makes a claim whose meaning depends on unstated context, such as the question answered, case settled, or conditions of a result. Outside readers then take a different, broader, or more certain meaning than intended. Fixing it means supplying wording that gives an outside reader the intended meaning, or removing the statement.
 
 ### Principle of Version-blind
 
-Version-blind requires that the current state be described by a writer who never saw the previous one. It specializes the Session-blind principle to the part of the session that is the old version. The artifact's purpose determines whether the principle applies. A document that exists to record a decision or an event contains the history that it exists to record.
+Version-blind requires that the current state be described as though by a writer who never saw earlier versions. Specializing the Session-blind principle to prior versions, it applies where readers want current state, while decision or event records keep the history they record.
 
-Two failures take opposite forms, and writing as though the old version had never existed prevents both.
+Writing as though earlier versions never existed prevents two mirror-image defects.
 
-The **"version-bound description"** antipattern describes the current state relative to a previous one, as though the reader shares that previous version. Such a description is not empty, so it tends to remain after review. The writer keeps it because the change is still vivid, and even a fresh audit can keep it because the comparison seems informative. The failure affects the reader, because a reader who is not reading for history wants the current state alone.
+The **"version-bound description"** antipattern frames current behavior relative to an older design as though readers knew the baseline. Because the comparison looks substantive, writers and fresh auditors often keep it, even though readers seeking current behavior want the current state alone.
 
-The **"unsolicited history"** antipattern does the opposite. It narrates the change for a reader assumed not to know it: what replaced what, what a thing used to be called. It is typically well-intentioned. It also fails the Necessity principle, because the added history is not worth its cost.
+The **"unsolicited history"** antipattern narrates changes (such as replacements or prior names) for readers who neither know nor need history. It also fails the Necessity principle.
 
 ### Principle of Words that resolve
 
-Words that resolve requires that every term resolve to a meaning that the reader already has access to. A meaning is accessible when the reader can find it through a namespace that the reader already has, without asking the writer. For the reader of a project's artifacts, such namespaces include the code symbols of the repository, the established terms of the domain, and the terms explicitly defined in the project's tracked documents.
+Words that resolve requires that every term resolve to a meaning accessible to the reader without asking the writer. Accessible meanings appear in namespaces the reader already commands, including repository code identifiers, established domain terminology, and terms explicitly defined in tracked project documentation.
 
-The test is whether the reader can find the meaning of every term without asking the writer.
+The test is whether the reader can determine what every term refers to without consulting the writer.
 
-A definition alone does not show that a term resolves, because the reader must still be able to understand the definition. Once the term resolves, the Defined terms principle is used to judge whether the definition is needed and whether the name and the definition are well made.
+A local definition helps only when every term in it resolves. Once terms resolve, the Defined terms principle judges whether the definition is worth its cost and well constructed.
 
-An unfamiliar term already in the repository is worth checking for a definition before it is adopted. In a document, a term is defined where a passage states what it means. Any other appearance is a use, and a prominent use, such as a heading or a section topic, is still a use. That existing text uses a term is a weak reason to adopt the term. This is because the term is often an earlier session's coinage that further use establishes as vocabulary.
+Unfamiliar vocabulary already appearing in project files warrants checking for an actual definition before adoption. Only an explicit statement of meaning defines a term, whereas headings and prominent uses remain mere uses, often coinages from earlier sessions normalized by repetition.
 
-In code, a concept that only a general-purpose word names is usually one whose contract or abstraction level is not yet defined. The Structural naming principle applies to this case.
+In code, falling back on a vague everyday noun usually indicates an unsettled contract or abstraction boundary, calling for the Structural naming principle.
 
-The **"unmarked coinage"** antipattern is a term for which the reader cannot find any referent. It usually appears in one of two ways. In one, a private label from the session is written into the output. In the other, condensing an expression produces a compound that the writer can understand only because they already know the meaning. Backticks can strengthen the impression that the term has a referent, because they suggest a code symbol. However, the failure is in the term rather than the markup.
+The **"unmarked coinage"** antipattern introduces a term with no findable referent, typically either private session shorthand or a compressed compound intelligible only to its author. Wrapping such a phrase in backticks falsely mimics a real code identifier while leaving the underlying term unresolved.
 
-The principle can be overapplied by treating a statement that covers much, or that leaves details open, as having terms that do not resolve. Where its terms resolve, the statement passes this principle, even where it covers much or leaves details open. A statement that leaves open what its purpose needs settled has a defect of content, not of wording. So does a statement that covers more than the writer has grounds to claim, a case to which the Calibrated claims principle applies.
+Overapplying this principle mistakes broad claims or deliberately open details for unresolved vocabulary. When every word resolves, broad or open-ended prose passes, and any defect lies in purpose-specific detail or in the Calibrated claims principle.
 
 ### Principle of Structural naming
 
-Structural naming requires that a name be treated as a claim about the structure rather than as a label to swap. A name states what a concept provides to its scope, and it also has to distinguish that concept from the ones beside it. A bad name is a symptom of one of three causes, worth suspecting in this order:
+Structural naming requires that a name be treated as a claim about design structure rather than a cosmetic label to swap in isolation. A good name states what a concept provides to its scope and distinguishes it from neighbors. A stubbornly bad name indicates three causes, checked in order:
 
-1. The concept is not sufficiently defined, a case to which the Structural fix principle applies. The name is expected to express a distinction that the design does not express. Restructuring the region sometimes removes the thing that needed naming.
-2. The name does not state what the thing promises, a case to which the Contract principle applies. Instead, the name states either the caller's viewpoint, named the "caller-bound framing" antipattern, or an internal fact, named the "exposed internals" antipattern. A third possibility is a name that states only what the thing is in itself. Such a name is true, and it still does not determine the role that the thing has in its scope.
-3. The name does not identify its referent, a case to which the Words that resolve principle applies. It is either too broad or opaque. A name that is too broad is a general-purpose word or lacks a qualifier that its concept needs. An opaque name is the "unmarked coinage" antipattern.
+1. An ill-defined concept (the Structural fix principle), where a name is expected to express a distinction missing from the design. Restructuring sometimes eliminates what needed naming.
+2. A broken promise (the Contract principle), reflecting a caller's view (the "caller-bound framing" antipattern), internals (the "exposed internals" antipattern), or intrinsic form without role.
+3. An unresolved referent (the Words that resolve principle), using either an unqualified general word or an opaque phrase (the "unmarked coinage" antipattern).
 
-In code, causes 1 and 2 are examined first, and a simple rename rarely suffices. In documentation, the fix at cause 3 alone is often enough.
+Code defects usually result from causes 1 or 2, where superficial renaming rarely suffices, whereas documentation defects often resolve cleanly at cause 3 alone.
 
 ### Principle of Defined terms
 
-Defined terms requires that a term be defined when the reader needs a distinction that its wording and context do not establish. The definition states that distinction accurately within a scope that the reader can recognize. Its value is compared with the effort of learning and consulting it, and with any restriction that it places on using the term in its everyday sense. Recurrence alone does not establish the need for a definition.
+Defined terms requires that a term be explicitly defined whenever the reader needs a conceptual boundary that ordinary wording and context leave unclear. The definition states that boundary accurately within a recognizable scope. Its benefit is weighed against learning effort and against restricting everyday usage of the word, since recurrence alone does not justify a definition.
 
-A definition is judged by four questions. A later answer can change an earlier one. For example, a narrower scope under question 4 can make a definition worth its cost under question 1.
+Four interdependent questions govern every definition, where narrowing scope under question 4 can change the cost-benefit judgment under question 1:
 
-1. Is a definition needed? A definition that explains an established term is worth its cost where the reader lacks the term and needs it. Before the document stipulates a meaning of its own, ordinary wording is tried. Examples are a qualifier that states what the thing belongs to and a relation written out where the concept is used. A term of several words needs a definition only for the part of its meaning that its words and their relation do not already state. The test is to remove the definition, to read each use, and to name what the reader then loses. Where each use would instead need wording that makes its sentence hard to read, that difficulty is part of the loss.
-2. Does the name fit? A term that the domain establishes or the project defines for the same concept is preferred. A new name fits where it lets the reader infer roughly what the concept is about. A compound is readable only where its head already resolves at the point of use.
-3. Does the definition establish the distinction? The definition states what the concept is, in concepts that the reader already has, precisely enough that a neighboring concept does not match it. It is neither broader nor narrower than the intended concept. The test is to check it against a case that belongs and against a similar case that does not.
-4. Is the scope visible, and do the uses follow it? The reader can tell where the definition applies. Within that scope, replacing the term with its definition at each use leaves the meaning of each sentence unchanged. A scope beyond the document is a design decision that the user makes.
+1. Is a definition needed? Defining an established term is worth its cost when readers both lack and need it. Before a document stipulates a custom sense, ordinary qualifiers or explicit relations are tried first. Multi-word terms need a definition only for what their words leave unstated. The test is to delete the definition, read every occurrence, and name what the reader loses, counting unwieldy repeated paraphrases as part of the loss.
+2. Does the name fit? Established domain or project terms are preferred. A newly coined name lets readers infer the rough subject, and a compound is readable only when its head noun already resolves at each use.
+3. Does the definition draw the exact distinction? Built solely from concepts the reader already knows, the definition neither over-includes neighbors nor excludes intended cases. The test is checking it against a clear positive instance and a close near miss.
+4. Is the governing scope clear, and does every use obey it? Readers can see where the definition applies, and within that scope substituting the definition at each use preserves sentence meaning. Extending a custom term beyond one document is a design decision for the user.
 
-The principle can be overapplied by rejecting a needed definition because the name alone is roughly readable. A name suggests what a concept is about, but it does not determine the boundary. Another overapplication requires the cases or the neighbors used under question 3 to appear in the definition. A third avoids a needed definition by writing out, at each use, the wording that the term would replace. Repeated in this way, that wording can make every sentence that contains it hard to read.
+Overapplying this principle rejects needed definitions merely because a term sounds roughly intuitive, even though intuitive names suggest a topic without fixing boundaries. Another overapplication is including test cases or neighbors from question 3 inside the definition itself. A third is repeating unwieldy paraphrases everywhere merely to avoid defining a term.
 
 ## Companion skills
 
-The `fal-docs-style` skill states the rules for the wording of prose in Japanese and in English. Examples of what those rules concern are how clauses are joined, how a text uses its own terms, and how it refers to its other parts. A copyeditor settles from the text alone what it can, and reports the rest. Whenever the output includes prose, that skill applies together with this one. This skill covers the parts of a judgment that need context beyond the text. Examples of such context are the purpose of the text, the namespaces beyond it, and the grounds for its claims.
+The `fal-docs-style` skill governs the wording of prose in Japanese and English, such as clause relations, term consistency, and internal references. A copyeditor fixes what the text alone settles and reports questions needing outside context. Whenever output includes prose, `fal-docs-style` applies alongside this vocabulary, which covers judgments needing outside context such as purpose, external namespaces, and the grounds for claims.
 
-Having applied these concepts while writing does not make checking the finished work redundant. Believing otherwise is itself a self-evaluation from the writer's position, which is the failure that the Reader's position principle addresses. The `fal-agentic-audit` skill states how the writer has the finished work audited. This includes what the writer passes to an auditor in another context and what the writer does with its report.
+Applying this vocabulary while drafting does not make auditing finished work redundant, because self-review judges from the writer's position. Judging from that position violates the Reader's position principle. The `fal-agentic-audit` skill specifies how the writer has finished work audited and acts on the resulting report.
