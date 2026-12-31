@@ -1,79 +1,81 @@
 ---
 name: fal-compose-commits
-description: Principles for composing commits, covering how changes are divided into commits and how each commit message is written. Useful when planning the commits of a change before implementing it, when dividing existing changes into commits, and when writing a commit message.
+description: Principles for dividing changes into commits and writing commit messages. Useful when planning commits beforehand, splitting finished work into commits, and writing clear commit messages.
 ---
 
 # Compose commits
 
-The history of commits exists so that a later reader can understand each change, review it, revert it, and find the commit that caused a defect. This skill states principles for dividing changes into commits and for writing their messages, so that the history serves that reader.
+Commit history exists so future readers can understand, review, and revert individual changes and locate the commit that introduced a defect. This skill defines principles for dividing changes into commits and writing commit messages that serve those readers.
 
-A rule that the project states explicitly takes precedence over this skill, and so does an instruction from the user. A case that none of the principles covers is judged from what the reader of the history needs.
+Explicit project rules and direct user instructions take precedence over this skill. Judge any case not covered here by what readers of the commit history need.
 
 ## Division
 
-### Give each commit one change that stands on its own
+### Give each commit one self-contained change
 
-A commit holds one change that a reader can understand and revert on its own. The tests and the documentation that the change requires belong in the same commit. A reader reverts a commit as a whole, so one of two changes in a commit cannot be reverted alone. A commit without its tests or documentation leaves the history inconsistent at that point.
+Put one logical change that a reader can understand and revert independently into each commit, together with its required tests and documentation. Because Git reverts commits as a unit, two separable changes combined in one commit cannot be reverted separately. Omitting required tests or documentation from a commit leaves code untested or contradicted by its documentation at that commit.
 
-The subject tests this principle. When the subject has to join two changes that could be separated, split the commit.
+Use the commit subject as a test. If the subject has to join two separable changes, split the commit.
 
 ### Draw the boundaries by the changes, not by the work
 
-Commit boundaries follow the units of change, not the stages or the order of the work. For example, an implementation and the fix of the tests that it broke are one change. As two commits, neither makes sense on its own.
+Divide commits by logical units of change rather than by the chronological stages of your work. For example, an implementation and updates to tests it broke form one change. If that change is split across two commits, neither commit can be understood or reverted alone.
 
 ### Keep each commit from breaking the build or a test
 
-Each commit builds where its parent builds, and no test fails at the commit unless that test already fails at the parent. A change comes after the changes that it depends on. A commit that breaks the build or a test hinders a search for the commit that caused a defect, as with `git bisect`. This principle therefore applies to the commits that remain in the history.
+Every commit must build wherever its parent builds, and no test may fail at the commit unless it already fails at the parent. Place each change after the prerequisites it depends on, because broken intermediate commits obstruct history searches such as `git bisect`. This rule governs every commit that remains in history.
 
-The project's documents or settings, or the user, can state that the commits of a branch are squashed into one when the branch is merged. Only the state at the end of such a branch remains, and its commits serve only its review. Therefore, they do not have to meet this principle. A test that detects a defect can then be in a commit before the fix. This placement lets the reviewer see the test fail without the fix. This placement is an exception to "Give each commit one change that stands on its own" and "Draw the boundaries by the changes, not by the work".
+Project rules, settings, or the user may specify squashing branch commits on merge. Because only the branch tip remains in history, intermediate commits on a squashed branch serve review alone and are exempt. On such a branch, placing a failing test in a commit before its fix lets reviewers see the test fail first. That placement is also an exception to "Give each commit one self-contained change" and "Draw the boundaries by the changes, not by the work".
 
 ### Separate mechanical changes from changes in behavior
 
-A mechanical change, such as a rename, a move, or reformatting, is in a commit separate from changes in behavior. A reviewer checks that a mechanical change alters nothing else, and checks the logic of a change in behavior. When the two are mixed in one diff, both checks become harder.
+Isolate mechanical edits, such as renames, file moves, or formatting changes, in commits separate from behavioral changes. Reviewers check that mechanical commits alter nothing else and inspect behavioral commits for logic. Mixing both in one diff impedes both checks.
 
 ### Keep changes outside the work out of the commits
 
-The working tree can contain changes that are not part of the work, such as changes made for another task. They are not included in any commit.
+Exclude unrelated modifications in the working tree, such as edits remaining from another task, from every commit.
 
 ### Revise a planned division that does not match the changes
 
-When the commits are planned before implementation, the implementation can show that the planned division does not match the units of change. Revise the division to match the changes rather than forcing the changes into the plan, because the plan is a means and the history is what remains.
+Implementation can reveal that a commit plan made beforehand does not match the actual units of change. Redraw the commit boundaries to fit the changes rather than making the changes fit the plan, because commit history outlasts the plan.
 
 ### Check each intermediate commit of a division made after the work
 
-When changes are divided into several commits after the work, check each intermediate commit against "Keep each commit from breaking the build or a test". The state at such a commit may never have existed during the work, and in that case no one has tested it.
+When splitting finished work into several commits afterward, verify every intermediate commit against "Keep each commit from breaking the build or a test". Those intermediate states may never have existed during development and therefore remain untested until checked.
 
 ## Message
 
-A commit message tells a later reader what the commit changes, without opening the diff. It leaves out traces of the working context, such as a chat session URL, a note on which tool wrote the message, or a trailer that credits the agent, because they tell that reader nothing about the change. Trailers that the project uses, such as issue references or `Signed-off-by`, stay.
+A commit message tells future readers what changed without forcing them to open the diff.
 
-Write the message in the language that dominates the recent history. When no language dominates, or the history has no commits, ask the user. That another feature appears in the existing history, such as a way of wording, is no reason to adopt it. A history often contains messages that break these principles, and copying them spreads the defects.
+Omit traces of the working session, such as chat URLs, tool attributions, or trailers that credit an agent, because they add nothing about the change. Keep trailers established by the project, such as issue references or `Signed-off-by`.
+
+Write in whichever language dominates recent commit history. If no language dominates or if the repository has no commits yet, ask the user. Earlier messages often violate these principles, and imitating them repeats those defects. Therefore, do not copy other patterns simply because they appear in history.
 
 ### Subject
 
-Most readers see only the subject, in `git log --oneline`, a blame view, or a list of changes. The subject is written for that reader.
+Most readers see only the subject line, as in `git log --oneline`, blame views, or release summaries. Therefore, write the subject line to be scanned on its own. Follow these rules for the subject line:
 
-- The subject alone conveys the change.
-- Write it in the form that commit subjects conventionally take in its language, such as the imperative mood in English.
-- Keep it within about 80 columns, as a rough limit. A reader scans subjects in a list, and a subject far longer than this is hard to take in at a glance. A full-width character, such as a Japanese one, takes two columns.
-- Name the concrete thing that the change affects, such as an element, a field, a module, or an output.
-- State either what the commit does to that thing, as in `add the subtitle field to the metadata`, or the effect that the commit achieves, as in `keep long URLs from shrinking the font size in print`. Choose the one that tells the reader more about the change.
-- Avoid words that say nothing by themselves, such as "improve", "adjust", "tweak", "update", and "handle", unless the rest of the subject says how.
-- For a rename, give both the old and the new name, so that a reader who searches the log for either name finds the commit.
-- When two changes cannot be split under the principles of division, and a reader needs to know both, name both in the subject.
+- Convey the change through the subject line alone.
+- Use the grammatical form conventional for commit subjects in that language, such as the imperative mood in English.
+- Keep the line within roughly 80 display columns for quick scanning. Count full-width characters, such as those in Japanese, as two columns each.
+- Name the concrete target affected, such as an element, field, module, or output.
+- State either the action taken or the effect achieved, whichever informs readers more clearly. Examples are the action in `feat: add the subtitle field to the metadata` and the effect in `fix: keep long URLs from shrinking the font size in print`.
+- Unless the rest of the subject states how, avoid vague verbs that say nothing alone, such as "improve", "adjust", "tweak", "update", or "handle".
+- When renaming, include both old and new names so log searches for either name locate the commit.
+- When two changes cannot be separated under the division principles and readers need to know about both, name both changes.
 
 ### Body
 
-Every sentence of a message costs the reader attention, so a sentence that the reader does not need makes the message worse.
+Every extra line requires more of the reader's attention, so unneeded prose makes a commit message worse. Follow these rules for the body:
 
-- Write a body only for a fact that the reader of the history needs and cannot easily see in the diff, such as a reason, a changed input format, or a changed contract. Usually a commit needs none.
-- Keep the body within one or two short sentences, as a rough limit. A large commit that cannot be split under the principles of division may have a few more, limited to what its subject cannot carry.
-- Do not restate the diff or list every change.
+- Add a body only for facts that readers of the commit history need and cannot easily see in the diff. Examples are rationale, changed input formats, and altered contracts. Most commits need no body.
+- Keep the body within roughly one or two short sentences. A large commit that cannot be split under the division principles can include a few more sentences for facts that its subject cannot convey.
+- Do not summarize the diff or list individual file edits.
 - Separate the body from the subject with a blank line.
 
 ### Accuracy
 
-- Write the message from the changes that the commit contains, such as the staged diff, not from memory, a plan, or an earlier draft.
-- Use a type prefix that matches the diff, such as `fix:` or `feat:`. For example, `refactor` means that the behavior is unchanged, so a change in output, in accepted input, or in the errors thrown is not a refactor.
-- Describe what this commit does. Do not claim an effect that a later commit completes, and do not describe future work.
-- Keep the terms and the spelling of identifiers as they are in the code at that commit, so that a reader can search the code for them.
+- Write the message from the diff that the commit contains (such as `git diff --staged`) rather than from memory, plans, or earlier drafts.
+- Add a type prefix matching the diff, such as `fix:` or `feat:`. Reserve `refactor` for strictly behavior-preserving edits, excluding changes such as altering outputs, accepted inputs, or errors raised.
+- Describe only what this commit accomplishes, without claiming effects completed by later commits or announcing future work.
+- Match the exact spelling of code identifiers and terms at that commit so readers can search the codebase for them.
