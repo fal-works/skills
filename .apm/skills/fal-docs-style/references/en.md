@@ -12,7 +12,7 @@ Contractions belong to conversational prose. Write full forms such as "do not" a
 
 ### Prefer a one-word verb to a phrasal verb
 
-Replace a phrasal verb with a common one-word verb that means the same thing in context, because one-word verbs are easier to translate. However, when no natural one-word equivalent exists or a phrasal verb is an established domain term, keep the phrasal verb. Examples of such domain terms include "set up" and "roll back".
+Replace a phrasal verb with a common one-word verb that means the same thing in context, because one-word verbs are easier to translate. However, when no natural one-word equivalent exists or a phrasal verb is an established domain term, keep the phrasal verb. Examples of such domain terms include "set up", "log in", and "roll back".
 
 ### State what "works" means
 
