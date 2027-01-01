@@ -64,6 +64,9 @@ This file illustrates defects that a copyeditor identifies in English prose. Its
 - "This approach avoids the problem." following a paragraph that discussed two approaches
   - Rule: "Refer to a thing by its name or its subject"
   - Rewording: When the text settles which approach is meant, name that approach. Otherwise, report the sentence and ask.
+- "Established patterns are covered in a later section." in a section on word usage before word formation has been mentioned
+  - Rule: "Qualify a broad noun when context has not established its domain"
+  - Rewording: When surrounding text settles the domain, name it directly, as in "Established word-formation patterns are covered in a later section." Otherwise, report the noun and ask what domain or object it applies to.
 
 ## Failures of the copyedit
 

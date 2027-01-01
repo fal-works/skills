@@ -41,7 +41,7 @@ Plain reading misses defects because an attentive reader mentally fills in what 
 3. Check "Terms". Compare every later mention of each term recorded in step 1 against its first appearance. Also read each defined term according to the ordinary meaning of its individual words and full phrase, and compare that reading against its definition.
 4. Check "Sentences". For English text, count the words in every sentence.
 5. Check "Relations between parts". Against "State how clauses and sentences relate", inspect adjacent sentences in which the second lacks a connective, causal predicate, or phrase naming its role. Also search for dashes, semicolons, colons (including colons followed on the same line by another statement), and parentheses, and inspect every enumeration and example.
-6. Check "References". Test every cross-reference, pronoun, demonstrative, and noun referring to a single specific entity to verify that it identifies an unmistakable target.
+6. Check "References". Test every cross-reference, pronoun, demonstrative, and noun referring to a single specific entity to verify that it identifies an unmistakable target. Also check broad relational or abstract nouns to verify that preceding text or an explicit qualifier states what domain or object they apply to.
 7. Check "Paragraphs, lists, and tables". Count the sentences in each paragraph and the sentences and points in each list item. Compare sibling list items for parallel grammar and layout, and check inline enumerations to see whether they belong in a vertical list.
 8. Check "Notation". Search for every regulated symbol, and check every position where a rule requires a symbol, such as quotation marks around newly introduced terms.
 9. Run "Replacement check" on every edit before finalizing it.
@@ -78,6 +78,7 @@ Each report item states the location, the observed form, and the question that t
 - Undefined term possibly from the user or project: Does project documentation define and use it consistently? If not, is the user the reader, and has the user used it for this concept?
 - Undefined English word in Japanese that no rule permits from the text alone: Does project documentation define and use it consistently? If not, is the user the reader, and has the user used it for this concept?
 - General-purpose word naming one concept with an unclear boundary or conflicting everyday uses: What qualifier could specify what the concept belongs to or does?
+- Broad relational or abstract noun whose domain is not yet in context: What domain or object does this noun apply to?
 - Unconnected adjacent sentences with an unsettled relation: How does this sentence relate to the preceding sentence (for example, reason, consequence, contrast, or additional point)?
 - Unmarked enumeration: Is this list exhaustive or illustrative?
 - Ambiguous sentence: Which reading is intended?

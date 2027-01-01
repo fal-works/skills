@@ -171,6 +171,10 @@ References by position, order, count, or recency (such as "above" or "the former
 
 Pronouns, demonstratives, and generic nouns for one specific entity are clear only when a single target fits, usually because the preceding sentence named it. Readers interpret such a generic noun, or a noun following a demonstrative, in its ordinary sense, so that sense must fit the intended target.
 
+### Qualify a broad noun when context has not established its domain
+
+Broad relational or abstract nouns (such as words meaning "pattern", "form", "introduction", or "target") depend on what they apply to. When the immediately preceding text has not established that domain or object, state it explicitly rather than leaving the noun bare. Do not omit that qualifier merely because a later section explains the domain.
+
 ### Keep the logic of a restated rule
 
 When restating a rule, criterion, or condition from elsewhere, preserve how its conditions combine (such as "and" versus "or") and the scope of each negation. Paraphrasing freely can alter logical structure even while keeping the topic intact.
