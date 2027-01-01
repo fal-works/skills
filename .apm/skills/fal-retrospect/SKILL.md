@@ -79,14 +79,14 @@ After presenting your understanding, stop and wait for the user's reply. The sol
 
 ## Return to what happened in the past session
 
-Users request retrospectives to eliminate recurring difficulties, which usually stem from a shared underlying cause that patches for single incidents leave intact. Superficial fixes reduce trust in the whole proposal, so users accept a slower pace for diagnostic depth and rely on your independent judgment.
+Seek shared causes of recurring difficulties because separate fixes for individual incidents can leave a shared cause unresolved.
 
 Your written summary of the problem is never a self-sufficient specification, because restatements fail in two opposite ways:
 
 - Becoming so abstract that they could apply to any session, allowing measures that match the summary words while changing nothing in practice
 - Focusing so narrowly on one vivid incident that sibling incidents sharing the same root cause go unaddressed
 
-The user's agreement with your summary removes neither risk, because users rarely articulate systemic causes and cannot see details your wording omitted.
+Even if the user agrees with your summary, compare it with the past incidents to identify omissions.
 
 While working, it is easy to stop addressing the actual problem without noticing. Examples of how that happens include the following:
 
@@ -102,9 +102,9 @@ Record every change in your understanding of the problem and what caused it. Sta
 
 ## Consider measures
 
-Develop several distinct kinds of measures rather than refining your first idea. Always include measures that reduce existing rules or procedures, plus the option of doing nothing.
+Consider several ways to address the difficulty. Include simplifying existing rules or procedures and leaving things unchanged. Look for alternatives that address different plausible causes or change the conditions that allowed the problem to recur. Compare them on the same past incidents, including what each would leave for the user to do and what it would cost to maintain.
 
-Propose adding a rule or procedure as the main proposal only when you can explain why measures that add neither are insufficient. If a similar rule already existed and failed, explain why first. If you cannot explain why it failed, another rule may fail too. In that case, choose instead a main proposal that does not add a rule.
+Recommend adding a rule or procedure only if you can explain why alternatives that add neither are insufficient. If a similar rule or procedure already failed, first explain why it failed. If the reason remains unclear, choose an alternative that adds neither or withhold the recommendation.
 
 Test a candidate measure in practice only to learn what existing records omit or to produce concrete examples for the user.
 
@@ -120,18 +120,26 @@ Unless starting another agent is impossible, have a separate agent argue against
 
 If a counterargument challenges your understanding of the problem, adjusting the wording of the measure or the trials is not enough. Either revise your understanding or refute the critique on solid grounds. Include both the counterargument and your judgment in the report.
 
+### Decide what to recommend
+
+Judge the expected benefit of a measure separately from whether you have explored the alternatives thoroughly enough. Reconsider your explanation of the problem in light of the remaining difficulties and the strongest objections. If a plausible alternative or an unexamined assumption could change your recommendation, investigate it before deciding.
+
+Compare the measure with the strongest alternative and explain whether the expected benefit warrants the cost. If the evidence gives no reason to expect improvement, revise the measure or withhold the recommendation.
+
 ## Compare the proposal with an independent one
 
 Progressive narrowing is hard to notice from inside your own chain of work. If you revised or tested extensively without showing the user, build a second proposal for comparison. Before presenting a revision that changes which difficulty is central or which difficulties receive measures, do the same.
 
 Derive the second proposal independently across the whole problem, even if the user's latest remark concerned one part. By default, base it only on the verbatim user messages from this retrospective. When those messages do not describe the problem (such as when they only confirm your summary), also include the past session's verbatim user messages. Exclude your working notes, compaction summaries, and trial results.
 
-Compare the two proposals strictly on two structural dimensions rather than on the mechanics of the measures:
+To check whether your focus has narrowed, compare the proposals on two dimensions:
 
 - Which difficulty each treats as central
 - Which difficulties each addresses with a measure
 
-If both proposals agree on both dimensions, present the main proposal alone. If they differ on either dimension, do not dismiss the difference privately. Include both in the report and apply both to the same past situation without blending them into an untested hybrid. State which proposal you recommend and why.
+Follow "Decide what to recommend" to evaluate any new measures from the independent proposal that could change your recommendation. Apply the same checks to any measures you recommend, regardless of which proposal they came from.
+
+If both proposals agree on both dimensions, present only the main proposal as revised in light of that evaluation. If they differ on either dimension, include both in the report and apply each to the same past situation without creating an untested combination. Explain which proposal you recommend, if any, and why.
 
 ## Write the report
 
