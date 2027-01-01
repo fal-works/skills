@@ -31,6 +31,9 @@ This file illustrates defects that a copyeditor identifies in English prose. Its
 - "Where the cache is empty, fetch the record from the database."
   - Rule: "Use 'where' for a place and 'when' or 'if' for a condition"
   - Rewording: "When the cache is empty, fetch the record from the database." or "If the cache is empty, fetch the record from the database."
+- "The configuration of the user or of the project overrides a rule or a convention that the skill defines."
+  - Rule: "Prefer concise modifiers and shared determiners when the relation is clear"
+  - Rewording: "The user or project configuration overrides a rule or convention defined by the skill."
 
 ## Relations between parts
 

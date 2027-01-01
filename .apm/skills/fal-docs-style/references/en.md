@@ -47,6 +47,12 @@ To introduce a clause that restricts what its noun refers to, use "that" with no
 
 Use "where" for spatial locations or places in a text, codebase, or structure, not for non-spatial conditions. Because "where" makes non-spatial conditions stiff and legalistic, introduce conditions, situations, or recurring events with "when", "whenever", or "if" instead.
 
+### Prefer concise modifiers and shared determiners when the relation is clear
+
+Prefer standard premodifiers and participial phrases (such as "word choice" or "files touched by the change") to wordier relative or "of" phrases. Apply this preference only when the relation stays unmistakable and the resulting phrase satisfies "Write a descriptive phrase instead of an unestablished compound" in `SKILL.md`.
+
+In coordinated noun phrases such as "a word or phrase", share a single article or preposition across the nouns whenever meaning and parsing stay clear. By contrast, repeat the article or preposition only when omitting it changes meaning, obscures item or modifier boundaries, or mismatches "a" and "an".
+
 ## Notation
 
 ### Write headings in sentence case
