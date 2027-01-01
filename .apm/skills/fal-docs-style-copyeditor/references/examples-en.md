@@ -28,6 +28,9 @@ This file illustrates defects that a copyeditor identifies in English prose. Its
 
 ## Relations between parts
 
+- "Omit traces of the session. They tell future readers nothing about the change."
+  - Rule: "State how clauses and sentences relate"
+  - Note: Juxtaposing the two sentences leaves unstated that the second gives the reason for the first. When the text settles that relation, state it explicitly, as in "Omit traces of the session, because they tell future readers nothing about the change." Otherwise, report the pair and ask how the sentences relate.
 - "The parser validates the input — it also normalizes whitespace."
   - Rule: "State how clauses and sentences relate"
   - Rewording: "The parser validates the input. It also normalizes whitespace." When the clauses have a logical relation such as cause, contrast, or condition, join them with an explicit connective instead.
@@ -37,6 +40,9 @@ This file illustrates defects that a copyeditor identifies in English prose. Its
 - "To do this: run the script."
   - Rule: "Use a colon only after a label or the introduction to an enumeration"
   - Rewording: "To do this, run the script."
+- "The difference is the trigger: one starts from a symptom, and the other starts from a changed premise."
+  - Rule: "Use a colon only after a label or the introduction to an enumeration"
+  - Rewording: "The difference is the trigger. One starts from a symptom, whereas the other starts from a changed premise."
 - "Returns X (when the cache is enabled)."
   - Rule: "Use parentheses only where the relation is clear"
   - Rewording: "Returns X when the cache is enabled." Putting a condition in parentheses misleads readers who skip parentheticals into reading an unconditional guarantee.

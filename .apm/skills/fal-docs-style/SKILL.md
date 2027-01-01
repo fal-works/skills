@@ -139,7 +139,7 @@ Passages that defend a statement against doubt, such as noting that a choice is 
 
 Dashes, semicolons, and trailing clauses attached without a conjunction join statements without showing how they relate. Join clauses with a connective that states their relation, such as cause, contrast, or condition. When no single connective states the relation, write separate sentences.
 
-Apply the same rule between adjacent sentences. When a sentence contrasts with, follows from, or shifts away from the preceding sentence, open it with a connective that states the relation. Repeating a phrase or pairing opposite words does not state how two sentences relate.
+Apply the same rule between adjacent sentences. Do not juxtapose separate sentences without showing how they relate, such as by reason, consequence, contrast, qualification, condition, addition, or shift in topic. Use explicit relational wording, such as a connective, a causal predicate, a phrase naming the second sentence's role, or a conjunction merging both. By contrast, repeating a phrase or pairing opposite words does not state how two sentences relate. Furthermore, include explicit relational wording even when doing so adds words. However, when context makes the relation unmistakable and explicit relational wording reads unnaturally, omit that wording.
 
 ### Use a colon only after a label or the introduction to an enumeration
 
@@ -148,7 +148,7 @@ Use a colon in two places:
 - After a label, meaning a word or short noun phrase that names what follows it like a heading. A label can appear at the start of a line, a list item, a parenthetical, or a sentence in a paragraph. Always separate a label from its content with a colon rather than a dash.
 - After a complete sentence that introduces an enumeration. Format the enumeration as a vertical list, or continue on the same line when the items are words or short phrases rather than sentences.
 
-Do not end a statement with a colon and continue on the same line with another statement. Like a dash or semicolon, that pattern leaves the relation unstated. Write the second statement as its own sentence, or format a list. When writing a separate sentence, include any connective required under "State how clauses and sentences relate".
+Do not end a statement with a colon and continue on the same line with another statement. Like a dash or semicolon, that pattern leaves the relation unstated. Write the second statement as its own sentence, or format a list. When writing a separate sentence, state how the sentences relate as "State how clauses and sentences relate" requires.
 
 ### Use parentheses only where the relation is clear
 
