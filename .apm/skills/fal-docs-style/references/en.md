@@ -43,6 +43,10 @@ Sentences of 26 words or more usually contain multiple thoughts or join clauses 
 
 To introduce a clause that restricts what its noun refers to, use "that" with no preceding comma. To introduce a clause that adds nonrestrictive information, use "which" preceded by a comma. After a preposition, as in "the context in which", use "which" even for a restrictive clause because "that" cannot follow a preposition.
 
+### Use "where" for a place and "when" or "if" for a condition
+
+Use "where" for spatial locations or places in a text, codebase, or structure, not for non-spatial conditions. Because "where" makes non-spatial conditions stiff and legalistic, introduce conditions, situations, or recurring events with "when", "whenever", or "if" instead.
+
 ## Notation
 
 ### Write headings in sentence case

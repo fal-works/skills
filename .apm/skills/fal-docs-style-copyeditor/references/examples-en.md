@@ -26,6 +26,12 @@ This file illustrates defects that a copyeditor identifies in English prose. Its
   - Rule: "Describe the current state, not the change"
   - Rewording: When the noun alone identifies the referent, drop the version-relative qualifier, or when the text establishes a descriptive qualifier, use that instead. If no replacement is settled, report the qualifier. Also report change narrations such as "previously, this used X". Both may stay when the text or section exists to record or report a change, as in commit messages and decision records.
 
+## Sentences
+
+- "Where the cache is empty, fetch the record from the database."
+  - Rule: "Use 'where' for a place and 'when' or 'if' for a condition"
+  - Rewording: "When the cache is empty, fetch the record from the database." or "If the cache is empty, fetch the record from the database."
+
 ## Relations between parts
 
 - "Omit traces of the session. They tell future readers nothing about the change."
