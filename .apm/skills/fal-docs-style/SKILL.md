@@ -163,6 +163,8 @@ Keep parenthetical content brief and nonessential. Because some readers skip par
 
 In any sentence that introduces or contains an enumeration, state what kind of items it lists and indicate whether the list is complete or illustrative. Place each example after the general statement it illustrates, and mark it explicitly as an example. Readers can then distinguish rules from instances and exhaustive lists from samples.
 
+When examples are brief words or phrases, integrate them into the sentence rather than putting them in a separate sentence. However, when examples require further explanation or would make the sentence too long or complex, give them their own sentence. Also, to choose between inline examples and a vertical list, follow "Choose between a sentence, a list, and a table by the material".
+
 ## References
 
 ### Refer to a thing by its name or its subject
