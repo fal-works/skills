@@ -31,6 +31,7 @@ Write each of the following to disk as soon as you have it:
 - Facts gathered from the past agent's internal thinking and logs of tool operations
 - Observed facts that conflict with or fall outside your current understanding of the problem
 - Every candidate measure considered, with its evidence, counterarguments, trial results, and why it was adopted or set aside
+- The exact versions of the materials used in each review or trial, or references that let you retrieve those versions
 - Any step you could not complete and what blocked it
 - Remaining work
 - The filesystem path to this skill
@@ -96,9 +97,9 @@ While working, it is easy to stop addressing the actual problem without noticing
 
 When any such situation arises, or whenever the user doubts your direction, reread the raw incidents in the conversation file rather than your notes. Question the direction of the entire proposal, not just individual details.
 
-Test both your understanding and every candidate measure against those concrete past situations. Discard any measure that would have altered none of the actual situations, regardless of effort already spent. If a measure changes only one situation, rework it around shared patterns. Keep a measure for a single incident only when that difficulty is severe on its own. When keeping one, state that explicitly in the report.
+Test both your understanding and every candidate measure against those concrete past situations. Discard any measure that would have altered none of the actual situations, regardless of effort already spent. If a measure changes only one situation, rework it around shared patterns. Keep a measure for a single incident only when that difficulty is severe on its own.
 
-Record every change in your understanding of the problem and what caused it. State openly in the report anything the user wanted or struggled with that the proposal no longer covers.
+State openly in the report anything the user wanted or struggled with that the proposal no longer covers.
 
 ## Consider measures
 
@@ -106,11 +107,15 @@ Consider several ways to address the difficulty. Include simplifying existing ru
 
 Recommend adding a rule or procedure only if you can explain why alternatives that add neither are insufficient. If a similar rule or procedure already failed, first explain why it failed. If the reason remains unclear, choose an alternative that adds neither or withhold the recommendation.
 
-Test a candidate measure in practice only to learn what existing records omit or to produce concrete examples for the user.
+## Check the proposal before asking the user to decide
 
-Unless starting another agent is impossible, have a separate agent argue against each candidate for the main proposal. Do not reveal that you intend to recommend it. Pass that agent only these seven inputs:
+Before presenting the first proposal, follow the review and trial procedures in this section. Apply the same checks to any new recommendation. After edits, compare the proposal with the version you checked and repeat any review or trial whose findings may no longer apply.
 
-- The candidate measure and which part of the problem it targets
+### Seek counterarguments
+
+Unless starting another agent is impossible, have a fresh agent argue against each candidate measure for the main proposal. This requirement also applies to any measures you plan to recommend from the independent proposal. Do not tell that agent which measures you favor. Pass that agent only these seven inputs:
+
+- The candidate measure and the part of the problem it targets. For a document change, include the entire revised document and either the original or a diff.
 - Your current understanding of the problem
 - Any differences between your current understanding and the version last confirmed by the user
 - Points in your understanding that originated as your own inferences
@@ -118,13 +123,27 @@ Unless starting another agent is impossible, have a separate agent argue against
 - Verbatim user messages from this retrospective
 - Primary source material underlying the measure, such as the extracted conversation file from the past session
 
-If a counterargument challenges your understanding of the problem, adjusting the wording of the measure or the trials is not enough. Either revise your understanding or refute the critique on solid grounds. Include both the counterargument and your judgment in the report.
+For a document change, ask the same agent to review the wording and organization of the entire revised document. Also ask that agent to identify any unnecessary work the document leaves for readers or maintainers.
+
+Evaluate each objection and revise the measure when warranted. If an objection challenges your understanding of the problem, revisit the incidents and either revise your understanding or explain why the evidence supports it.
+
+### Test the proposed change
+
+Before a trial, identify what would count as an improvement for the user in a specific past incident. If the outcome depends on how someone follows revised instructions, try them in the intended setting. For other measures, if the existing evidence leaves the likely benefit unclear, run a trial. Skip trials the user has ruled out.
+
+For agent instructions, give separate fresh agents the same task and the information available at the time of the incident. Give each agent only one version of the instructions, original or revised, and withhold your preferred outcome.
+
+If you cannot run a required trial in the intended setting, record the obstacle. If you can still answer a relevant question in another setting, use that setting. Base your decision on what the available evidence supports in the intended setting.
+
+Compare the actual results against the improvement you expected. Also look for unexpected changes. A partial or indirect benefit can matter even when the original failure recurs. For example, an agent might still give a wrong first answer. Even so, it might consider an option the user previously had to suggest, or it might explain an uncertainty the user had to investigate.
+
+Assess how each observed difference affects the user's work, what remains difficult, and what got worse. If you tested several changes together, limit your conclusions to the combination.
 
 ### Decide what to recommend
 
 Judge the expected benefit of a measure separately from whether you have explored the alternatives thoroughly enough. Reconsider your explanation of the problem in light of the remaining difficulties and the strongest objections. If a plausible alternative or an unexamined assumption could change your recommendation, investigate it before deciding.
 
-Compare the measure with the strongest alternative and explain whether the expected benefit warrants the cost. If the evidence gives no reason to expect improvement, revise the measure or withhold the recommendation.
+Compare the measure with the strongest alternative and explain whether the expected benefit warrants the cost. If the evidence gives no reason to expect improvement, revise the measure or withhold the recommendation. If the user requests further tests, update the proposal and recommendation to reflect the results.
 
 ## Compare the proposal with an independent one
 
@@ -143,7 +162,7 @@ If both proposals agree on both dimensions, present only the main proposal as re
 
 ## Write the report
 
-Before drafting, check the user's original request line by line to ensure that every question is answered. Write self-contained prose intelligible in one reading to an outsider. Avoid shorthand from the session and terms private to a skill. Describe past situations concretely rather than citing timestamps or file locations alone.
+Before drafting, check the user's original request line by line to ensure that every question is answered. Write self-contained prose intelligible in one reading to an outsider. Avoid session shorthand and skill-specific jargon. Describe past situations concretely rather than citing timestamps or file locations alone.
 
 Familiarity hides gaps where your text merely reminds you of what happened rather than stating it. Before delivering any first or revised proposal, test the first text the user will read (reply or report) on a fresh agent. Skip this check only when starting another agent is impossible. Give that agent no background. Ask it to identify every passage whose meaning it cannot determine and to restate these four points:
 
@@ -152,33 +171,33 @@ Familiarity hides gaps where your text merely reminds you of what happened rathe
 - What remains unsolved
 - What the user is asked to decide
 
-If your reply comes first, pass the report file only after the fresh agent restates the reply. Then ask it to identify unclear passages in the report. Where the fresh agent cannot restate a point or determine a passage's meaning, revise the text. Then compare the restatement against raw incidents from the past session. If the restatement matches your prose yet misses what actually happened, fix your understanding or measures before rewriting.
+If your reply comes first, pass the report file only after the fresh agent restates the reply. Then ask it to identify unclear passages in the report. Compare the restatement against raw incidents from the past session. If the restatement matches your prose yet misses what actually happened, fix your understanding or measures before rewriting. Revise any passage the agent could not understand or restate accurately.
 
 Open the report with the following elements, in order:
 
 - Your holistic understanding of what the user wanted and struggled with
-- The correspondence between difficulties and measures for the main proposal
-- The matching correspondence for the independent second proposal, whenever the two diverge on central difficulty or coverage
-- Anything the user wanted or raised that a proposal leaves unaddressed outside the correspondence, with the reason
+- How the measures in the main proposal address the difficulties, including each measure's relative importance
+- The same account for the independent proposal whenever the two diverge on central difficulty or coverage
+- Any other user goals or requests a proposal leaves unaddressed and why
 - Every inference underlying your recommendation or any proposal, including inferences confirmed by the user, marked as having begun as your inference
 - The specific decisions requested from the user
 
-Users judge a proposal above all by how its measures would have changed the difficulties they experienced. For that reason, the correspondence between difficulties and measures comes first. Structure the correspondence as follows:
+When explaining how the measures address the difficulties, cover the following points:
 
-- For each difficulty, give what happened (quoting the user where available), the cause with an illustrative incident, and the measure.
-- Group difficulties sharing one root cause under a single statement of that cause. Do not invent separate measures for each symptom only to have one measure per difficulty.
-- Cover every difficulty in your understanding. Explain any difficulty without a measure (such as one already fixed) and any measure without a difficulty.
+- For each difficulty, describe what happened, explain what the incidents reveal about its cause, and give the measure. When relevant user messages are available, quote them. Identify any uncertainty about the cause. Group difficulties that share a cause. Explain any difficulty left without a measure and flag any measure kept for a single severe incident.
+- For each measure or combination, state the scope of any review by the agent you asked for counterarguments. Also summarize what you observed in any trials. Explain how the evidence and its limits affect your choice among the strongest alternatives, including any decision to withhold a recommendation.
 
 Follow the opening section with the supporting record:
 
-- Concrete walkthroughs that show what would happen in incidents from the past session under the proposal and quote the relevant messages directly
+- Walkthroughs of past incidents under the proposal. Quote the relevant messages directly and distinguish observed results from predictions and examples you wrote yourself.
+- The complete text of each proposed document revision or a link to it
 - How and why your understanding of the problem changed partway through, if it changed
 - Observed facts that remain unexplained by your understanding
 - Counterarguments raised by the agent that argued against the proposal, and your judgment on each
 - Alternative measures considered and why they were rejected
-- What prevented having a separate agent argue against the proposal or a fresh agent test the text, if either step could not be run
+- Which checks you could not perform or the user excluded, why, and what the available evidence supports. If you used a different setting, explain which findings apply to the intended use and why.
 - What each included proposal cannot prevent, along with the boundaries of what you tested and left untested
 
-Open any reply presenting a first or revised proposal with the same opening elements in the same order. Include only what the user needs to decide, and leave full detail to the report. State each measure's relative importance.
+Open any reply presenting a first or revised proposal with a summary of the report's opening points in the same order. Include the scope of the review, the trial findings that affected your judgment, and why you favor one option or recommend none. Flag any differences in which difficulties the proposals address. Also identify any assumptions the user may need to correct. Leave the details to the report.
 
 Record unrelated issues found along the way in a separate file and cite only its path in the report. Two exceptions must be described directly in the report: states contradicting an earlier user decision and rules you broke during this retrospective.
