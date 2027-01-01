@@ -12,7 +12,7 @@ In the vocabulary skill, the audit skill, and the auditor skill, a comma or a pe
 
 The skill text uses no second person. The second person belongs to a conversational register, and the skills keep a neutral register.
 
-The text of the vocabulary skill, including the remedies that accompany an antipattern definition, contains no imperatives and no "should" or "must." Principles and antipatterns often conflict, and the agent that uses the skill weighs them in each case. A command or an obligation would discourage that weighing.
+The text of the vocabulary skill, including remedies accompanying antipattern definitions, contains no imperatives. It states principles and remedies descriptively rather than as obligations or recommendations. The reason is that principles and antipatterns often conflict, and the agent that uses the skill weighs them in each case. A command, obligation, or recommendation would discourage that weighing.
 
 ## Fixed phrases
 
