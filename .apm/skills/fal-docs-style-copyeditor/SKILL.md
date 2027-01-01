@@ -75,8 +75,8 @@ Each report item states the location, the observed form, and the question that t
 - Absolute or superlative word: Do the grounds support the claim in every case covered? If not, does the difference affect how the reader uses it?
 - Time-bound word or change narration: Does this text or section exist to record or report a change?
 - Undefined term unlikely to come from the user or project: Do its words, context, domain usage, or an accessible definition establish its meaning?
-- Undefined term possibly from the user or project: Does a project document define and use it consistently? If not, has the user used it, with the user as the reader?
-- Undefined English word in Japanese, except identifiers, proper nouns, and terms established in English notation: Does a project document define and use it consistently? If not, has the user used it, with the user as the reader?
+- Undefined term possibly from the user or project: Does project documentation define and use it consistently? If not, is the user the reader, and has the user used it for this concept?
+- Undefined English word in Japanese that no rule permits from the text alone: Does project documentation define and use it consistently? If not, is the user the reader, and has the user used it for this concept?
 - General-purpose word naming one concept with an unclear boundary or conflicting everyday uses: What qualifier could specify what the concept belongs to or does?
 - Unmarked enumeration: Is this list exhaustive or illustrative?
 - Ambiguous sentence: Which reading is intended?
