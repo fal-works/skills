@@ -79,3 +79,6 @@ This file illustrates defects that a copyeditor identifies in English prose. Its
 - Rejecting "bottleneck" or "handshake" as a figure of speech
   - Rule: "Prefer a direct statement to a figure of speech"
   - Note: Both are established figurative terms of the domain and remain valid technical vocabulary.
+- Rejecting "the rule governs naming" or "multiple roles obscure each other" as a figure of speech
+  - Rule: "Treat a verb outside its primary sense as a figure of speech"
+  - Note: The ordinary sense of these verbs already expresses abstract relations, so they are direct statements. Moreover, replacing them with vague verbs such as "is" or "makes" paired with abstract nouns adds words and makes the statement less specific.

@@ -29,7 +29,9 @@ Outside a recommendation, "should" leaves unclear whether a sentence states a re
 
 ### Treat a verb outside its primary sense as a figure of speech
 
-Verbs of bodily or physical action or state become figures of speech when applied to abstract subjects or objects. Examples include verbs of posture, living in a place, and motion. Frequent appearance in English technical prose does not make them domain terms. Established figurative domain terms name a specific technical concept or operation, as "bottleneck" and "mount" do.
+Verbs of bodily or physical action or state become figures of speech when applied to abstract subjects or objects. Examples include verbs of posture, living in a place, motion, and physical manipulation, such as "sit", "live", "jump", "bury", and "untangle". Frequent appearance in English technical prose does not make them domain terms. Established figurative domain terms name a specific technical concept or operation, as "bottleneck" and "mount" do.
+
+By contrast, standard verbs whose ordinary sense already expresses abstract relations (such as "govern", "obscure", "narrow", or "distort") are direct statements. Do not replace them with vague verbs such as "is", "has", or "makes" paired with abstract nouns.
 
 ## Sentences
 
