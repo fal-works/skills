@@ -53,6 +53,12 @@ Prefer standard premodifiers and participial phrases (such as "word choice" or "
 
 In coordinated noun phrases such as "a word or phrase", share a single article or preposition across the nouns whenever meaning and parsing stay clear. By contrast, repeat the article or preposition only when omitting it changes meaning, obscures item or modifier boundaries, or mismatches "a" and "an".
 
+## Relations between parts
+
+### Allow a colon before an announced noun or gerund phrase
+
+In English, a colon may also follow a complete sentence that explicitly announces a single noun phrase or gerund phrase. This rule is an English exception to "Use a colon only after a label or the introduction to an enumeration" in `SKILL.md`. An example is "Mentioning an internal mechanism has one valid use: explaining externally visible behavior." However, do not place an independent clause on the same line after such a colon.
+
 ## Notation
 
 ### Write headings in sentence case
