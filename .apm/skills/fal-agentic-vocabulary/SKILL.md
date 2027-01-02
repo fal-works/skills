@@ -187,9 +187,9 @@ Focused review requires that the writer present for user review everything needi
 
 Across design choices, scope, and premises, two cases need user judgment: a disputable writer choice, or a choice needing input only the user has. Every other choice stays out of the review request.
 
-Whenever the writer has what the decision needs, including matters under the user's authority, the writer states a concrete proposal rather than an open question. Stating a proposal does not preempt user authority, since the user can revise or reject it on review.
+Whenever the writer has what a decision needs, the writer makes the decision. When such a decision is under the user's authority, the writer decides what to propose and states a concrete proposal rather than an open question. Stating a proposal does not preempt user authority, since the user can revise or reject it on review.
 
-When a decision immediately needs input only the user has, the writer asks directly. When work does not yet need that decision, it remains an open question in a place where open questions are tracked. That place is one the user consults to see what remains undecided, until work needs the answer.
+When a decision immediately needs input only the user has, the writer asks directly. When work does not yet need that decision, it remains an open question in a place where open questions are tracked. That place is one the user consults to see what remains undecided. Once work needs that decision, the writer asks the user.
 
 Recording a choice inside an artifact does not ensure review unless the user reads it as a decision. When the user is the artifact's reader, as with a plan or proposal, the writer states the decision there. When the artifact serves other readers, the writer states the decision when reporting the work. What the artifact itself says is judged for its own readers under the Necessity and Session-blind principles.
 
@@ -201,7 +201,7 @@ The **"silent decision"** antipattern settles a disputable matter without the us
 
 The **"untracked question"** antipattern leaves an undecided matter outside a place where open questions are tracked. Examples include notes in unrelated units (the "off-purpose content" antipattern) and remarks left mid-conversation. With nothing prompting resolution when work needs it, the question goes unanswered.
 
-The **"offloaded decision"** antipattern leaves a choice to the user, directly or as an open question, when the writer already has what deciding needs. Typical forms include bare option lists without a recommendation, questions answerable by inspecting the codebase, and proposals broken into piecemeal approval prompts.
+The **"offloaded decision"** antipattern leaves a choice to the user, directly or as an open question, when the writer already has what deciding needs. A question that leaves to the user part of the work that the writer can do is the same failure. Typical forms include bare option lists without a recommendation, questions answerable by the writer's own investigation, and proposals divided into piecemeal approval prompts.
 
 Overapplying this principle interrupts the user for decisions before the work actually depends on them.
 
