@@ -29,6 +29,10 @@ Categories such as figures of speech or inanimate subjects include both acceptab
 
 Attested usage does not exempt an expression from these rules. Some rules replace attested forms that are hard to read, easy to misread, or uncommon. Use the specified replacement even when the original form is attested. Making that replacement is not an over-correction.
 
+### Preserve the meaning when rewording existing text
+
+When rewording existing text, preserve every claim, condition, attribution, and relation between sentences, including degrees of frequency, certainty, and obligation. Because rewording can alter meaning without changing the topic, compare the result with the original in both directions. Specifically, verify that no part of the meaning is omitted, altered, or added. However, deliberate changes to content are exempt, as are changes in meaning that an applied rule requires, such as removing a time-bound word.
+
 ## Register
 
 ### Write in a formal, precise, and neutral register
