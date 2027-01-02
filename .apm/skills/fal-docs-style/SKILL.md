@@ -117,7 +117,7 @@ Introducing a second term for a concept already named in the document makes read
 
 ### Write one thought per sentence
 
-Combining two thoughts or several clauses in one sentence forces the reader to separate them. Short sentences result from separating thoughts, not from compressing phrasing.
+A sentence that combines two thoughts, or a long sentence with several clauses, forces the reader to separate them. Short sentences result from separating thoughts, not from compressing phrasing.
 
 When splitting a sentence, preserve the logical relation between its parts. Express relations such as cause, contrast, or condition with an explicit connective in the resulting sentences.
 
