@@ -315,13 +315,13 @@ Overapplying this principle mistakes broad claims or deliberately open details f
 
 ### Principle of Structural naming
 
-Structural naming requires that a name be treated as a claim about design structure rather than a cosmetic label to swap in isolation. A good name states what a concept provides to its scope and distinguishes it from neighbors. A stubbornly bad name indicates three causes, checked in order:
+Structural naming requires that a name be treated as a claim about design structure rather than a cosmetic label to swap in isolation. A good name states what a concept provides to its scope and distinguishes it from neighbors. A stubbornly bad name indicates one of three causes, checked in order:
 
-1. An ill-defined concept (the Structural fix principle), where a name is expected to express a distinction missing from the design. Restructuring sometimes eliminates what needed naming.
-2. A broken promise (the Contract principle), reflecting a caller's view (the "caller-bound framing" antipattern), internals (the "exposed internals" antipattern), or intrinsic form without role.
-3. An unresolved referent (the Words that resolve principle), using either an unqualified general word or an opaque phrase (the "unmarked coinage" antipattern).
+1. An ill-defined concept (the Structural fix principle), in which a name is expected to express a distinction missing from the design. Restructuring sometimes eliminates what needed naming.
+2. An unstated promise (the Contract principle), in which the name reflects a caller's view (the "caller-bound framing" antipattern) or internals (the "exposed internals" antipattern). Alternatively, a name stating only what the named concept is in itself remains true yet fails to convey what that concept provides to its scope.
+3. An unresolved referent (the Words that resolve principle), in which the name uses an opaque phrase (the "unmarked coinage" antipattern) or an unqualified general word.
 
-Code defects usually result from causes 1 or 2, where superficial renaming rarely suffices, whereas documentation defects often resolve cleanly at cause 3 alone.
+In code, superficial renaming rarely suffices without first excluding causes 1 and 2. By contrast, in documentation, fixing cause 3 alone is often enough.
 
 ### Principle of Defined terms
 
