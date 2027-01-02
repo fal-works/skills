@@ -43,9 +43,9 @@ Sentences of 26 words or more usually contain multiple thoughts or join clauses 
 
 To introduce a clause that restricts what its noun refers to, use "that" with no preceding comma. To introduce a clause that adds nonrestrictive information, use "which" preceded by a comma. After a preposition, as in "the context in which", use "which" even for a restrictive clause because "that" cannot follow a preposition.
 
-### Use "where" for a place and "when" or "if" for a condition
+### Use "where" for a place, not a condition or case
 
-Use "where" for spatial locations or places in a text, codebase, or structure, not for non-spatial conditions. Because "where" makes non-spatial conditions stiff and legalistic, introduce conditions, situations, or recurring events with "when", "whenever", or "if" instead.
+Use "where" for a location, including a place in a text, codebase, or structure. Introduce a condition, situation, or recurring event with "if", "when", or "whenever" instead, because a conditional "where" sounds legalistic and can suggest a location. In addition, replace other uses that do not refer to a location, including "cases where" and "a situation where". To replace those uses, reword the sentence or use a more exact expression such as "in which". The only other allowed uses are the fixed phrase "where possible" and variable definitions after a formula.
 
 ### Prefer concise modifiers and shared determiners when the relation is clear
 

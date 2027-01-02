@@ -29,8 +29,11 @@ This file illustrates defects that a copyeditor identifies in English prose. Its
 ## Sentences
 
 - "Where the cache is empty, fetch the record from the database."
-  - Rule: "Use 'where' for a place and 'when' or 'if' for a condition"
+  - Rule: "Use 'where' for a place, not a condition or case"
   - Rewording: "When the cache is empty, fetch the record from the database." or "If the cache is empty, fetch the record from the database."
+- "Avoid cases where two rules conflict."
+  - Rule: "Use 'where' for a place, not a condition or case"
+  - Rewording: "Avoid conflicts between two rules." or "Avoid cases in which two rules conflict."
 - "The configuration of the user or of the project overrides a rule or a convention that the skill defines."
   - Rule: "Prefer concise modifiers and shared determiners when the relation is clear"
   - Rewording: "The user or project configuration overrides a rule or convention defined by the skill."
@@ -91,6 +94,9 @@ This file illustrates defects that a copyeditor identifies in English prose. Its
 - Rejecting "the rule governs naming" or "multiple roles obscure each other" as a figure of speech
   - Rule: "Treat a verb outside its primary sense as a figure of speech"
   - Note: The ordinary sense of these verbs already expresses abstract relations, so they are direct statements. Moreover, replacing them with vague verbs such as "is" or "makes" paired with abstract nouns adds words and makes the statement less specific.
+- Rejecting "Place the note where it fits best in the file." or "Reuse the helper where possible."
+  - Rule: "Use 'where' for a place, not a condition or case"
+  - Note: The phrase "where it fits best" refers to a place in a text, which the rule allows. The fixed phrase "where possible" is one of the two other uses the rule explicitly allows, along with variable definitions after a formula.
 - Rejecting "Mentioning an internal mechanism has one valid use: explaining externally visible behavior."
   - Rule: "Allow a colon before an announced noun or gerund phrase"
   - Note: The complete sentence before the colon explicitly announces the single gerund phrase that follows, so English prose permits the colon.
