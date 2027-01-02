@@ -35,7 +35,7 @@ A reference to a name carries its kind word:
 
 A construction that states the kind can replace the kind word, as in the sentence of an audit cue that begins with "Suspect" and lists antipattern names in quotation marks.
 
-An antipattern name can appear without quotation marks and kind word only where it has already appeared with its kind word in the same passage. How far a passage extends depends on the text, and a paragraph is typical. The definition paragraph of another antipattern is a separate passage.
+An antipattern name can appear without quotation marks and kind word only if it has already appeared with its kind word in the same passage. How far a passage extends depends on the text, and a paragraph is typical. The definition paragraph of another antipattern is a separate passage.
 
 A heading that names a principle or an antipattern shows its kind. A principle's heading has the form `Principle of X`, with nothing else, as in the sections of the vocabulary skill. An antipattern's heading has the form `The "x" antipattern`, as in the judgment notes of the auditor skill.
 

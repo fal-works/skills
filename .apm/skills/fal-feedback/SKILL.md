@@ -1,6 +1,6 @@
 ---
 name: fal-feedback
-description: Write a feedback report on a failure of a fal-* skill, addressed to the maintainer of the fal-* skills. Use only on an explicit user request. Such requests typically occur near the end of a session where a fal-* skill applied to the task yet the output still had a defect. Produces a standalone Markdown report on the failure.
+description: Write a feedback report on a failure of a fal-* skill, addressed to the maintainer of the fal-* skills. Use only on an explicit user request. Such requests typically occur near the end of a session in which a fal-* skill applied to the task yet the output had a defect. Produces a standalone Markdown report on the failure.
 ---
 
 # Feedback report

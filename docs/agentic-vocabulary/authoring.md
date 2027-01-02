@@ -16,7 +16,12 @@ Which bias generates which antipattern is recorded only in the model.
 
 The vocabulary skill contains no concrete examples. A concrete example is an actual phrase, file, or piece of code. Naming a kind of form is not a concrete example. There are two reasons for excluding them. An example of a failure induces the failure. An example of any kind also narrows the concept to the example's form, and in a demanding context the reader retains the example after losing the definition.
 
-The vocabulary skill refers to a similar node only in two cases. One is where the reference is needed to explain what the node takes as the problem. The other is where the reference prevents the failure of noticing one node and missing the other. A passage whose main purpose is to show how to tell the nodes apart is not written. Without this limit, a reference to a node is added whenever some relation to it exists, and the text grows without need.
+The vocabulary skill refers to a similar node only in two cases:
+
+- The reference is needed to explain what the node takes as the problem.
+- The reference prevents the failure of noticing one node and missing the other.
+
+A passage whose main purpose is to show how to tell the nodes apart is not written. Without this limit, a reference to a node is added whenever some relation to it exists, and the text grows without need.
 
 None of the skills contains instructions for verification methods that differ by project, such as linting, tests, and builds. A check that applies to any project can be included.
 
@@ -33,7 +38,7 @@ The structure of the vocabulary skill is derived from the model as follows, and 
 
 The order is decided in two stages:
 
-1. Specialization and composition constrain the order of the principles in `model.yaml`. The specializations of a principle follow it as a block. The same applies where a specialization is itself specialized. A composite principle follows those of its components that are in the same group, and it is usually the last principle in its group.
+1. Specialization and composition constrain the order of the principles in `model.yaml`. The specializations of a principle follow it as a block. The same applies when a specialization is itself specialized. A composite principle follows those of its components that are in the same group, and it is usually the last principle in its group.
 2. The order of the sections in the skill text follows the order in `model.yaml`.
 
 ### Content of a section
@@ -57,4 +62,4 @@ The auditor skill has one reference file per medium, `code.md` and `documents.md
 - Neither file refers to the other, so that the auditor of one medium reads nothing about the other.
 - The cues of each medium are written for that medium and cover every antipattern that appears in it. An antipattern is left out of one medium's cues only when the concept is specific to the other medium.
 - A cue is placed in a category by how it is found, not by the kind of thing observed. A feature found only by questioning a unit, or by comparing it with something outside the passage, goes in the last category, "Units questioned or compared," even when it concerns a name or a phrase. The other categories are consulted when a feature is noticed during reading, so a cue that reading alone does not reveal would be skipped there.
-- A cue or a judgment note that has a clear counterpart in the other file has the same relative order in both files. Where the correspondence is ambiguous, no order is required. A cue or a judgment note that only one file has is placed where it fits best in that file.
+- A cue or a judgment note that has a clear counterpart in the other file has the same relative order in both files. If the correspondence is ambiguous, no order is required. A cue or a judgment note that only one file has is placed where it fits best in that file.

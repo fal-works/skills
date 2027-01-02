@@ -15,7 +15,7 @@ Run a copyedit in any of three situations:
 - User or project configuration requires a copyedit.
 - The user invokes this skill with no other request after you have written or edited text in the session. The copyedit's scope is then all text written or edited so far in the session that can still be modified, such as text in files.
 
-Delegate the copyedit to a new agent without access to the current session, whether a subagent or a separate session on any model or application. Prose tends to read naturally in the session where it was written because the writer chose every word with that working context in mind. Therefore, wording that confuses an outside reader can go unnoticed by the writer.
+Delegate the copyedit to a new agent without access to the current session, whether a subagent or a separate session on any model or application. Prose tends to read naturally in the session in which it was written because the writer chose every word with that working context in mind. Therefore, wording that confuses an outside reader can go unnoticed by the writer.
 
 User instructions or user or project configuration may assign copyediting (sometimes under another name, such as "proofreading") to a specific agent. When an agent is assigned, start a new instance of it. When none is assigned, pick any available new agent without access to the current session. If the assigned agent is unavailable, fall back to any available new agent without session access and tell the user which agent ran instead.
 

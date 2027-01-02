@@ -1,6 +1,6 @@
 # Using these skills with pstack
 
-This document gives example instructions for a file of instructions to a coding agent, such as `CLAUDE.md` or `AGENTS.md`. They are for a user who uses the skills of this package (the `fal-*` skills) together with the skills of [pstack](https://github.com/cursor/plugins/tree/main/pstack), such as `poteto-mode`. The example divides the roles of the two sets of skills. Where they give different instructions about the products of the work, including how those products are checked, the example gives precedence to the `fal-*` skills.
+This document gives example instructions for a file of instructions to a coding agent, such as `CLAUDE.md` or `AGENTS.md`. They are for a user who uses the skills of this package (the `fal-*` skills) together with the skills of [pstack](https://github.com/cursor/plugins/tree/main/pstack), such as `poteto-mode`. The example divides the roles of the two sets of skills. When they give different instructions about the products of the work, including how those products are checked, the example gives precedence to the `fal-*` skills.
 
 Paste the example into a file of instructions to a coding agent, and adjust the example to your setup.
 
@@ -13,11 +13,11 @@ pstack is a plugin that provides skills. Its `poteto-mode` skill, which the comm
 
 pstack and the `fal-*` skills mainly concern different subjects, but they overlap. pstack mainly concerns the process of the work, including which playbook to follow, how to delegate, how to verify a result, and when to proceed without asking. In contrast, the `fal-*` skills mainly concern the standard for the products of the work, such as prose, code structure, and commits. They also set how those products are audited and copyedited. However, pstack also gives rules for the products of the work. For example, `unslop` gives rules for prose, and the `principle-*` skills give rules for code structure.
 
-Where pstack and the `fal-*` skills give different instructions about the products of the work or auditing and copyediting those products, follow the `fal-*` skills. This is because the user chose the `fal-*` skills as the standard for the products of the work.
+When pstack and the `fal-*` skills give different instructions about the products of the work or auditing and copyediting those products, follow the `fal-*` skills. This is because the user chose the `fal-*` skills as the standard for the products of the work.
 
 ### Audits, copyedits, and checks by pstack skills
 
-A check that a pstack skill, such as `no-comments` or `interrogate`, runs on a product of the work gives findings. Judge each finding by the `fal-*` skills, even where the pstack skill tells you to defer to the check. Such a check also does not replace an audit or a copyedit that the `fal-*` skills describe.
+A check that a pstack skill, such as `no-comments` or `interrogate`, runs on a product of the work gives findings. Judge each finding by the `fal-*` skills, even if the pstack skill tells you to defer to the check. Such a check also does not replace an audit or a copyedit that the `fal-*` skills describe.
 
 An audit or a copyedit is delegated so that the agent performing it reads the product without the context in which the product was written. When you delegate one, therefore, pass only what `fal-agentic-audit` or `fal-docs-style-copyedit` states, and start a general-purpose agent. Following the rules of `poteto-mode` for starting an agent would pass that context, so those rules do not apply to this delegation. However, they still apply to the other agents that `poteto-mode` starts.
 

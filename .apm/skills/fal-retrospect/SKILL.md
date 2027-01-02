@@ -56,7 +56,7 @@ One session can span multiple transcripts with the same name, whereas an ID sele
 
 To extract the session, pass the session name or generated title. If it also matches other sessions, pass explicit transcript IDs instead. If `--list --project` for the session's directory omits the session or the script prints a warning, extract missing content directly from `~/.claude/projects`.
 
-Read the past agent's thinking and logs of tool operations only where the conversation leaves causes unclear. Doing so keeps large tool payloads from filling your context. For Claude Code sessions, extract those periods with `--details`, `--since`, and `--until`. Raw transcripts contain entries that the script never prints (such as hook output). The script also skips subagent transcripts, which are in the session's `subagents` directory.
+Read the past agent's thinking and logs of tool operations only for the periods in which the conversation leaves causes unclear. Doing so keeps large tool payloads from filling your context. For Claude Code sessions, extract those periods with `--details`, `--since`, and `--until`. Raw transcripts contain entries that the script never prints (such as hook output). The script also skips subagent transcripts, which are in the session's `subagents` directory.
 
 ## State only your understanding of the problem in the first reply
 
@@ -66,7 +66,7 @@ After reading the conversation, state these five points in your own words with c
 - The difficulties encountered, viewed as a coherent whole
 - Unstated points inferred from the record, explicitly marked as inferences
 - Plausible alternative ways to interpret the problem
-- Points where your confidence is low
+- Points you have low confidence in
 
 State what the difficulties share precisely enough to explain each incident. Neither a generic truism writable without reading the session nor a list of incidents alone meets that requirement. Mark this shared pattern as an inference describing commonality rather than root cause. If no shared pattern emerges, state that plainly rather than inventing vague phrasing.
 

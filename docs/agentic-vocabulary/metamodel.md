@@ -53,7 +53,7 @@ A judgment can also use material from the other places.
 
 A `generates` or `prevents` edge holds for the antipattern as a whole, or for one of the alternative causes that the antipattern's definition lists.
 
-**generates**: the edges are ordered, and the first bias is the primary source. Two tests decide which bias qualifies. First, countering the bias has to prevent the failure. Second, where the edge claims that the working context causes the failure, the failure must not recur after that context is cleared.
+**generates**: the edges are ordered, and the first bias is the primary source. Two tests decide which bias qualifies. First, countering the bias has to prevent the failure. Second, if the edge claims that the working context causes the failure, the failure must not recur after that context is cleared.
 
 **prevents**: a principle prevents an antipattern when the antipattern is a failure to do what the principle asks. The edges are ordered, and the first principle is the primary remedy.
 
@@ -65,7 +65,7 @@ A `generates` or `prevents` edge holds for the antipattern as a whole, or for on
 
 The name of a principle or an antipattern is the means of recalling it in a context that is long or has been compressed. The name lets the agent and the user refer to the node during the work, tends to remain after compression, and identifies the definition to reread.
 
-Where the field has an established term with the same meaning as a node, that term is used as the node's name, because an LLM knows the term from training and can interpret it even when the definition is no longer in its context.
+If the field has an established term with the same meaning as a node, that term is used as the node's name. The reason is that an LLM knows the term from training and can interpret it even when the definition is no longer in its context.
 
 A principle name and an antipattern name are each a phrase that can appear in the prose of the skills in the form `the X principle` or `the "x" antipattern`.
 

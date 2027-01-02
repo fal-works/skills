@@ -26,7 +26,7 @@ You may adapt any rule here or pass custom limits to the check script when a ses
 
 ## Relation to other instructions
 
-General communication or approval rules (such as `CLAUDE.md` rules or output styles) usually assume prose-only chat. Adapt them to this split between board and chat. Wherever the two conflict, follow this skill.
+General communication or approval rules (such as `CLAUDE.md` rules or output styles) usually assume prose-only chat. Adapt them to this split between board and chat. Whenever those general rules conflict with this skill, follow this skill.
 
 ## Board file
 
