@@ -332,12 +332,14 @@ In code, superficial renaming rarely suffices without first excluding causes 1 a
 
 Defined terms requires that a term be explicitly defined whenever the reader needs a conceptual boundary that ordinary wording and context leave unclear. The definition states that boundary accurately within a recognizable scope. Its benefit is weighed against learning effort and against restricting everyday usage of the word, since recurrence alone does not justify a definition.
 
-Four interdependent questions govern every definition, where narrowing scope under question 4 can change the cost-benefit judgment under question 1:
+Four questions govern every definition:
 
 1. Is a definition needed? Defining an established term is worth its cost when readers both lack and need it. Before a document stipulates a custom sense, ordinary qualifiers or explicit relations are tried first. Multi-word terms need a definition only for what their words leave unstated. The test is to delete the definition, read every occurrence, and name what the reader loses, counting unwieldy repeated paraphrases as part of the loss.
 2. Does the name fit? Established domain or project terms are preferred. A newly coined name lets readers infer the rough subject, and a compound is readable only when its head noun already resolves at each use.
 3. Does the definition draw the exact distinction? Built solely from concepts the reader already knows, the definition neither over-includes neighbors nor excludes intended cases. The test is checking it against a clear positive instance and a close near miss.
 4. Is the governing scope clear, and does every use obey it? Readers can see where the definition applies, and within that scope substituting the definition at each use preserves sentence meaning. Extending a custom term beyond one document is a design decision for the user.
+
+The four questions are interdependent, so a later answer can change an earlier one. For example, narrowing scope under question 4 can change the cost-benefit judgment under question 1.
 
 Overapplying this principle rejects needed definitions merely because a term sounds roughly intuitive, even though intuitive names suggest a topic without fixing boundaries. Another overapplication is including test cases or neighbors from question 3 inside the definition itself. A third is repeating unwieldy paraphrases everywhere merely to avoid defining a term.
 
