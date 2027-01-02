@@ -134,7 +134,7 @@ When a leaked element or comment indicates a surprising property that outside re
 
 ### The "salience leak" antipattern
 
-Dedicated branches or helpers that are built for a single case and absent from sibling cases can often be merged into the general path.
+Dedicated branches or helpers built for a single case and absent from sibling cases can sometimes be merged into the general path.
 
 ### The "context-bound statement" antipattern
 
