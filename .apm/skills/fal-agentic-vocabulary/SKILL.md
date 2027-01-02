@@ -138,7 +138,7 @@ The **"under-scoped change"** antipattern lets the old structure dictate the bou
 
 The **"vestige"** antipattern is a superseded remnant, such as dead code, obsolete structure, or an outdated assumption, that the current design makes unnecessary. Specializing the "under-scoped change" antipattern by its result, it arises when a current or earlier edit omits deletions required by the design. "Vestigial" means superseded rather than merely unexecuted today, since unreached code still belongs when the current design accounts for it.
 
-The **"needless backward compatibility"** antipattern deliberately preserves a superseded interface alongside its replacement when full replacement was called for. Unlike the "vestige" antipattern, where remnants remain by oversight, this specialization of the "under-scoped change" antipattern assumes uncritically that callers cannot break. Compatibility is the user's decision, so when the user asks for a replacement without asking to keep the old interface, the old interface is removed.
+The **"needless backward compatibility"** antipattern deliberately preserves a superseded interface alongside its replacement when full replacement was called for. Like the "vestige" antipattern, it specializes the "under-scoped change" antipattern. Whereas remnants remain by oversight in the "vestige" antipattern, the writer here assumes uncritically that callers must not be broken. Compatibility is the user's decision, so when the user asks for a replacement without asking to keep the old interface, the old interface is removed.
 
 ### Principle of Examined assumptions
 
