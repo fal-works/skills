@@ -316,7 +316,7 @@ In code, falling back on a vague everyday noun usually indicates an unsettled co
 
 The **"unmarked coinage"** antipattern introduces a term with no findable referent, typically either private session shorthand or a compressed compound intelligible only to its author. Wrapping such a phrase in backticks falsely mimics a real code identifier while leaving the underlying term unresolved.
 
-Overapplying this principle mistakes broad claims or deliberately open details for unresolved vocabulary. When every word resolves, broad or open-ended prose passes, and any defect lies in purpose-specific detail or in the Calibrated claims principle.
+Overapplying this principle treats broad claims or deliberately open details as unresolved vocabulary. However, when every word resolves, broad or open-ended prose satisfies this principle. Even then, leaving open what the unit's purpose needs settled is a defect of content rather than vocabulary. Likewise, claiming more than the grounds support is a defect of content governed by the Calibrated claims principle.
 
 ### Principle of Structural naming
 
