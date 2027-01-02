@@ -53,13 +53,13 @@ This file illustrates defects that a copyeditor identifies in English prose. Its
   - Rule: "Use a colon only after a label or the introduction to an enumeration"
   - Rewording: "The difference is the trigger. One starts from a symptom, whereas the other starts from a changed premise."
 - "Returns X (when the cache is enabled)."
-  - Rule: "Use parentheses only where the relation is clear"
+  - Rule: "Use parentheses only when the relation is clear"
   - Rewording: "Returns X when the cache is enabled." Putting a condition in parentheses misleads readers who skip parentheticals into reading an unconditional guarantee.
 - "Retries (timeout)"
-  - Rule: "Use parentheses only where the relation is clear"
+  - Rule: "Use parentheses only when the relation is clear"
   - Note: Juxtaposing "(timeout)" leaves unclear whether a timeout triggers a retry or stops retrying. When the text settles the relation, state it directly, as in "Retries on timeout" or "Retries until timeout". Otherwise, report the phrase.
 - "See the configuration (`build.yaml`)."
-  - Rule: "Use parentheses only where the relation is clear"
+  - Rule: "Use parentheses only when the relation is clear"
   - Rewording: "See the configuration (the file `build.yaml`)."
 - "Supported formats include JSON, YAML and TOML."
   - Rules: "Mark examples and the extent of an enumeration" and "Use a serial comma"

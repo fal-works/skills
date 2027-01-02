@@ -13,7 +13,7 @@ Before writing or copyediting Japanese, read [references/ja.md](./references/ja.
 
 ## Applying the rules
 
-### Give precedence to instructions and project style rules, and follow a document's existing choice where the rules leave it open
+### Give precedence to instructions and project style rules, and follow a document's existing choice when the rules leave it open
 
 Specific user instructions and written project style rules take precedence over this skill. Some rules here set only a default or leave a choice open. Examples include polite versus plain Japanese, line wrapping, and glyphs that no rule fixes. When writing or editing inside a document that already follows one choice consistently, match that choice.
 
@@ -103,7 +103,7 @@ General-purpose words, such as words meaning "element", "layer", or "component",
 - Readers cannot tell the concept's boundary from the word and its context.
 - The specialized sense clashes with everyday uses of the same word elsewhere in the document.
 
-A definition lets readers look up the referent, but it prevents neither problem. When either problem occurs, add a qualifier stating what the concept belongs to or does. Where no qualified term fits, quote the word at every use under "Use quotation marks for their roles, and not for an implied meaning". However, using a general-purpose word in its everyday sense is acceptable whenever context identifies what it refers to.
+A definition lets readers look up the referent, but it prevents neither problem. When either problem occurs, add a qualifier stating what the concept belongs to or does. When no qualified term fits, quote the word at every use under "Use quotation marks for their roles, and not for an implied meaning". However, using a general-purpose word in its everyday sense is acceptable whenever context identifies what it refers to.
 
 ### Repeat a defined term in full
 
@@ -125,7 +125,7 @@ When splitting a sentence, preserve the logical relation between its parts. Expr
 
 When telling the reader to perform an action, state the condition, situation, or goal before the instruction so the reader knows immediately whether it applies.
 
-### Contrast with an alternative only where the reader assumes it
+### Contrast with an alternative only when the reader assumes it
 
 Negating an alternative forces the reader to process both the rejected idea and the intended point, and it often adds nothing. Include a negative contrast only when the reader would otherwise assume the rejected practice or interpretation.
 
@@ -150,7 +150,7 @@ Use a colon in two places:
 
 Do not end a statement with a colon and continue on the same line with another statement. Like a dash or semicolon, that pattern leaves the relation unstated. Write the second statement as its own sentence, or format a list. When writing a separate sentence, state how the sentences relate as "State how clauses and sentences relate" requires.
 
-### Use parentheses only where the relation is clear
+### Use parentheses only when the relation is clear
 
 Place supplementary material in parentheses only in two cases:
 
@@ -239,4 +239,4 @@ Use one consistent glyph for a given symbol throughout a document rather than mi
 
 ### Follow the line wrapping of the document, and break lines at boundaries in the text
 
-In documents without hard line wrapping, do not insert line breaks inside paragraphs. Where manual wrapping is required, as in code comments, break at sentence ends first, then between clauses, or between phrases for long clauses. Never break a line inside a phrase.
+In documents without hard line wrapping, do not insert line breaks inside paragraphs. By contrast, when manual wrapping is required, as in code comments, break at sentence ends first, then between clauses, or between phrases for long clauses. Never break a line inside a phrase.

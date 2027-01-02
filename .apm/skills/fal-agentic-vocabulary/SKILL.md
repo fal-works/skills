@@ -16,7 +16,7 @@ Six default biases of LLM output produce the failures named here, and the vocabu
 - **Compression bias.** The writer pursues brevity by condensing phrasing rather than by cutting unnecessary content.
 - **Defensive bias.** The writer avoids breaking, deleting, omitting, or admitting error, preferring to add, preserve, accept silently, and hedge preemptively. When a choice has a risk of being wrong, the writer defers it or leaves it to someone else.
 
-Each principle has its own section stating what the principle requires, together with a test where one exists. Each antipattern is defined under the primary principle that prevents it and cited by name elsewhere.
+Each principle has its own section stating what the principle requires, together with a test when one exists. Each antipattern is defined under the primary principle that prevents it and cited by name elsewhere.
 
 The vocabulary applies throughout an agent's work, whether invoked explicitly or not.
 
@@ -63,11 +63,11 @@ The test is to name the unit's role. It passes when one phrase can state that ro
 
 Multiple roles inside one unit obscure each other, as when high-level orchestration and low-level data manipulation share a single function body.
 
-Splitting an unfocused unit need not preserve its current boundaries. When tangled roles cannot be cleanly separated in place, recomposing the surrounding region around its true roles redraws the unit boundaries altogether.
+Splitting an unfocused unit need not preserve its current boundaries. When interdependent roles cannot be separated in place, recomposing the surrounding region around its true roles redefines the unit boundaries altogether.
 
 The **"split focus"** antipattern is a unit with more than one role or concern. It is independent of size, whereas a single-role unit that simply grows too large exhibits the "overlong block" antipattern.
 
-Overapplying this principle fragments cohesive material and forces the reader to reassemble the pieces. Extracting a trivial helper function, for instance, can force readers to jump away from the caller merely to follow its basic control flow.
+Overapplying this principle fragments cohesive material and forces the reader to reassemble the pieces. Extracting a trivial helper function, for instance, can require readers to consult a separate definition merely to follow the caller's basic control flow.
 
 ## What determines the unit
 
@@ -170,7 +170,7 @@ Words that bound scope or certainty form part of the claim itself rather than ex
 
 Statements prone to exceed their grounds include claims about whole classes, frequencies, causes, nonexistence or nonoccurrence, and predicted human or system behavior.
 
-The **"overclaim"** antipattern is a statement taken as broader or more certain than the writer's grounds support, where that difference affects what the reader does. Common forms state partial observations as universal rules, tendencies as invariants, or inferences as verified facts. The remedy is wording calibrated to the grounds (often via one limiting word) or obtaining stronger grounds when the reader's use requires the stronger claim.
+The **"overclaim"** antipattern is a statement taken as broader or more certain than the writer's grounds support, when that difference affects what the reader does. Common forms state partial observations as universal rules, tendencies as invariants, or inferences as verified facts. The remedy is wording calibrated to the grounds (often via one limiting word) or obtaining stronger grounds when the reader's use requires the stronger claim.
 
 Overapplying this principle weakens verified facts or adds uniform hedges to every sentence. Understating established facts withholds knowledge the writer already confirmed, forcing readers to verify it again, while indiscriminate hedging hides which statements have real uncertainty.
 
@@ -202,7 +202,7 @@ The test is to check whether the choice requires input only the user possesses. 
 
 A shared premise underlying several downstream choices can itself be disputable and belongs explicitly alongside those choices. Dividing a proposal into isolated item-by-item questions tends to leave shared premises unstated everywhere.
 
-The **"silent decision"** antipattern settles a disputable matter without the user reading it as a decision. It either omits all mention of an assumed premise or narrowed scope, or buries the choice as established fact inside descriptive prose.
+The **"silent decision"** antipattern settles a disputable matter without the user reading it as a decision. It either omits all mention of an assumed premise or narrowed scope, or states the choice as established fact inside descriptive prose.
 
 The **"untracked question"** antipattern leaves an undecided matter outside a place where open questions are tracked. Examples include notes in unrelated units (the "off-purpose content" antipattern) and remarks left mid-conversation. With nothing prompting resolution when work needs it, the question goes unanswered.
 
@@ -294,7 +294,7 @@ The **"context-bound statement"** antipattern makes a claim whose meaning depend
 
 ### Principle of Version-blind
 
-Version-blind requires that the current state be described as though by a writer who never saw earlier versions. Specializing the Session-blind principle to prior versions, it applies where readers want current state, while decision or event records keep the history they record.
+Version-blind requires that the current state be described as though by a writer who never saw earlier versions. Specializing the Session-blind principle to prior versions, it applies when readers want current state, while decision or event records keep the history they record.
 
 Writing as though earlier versions never existed prevents two mirror-image defects.
 

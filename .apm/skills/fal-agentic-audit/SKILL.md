@@ -39,7 +39,7 @@ Whoever reviews the fresh audit's report is subject to the defensive bias toward
 
 Treat any fix applied or proposed by the fresh auditor as a separate hypothesis from the finding itself. Because the fresh auditor lacked the writer's intent, compare every fix or borrowed wording against the intended meaning first, checking it like any change.
 
-Any edit made after the fresh audit (whether answering the report, user feedback, or another review) has not been checked by a fresh audit. Whenever it alters structure or claims, run a fresh audit where practical regardless of size, since one added sentence can introduce a rule. Copyedit fixes are the sole exception, governed under "Copyedit after the audit."
+Any edit made after the fresh audit (whether answering the report, user feedback, or another review) has not been checked by a fresh audit. Therefore, whenever the edit alters structure or claims and a fresh audit is practical, run one. This requirement applies regardless of the edit's size, because one added sentence can introduce a rule. Copyedit fixes are the sole exception, governed under "Copyedit after the audit."
 
 Pure rewordings that leave claims and structure untouched need no fresh audit. Whoever makes such a rewording checks the edited passage, its immediate neighbors, and any earlier judgment it might affect.
 

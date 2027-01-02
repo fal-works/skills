@@ -41,7 +41,7 @@ Each cue marks where to suspect an antipattern or test a principle, ending with 
 ### Names
 
 - Version-relative identifiers such as `newParser`, `parserV2`, or `legacyHandler`. Suspect "version-bound description" and "needless backward compatibility."
-- Multi-noun identifiers that require rereading to untangle how their words relate. Judge the underlying concept first under the Structural naming principle.
+- Multi-noun identifiers that require rereading to determine how their words relate. Judge the underlying concept first under the Structural naming principle.
 - Unqualified generic identifiers such as `budget` for a retry budget or a type named `Handler`. Check the concept's definition and the boundary's promise before treating the name as merely broad, applying the Structural naming principle.
 - Clusters of near-identical names in one scope. Suspect "wrong-layer patch," the first cause under the Structural naming principle.
 - Qualifiers added solely to keep two colliding names apart. Suspect "wrong-layer patch," the first cause under the Structural naming principle.
@@ -68,7 +68,7 @@ No surface phrase flags the cues in this section. Detect them by actively questi
 - Peer units in a scope: read siblings first and check for deviations in naming, parameter order, file layout, or human language. Suspect "sibling mismatch."
 - Edited units: check whether sibling units retain an older pattern that the edit superseded. Suspect "sibling mismatch" and "under-scoped change."
 - Cases in a region: compare the dedicated code and commentary for each case (such as helpers, parameters, branches, or notes). Check how each case compares with neighboring cases and with the region as a whole. Suspect "salience leak."
-- Helpers, types, parameters, and claims: ask what inside the current scope requires or supports each one, especially where nothing uses it. Suspect "session leak" and "vestige."
+- Helpers, types, parameters, and claims: ask what inside the current scope requires or supports each one, especially when nothing uses it. Suspect "session leak" and "vestige."
 - Comments claiming class properties, frequencies, causes, nonexistence, or load- and user-dependent effects: check that in-scope evidence supports their scope and certainty. Also check that inferences are marked. Suspect "overclaim."
 - Unqualified rules or verdicts in comments: check whether readers can tell their scope from the code and surrounding comments, considering any stated reason. Suspect "context-bound statement."
 - Comments with non-obvious readings: check whether adjacent code or nearby comments settle the intended meaning. Suspect "context-bound statement."

@@ -35,7 +35,7 @@ Whenever evaluating a unit depends on related units elsewhere in the repository,
 
 Load the reference file matching the medium in scope, or both reference files when a change spans code and documentation.
 
-Use the vocabulary's principles directly to question structure and relationships, even where no listed cue matches.
+Use the vocabulary's principles directly to question structure and relationships, even when no listed cue matches.
 
 Consult the cues in any order during reading. Perform every search, question, and comparison that the cues specify, including all checks under "Units questioned or compared," which plain reading does not reveal.
 

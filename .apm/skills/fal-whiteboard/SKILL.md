@@ -50,7 +50,7 @@ Present each board item requesting user attention as one of three visual kinds s
 
 - Matter to consider: A choice needing user judgment, such as a proposal, a change to requirements or decisions, or a new concern. Include your recommendation and brief reason.
 - Question: A request for information that only the user possesses.
-- Notice: A routine choice you made within user instructions where you see no special risk, shown so the user can change it if needed.
+- Notice: A routine choice in which you see no special risk, made within user instructions and shown so the user can change it if needed.
 
 Points already settled by user instructions or explicit approval belong in decisions rather than in any of these three kinds.
 
