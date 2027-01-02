@@ -41,7 +41,7 @@ Treat any fix applied or proposed by the fresh auditor as a separate hypothesis 
 
 Any edit made after the fresh audit (whether answering the report, user feedback, or another review) has not been checked by a fresh audit. Therefore, whenever the edit alters structure or claims and a fresh audit is practical, run one. This requirement applies regardless of the edit's size, because one added sentence can introduce a rule. Copyedit fixes are the sole exception, governed under "Copyedit after the audit."
 
-Pure rewordings that leave claims and structure untouched need no fresh audit. Whoever makes such a rewording checks the edited passage, its immediate neighbors, and any earlier judgment it might affect.
+Pure rewordings that leave claims and structure unchanged need no fresh audit. However, determine whether an edit is a pure rewording by comparing the edited text with the original. Do not base that determination on the intent behind the edit. Even for a pure rewording, whoever makes it checks the edited passage, the adjacent passages, and any earlier judgment the edit might affect.
 
 ## Copyedit after the audit
 
