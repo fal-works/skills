@@ -16,6 +16,8 @@ These instructions require a copyedit of the prose that is written or changed in
 
 For prose covered by "Rules in `docs/agentic-vocabulary/`", the responsible agent passes the applicable conventions in `docs/agentic-vocabulary/style.md` to the copyeditor as project style rules.
 
+A task can add a style rule to `fal-docs-style` or `docs/agentic-vocabulary/style.md`, or change what such a rule requires. In that case, the responsible agent finds and fixes existing prose violating that rule. That agent completes these fixes in the same task, before the change to the style rules is committed or the task is reported as complete. This requirement applies across the repository for `fal-docs-style`, whereas for `docs/agentic-vocabulary/style.md` it applies only to prose covered by "Rules in `docs/agentic-vocabulary/`". However, historical records in `docs/archive/` and `docs/decisions/` are exempt.
+
 ## Auditing
 
 These instructions also require an audit of each change to a skill in `.apm/skills/`, including its reference files and its `description`. The agent that is responsible for the copyedit under "Copyediting" is responsible for the audit as well. Before the change is committed or the task is reported as complete, that agent has the change audited as the `fal-agentic-audit` skill describes. That agent also completes the review with the session context that the skill describes. As that skill states, the copyedit of the change follows the audit.
