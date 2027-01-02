@@ -91,13 +91,18 @@ The **"off-purpose content"** antipattern is material that fails to serve its un
 
 ### Principle of Placement
 
-Placement requires that a unit appear in the place that covers its subject, stated at the abstraction level of that place. Every unit has a subject, and every place covers a scope. For example, a comment covers its declaration, a section covers its topic, and a module covers its responsibility. Misplaced units fail in two ways. First, falsifying changes happen elsewhere without prompting updates. Second, readers either look elsewhere or misread the unit's host scope.
+Placement requires that a unit appear in the place that covers its subject, stated at the abstraction level of that place. Every unit has a subject, and every place covers a scope. For example, a comment covers its declaration, a section covers its topic, and a module covers its responsibility.
+
+Misplaced units fail in two ways:
+
+- Changes that falsify the unit happen elsewhere without prompting updates.
+- Readers either look elsewhere or interpret the unit as a property of the host location.
 
 The test is to name what the unit is about and what the host location covers, verifying that both scope and abstraction level match.
 
 Scope also fixes abstraction level. For example, module headers state module responsibilities, function comments state call contracts, and type comments state roles. Fine detail about a sub-element belongs next to that sub-element, while orientation material belongs where a newcomer looks first.
 
-Document sets split into overview and reference layers already assign each kind of detail a place. Worked examples and item-by-item walkthroughs belong in the detail layer rather than the overview.
+Document sets split into overview and detail layers already assign each kind of material a place. For instance, worked examples and item-by-item walkthroughs belong in the detail layer rather than the overview.
 
 Code follows the same rule. Logic belongs with its subject, and callers accessing another module's internals reveal a misplaced boundary. Co-located responsibilities invite asking whether they share a true subject or merely a file, because accidental co-location appears deliberate.
 
